@@ -108,7 +108,95 @@ function Task1Visual({ examId }) {
       </div>
     );
   }
+  
+  if (examId === "writing-test-6") {
+    return (
+      <div className="mt-6 grid grid-cols-2 gap-4 text-sm font-semibold text-slate-700">
+        <div className="p-4 border-2 border-slate-200 rounded-xl bg-slate-50 text-center">
+          <p className="font-black text-slate-900 mb-3 text-lg">1990</p>
+          <div className="space-y-2">
+            <div className="p-3 bg-green-100 border border-green-300 rounded text-green-800">Dense Forest</div>
+            <div className="p-3 bg-yellow-100 border border-yellow-300 rounded text-yellow-800">Farmland</div>
+            <div className="p-1 bg-slate-300 border border-slate-400 rounded-full my-2">Single Dirt Road</div>
+            <div className="p-3 bg-sky-100 border border-sky-300 rounded text-sky-800">Small Post Office</div>
+          </div>
+        </div>
+        <div className="p-4 border-2 border-slate-200 rounded-xl bg-slate-50 text-center">
+          <p className="font-black text-slate-900 mb-3 text-lg">2020</p>
+          <div className="space-y-2">
+            <div className="p-3 bg-orange-100 border border-orange-300 rounded text-orange-800">Housing Estate (50 Homes)</div>
+            <div className="p-3 bg-blue-100 border border-blue-300 rounded text-blue-800">Large Supermarket</div>
+            <div className="p-2 bg-slate-700 border border-slate-800 rounded-full my-2 text-white">Four-lane Highway</div>
+            <div className="p-3 bg-sky-100 border border-sky-300 rounded text-sky-800">Expanded Post Office & Bank</div>
+          </div>
+        </div>
+      </div>
+    );
+  }
+  if (examId === "writing-test-7") {
+    return (
+      <table className="w-full text-left border-collapse border border-slate-300 mt-6 text-sm">
+        <thead><tr className="bg-slate-100"><th className="border border-slate-300 p-2">Month</th><th className="border border-slate-300 p-2">City X</th><th className="border border-slate-300 p-2">City Y</th><th className="border border-slate-300 p-2">City Z</th></tr></thead>
+        <tbody>
+          <tr><td className="border border-slate-300 p-2">Jan</td><td className="border border-slate-300 p-2">5°C</td><td className="border border-slate-300 p-2">15°C</td><td className="border border-slate-300 p-2">30°C</td></tr>
+          <tr><td className="border border-slate-300 p-2">Jun</td><td className="border border-slate-300 p-2">25°C</td><td className="border border-slate-300 p-2">20°C</td><td className="border border-slate-300 p-2">12°C</td></tr>
+          <tr><td className="border border-slate-300 p-2">Dec</td><td className="border border-slate-300 p-2">4°C</td><td className="border border-slate-300 p-2">14°C</td><td className="border border-slate-300 p-2">28°C</td></tr>
+        </tbody>
+      </table>
+    );
+  }
+  if (examId === "writing-test-8") {
+    return (
+      <div className="mt-6 grid grid-cols-2 gap-6 text-sm">
+        <div className="p-4 border-2 border-slate-200 rounded-xl bg-slate-50">
+          <p className="font-black text-slate-900 border-b border-slate-200 pb-2 mb-3">2000 Spending</p>
+          <ul className="space-y-2 font-medium text-slate-700">
+            <li><span className="inline-block w-3 h-3 bg-red-500 rounded-full mr-2"></span>Housing: 40%</li>
+            <li><span className="inline-block w-3 h-3 bg-blue-500 rounded-full mr-2"></span>Food: 30%</li>
+            <li><span className="inline-block w-3 h-3 bg-yellow-500 rounded-full mr-2"></span>Books: 20%</li>
+            <li><span className="inline-block w-3 h-3 bg-green-500 rounded-full mr-2"></span>Leisure: 10%</li>
+          </ul>
+        </div>
+        <div className="p-4 border-2 border-slate-200 rounded-xl bg-slate-50">
+          <p className="font-black text-slate-900 border-b border-slate-200 pb-2 mb-3">2020 Spending</p>
+          <ul className="space-y-2 font-medium text-slate-700">
+            <li><span className="inline-block w-3 h-3 bg-red-500 rounded-full mr-2"></span>Housing: 50%</li>
+            <li><span className="inline-block w-3 h-3 bg-blue-500 rounded-full mr-2"></span>Food: 25%</li>
+            <li><span className="inline-block w-3 h-3 bg-yellow-500 rounded-full mr-2"></span>Books: 10%</li>
+            <li><span className="inline-block w-3 h-3 bg-green-500 rounded-full mr-2"></span>Leisure: 15%</li>
+          </ul>
+        </div>
+      </div>
+    );
+  }
+  if (examId === "writing-test-9") {
+    return (
+      <div className="flex flex-col items-center gap-2 mt-6 text-sm font-bold text-slate-700">
+        <div className="p-3 border-2 border-orange-400 rounded-lg bg-orange-50 w-64 text-center">1. Harvesting Cacao Pods</div>
+        <div className="text-orange-500">↓</div>
+        <div className="p-3 border-2 border-orange-400 rounded-lg bg-orange-50 w-64 text-center">2. Fermenting Beans (6 days)</div>
+        <div className="text-orange-500">↓</div>
+        <div className="p-3 border-2 border-orange-400 rounded-lg bg-orange-50 w-64 text-center">3. Sun-Drying</div>
+        <div className="text-orange-500">↓</div>
+        <div className="p-3 border-2 border-orange-400 rounded-lg bg-orange-50 w-64 text-center">4. Roasting & Grinding</div>
+      </div>
+    );
+  }
+  if (examId === "writing-test-10") {
+    return (
+      <table className="w-full text-left border-collapse border border-slate-300 mt-6 text-sm">
+        <thead><tr className="bg-slate-100"><th className="border border-slate-300 p-2">Country</th><th className="border border-slate-300 p-2">Car</th><th className="border border-slate-300 p-2">Bus/Train</th><th className="border border-slate-300 p-2">Bicycle</th></tr></thead>
+        <tbody>
+          <tr><td className="border border-slate-300 p-2 font-semibold">UK</td><td className="border border-slate-300 p-2">65%</td><td className="border border-slate-300 p-2">30%</td><td className="border border-slate-300 p-2">5%</td></tr>
+          <tr><td className="border border-slate-300 p-2 font-semibold">France</td><td className="border border-slate-300 p-2">60%</td><td className="border border-slate-300 p-2">35%</td><td className="border border-slate-300 p-2">5%</td></tr>
+          <tr><td className="border border-slate-300 p-2 font-semibold">Germany</td><td className="border border-slate-300 p-2">55%</td><td className="border border-slate-300 p-2">35%</td><td className="border border-slate-300 p-2">10%</td></tr>
+          <tr><td className="border border-slate-300 p-2 font-semibold">Netherlands</td><td className="border border-slate-300 p-2">40%</td><td className="border border-slate-300 p-2">25%</td><td className="border border-slate-300 p-2">35%</td></tr>
+        </tbody>
+      </table>
+    );
+  }
   return null;
+
 }
 
 export default function WritingTest({ exam }) {
