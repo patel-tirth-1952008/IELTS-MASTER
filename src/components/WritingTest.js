@@ -195,7 +195,94 @@ function Task1Visual({ examId }) {
       </table>
     );
   }
+  
+  if (examId === "writing-test-11") {
+    return (
+      <div className="flex flex-col items-center gap-2 mt-6 text-sm font-bold text-slate-700">
+        <div className="p-3 border-2 border-yellow-400 rounded-lg bg-yellow-50 w-64 text-center">1. Sunlight strikes Photovoltaic Panels</div>
+        <div className="text-yellow-500">↓</div>
+        <div className="p-3 border-2 border-yellow-400 rounded-lg bg-yellow-50 w-64 text-center">2. Direct Current (DC) to Inverter</div>
+        <div className="text-yellow-500">↓</div>
+        <div className="p-3 border-2 border-yellow-400 rounded-lg bg-yellow-50 w-64 text-center">3. AC Electricity to Main Breaker Box</div>
+        <div className="text-yellow-500">↓</div>
+        <div className="p-3 border-2 border-yellow-400 rounded-lg bg-yellow-50 w-64 text-center">4. Power Home Appliances / Grid Export</div>
+      </div>
+    );
+  }
+  if (examId === "writing-test-12") {
+    return (
+      <table className="w-full text-left border-collapse border border-slate-300 mt-6 text-sm">
+        <thead><tr className="bg-slate-100"><th className="border border-slate-300 p-2">Age Group</th><th className="border border-slate-300 p-2">2010 Usage (%)</th><th className="border border-slate-300 p-2">2020 Usage (%)</th></tr></thead>
+        <tbody>
+          <tr><td className="border border-slate-300 p-2 font-semibold">16-24</td><td className="border border-slate-300 p-2">90%</td><td className="border border-slate-300 p-2">99%</td></tr>
+          <tr><td className="border border-slate-300 p-2 font-semibold">25-44</td><td className="border border-slate-300 p-2">75%</td><td className="border border-slate-300 p-2">95%</td></tr>
+          <tr><td className="border border-slate-300 p-2 font-semibold">45-64</td><td className="border border-slate-300 p-2">45%</td><td className="border border-slate-300 p-2">80%</td></tr>
+          <tr><td className="border border-slate-300 p-2 font-semibold">65+</td><td className="border border-slate-300 p-2">15%</td><td className="border border-slate-300 p-2">50%</td></tr>
+        </tbody>
+      </table>
+    );
+  }
+  if (examId === "writing-test-13") {
+    return (
+      <table className="w-full text-left border-collapse border border-slate-300 mt-6 text-sm">
+        <thead><tr className="bg-slate-100"><th className="border border-slate-300 p-2">Town Library</th><th className="border border-slate-300 p-2">Annual Visitors</th><th className="border border-slate-300 p-2">Book Borrowings</th></tr></thead>
+        <tbody>
+          <tr><td className="border border-slate-300 p-2 font-semibold">Town A</td><td className="border border-slate-300 p-2">120,000</td><td className="border border-slate-300 p-2">180,000</td></tr>
+          <tr><td className="border border-slate-300 p-2 font-semibold">Town B</td><td className="border border-slate-300 p-2">85,000</td><td className="border border-slate-300 p-2">110,000</td></tr>
+          <tr><td className="border border-slate-300 p-2 font-semibold">Town C</td><td className="border border-slate-300 p-2">50,000</td><td className="border border-slate-300 p-2">60,000</td></tr>
+          <tr><td className="border border-slate-300 p-2 font-semibold">Town D</td><td className="border border-slate-300 p-2">25,000</td><td className="border border-slate-300 p-2">30,000</td></tr>
+        </tbody>
+      </table>
+    );
+  }
+  if (examId === "writing-test-14") {
+    return (
+      <div className="mt-6 grid grid-cols-2 gap-6 text-sm">
+        <div className="p-4 border-2 border-slate-200 rounded-xl bg-slate-50">
+          <p className="font-black text-slate-900 border-b border-slate-200 pb-2 mb-3">2015 Food Waste</p>
+          <ul className="space-y-2 font-medium text-slate-700">
+            <li><span className="inline-block w-3 h-3 bg-red-500 rounded-full mr-2"></span>Households: 45%</li>
+            <li><span className="inline-block w-3 h-3 bg-blue-500 rounded-full mr-2"></span>Supermarkets: 25%</li>
+            <li><span className="inline-block w-3 h-3 bg-yellow-500 rounded-full mr-2"></span>Restaurants: 20%</li>
+            <li><span className="inline-block w-3 h-3 bg-green-500 rounded-full mr-2"></span>Agriculture: 10%</li>
+          </ul>
+        </div>
+        <div className="p-4 border-2 border-slate-200 rounded-xl bg-slate-50">
+          <p className="font-black text-slate-900 border-b border-slate-200 pb-2 mb-3">2025 Food Waste (Projected)</p>
+          <ul className="space-y-2 font-medium text-slate-700">
+            <li><span className="inline-block w-3 h-3 bg-green-500 rounded-full mr-2"></span>Agriculture: 35%</li>
+            <li><span className="inline-block w-3 h-3 bg-red-500 rounded-full mr-2"></span>Households: 25%</li>
+            <li><span className="inline-block w-3 h-3 bg-blue-500 rounded-full mr-2"></span>Supermarkets: 20%</li>
+            <li><span className="inline-block w-3 h-3 bg-yellow-500 rounded-full mr-2"></span>Restaurants: 20%</li>
+          </ul>
+        </div>
+      </div>
+    );
+  }
+  if (examId === "writing-test-15") {
+    return (
+      <div className="mt-6 grid grid-cols-2 gap-4 text-sm font-semibold text-slate-700">
+        <div className="p-4 border-2 border-slate-200 rounded-xl bg-slate-50 text-center">
+          <p className="font-black text-slate-900 mb-3 text-lg">Before Construction</p>
+          <div className="space-y-2">
+            <div className="p-3 bg-green-100 border border-green-300 rounded text-green-800">Central Palm Trees</div>
+            <div className="p-3 bg-yellow-100 border border-yellow-300 rounded text-yellow-800">Natural West Beach</div>
+            <div className="p-3 bg-emerald-100 border border-emerald-300 rounded text-emerald-800">Open Grassland</div>
+          </div>
+        </div>
+        <div className="p-4 border-2 border-slate-200 rounded-xl bg-slate-50 text-center">
+          <p className="font-black text-slate-900 mb-3 text-lg">After Resort Construction</p>
+          <div className="space-y-2">
+            <div className="p-3 bg-sky-100 border border-sky-300 rounded text-sky-800">Over-water Accommodation Huts</div>
+            <div className="p-3 bg-indigo-100 border border-sky-300 rounded text-indigo-800">Central Reception & Restaurant</div>
+            <div className="p-2 bg-slate-700 border border-slate-800 rounded text-white">South Boat Pier & Swimming Zone</div>
+          </div>
+        </div>
+      </div>
+    );
+  }
   return null;
+
 
 }
 
