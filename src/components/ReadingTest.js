@@ -14,6 +14,9 @@ export default function ReadingTest({ exam }) {
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
   const [startedAt] = useState(() => Date.now());
+  
+  // NEW: State to track which passage tab is currently active
+  const [activePassageIndex, setActivePassageIndex] = useState(0);
 
   useEffect(() => {
     setMounted(true);
@@ -68,7 +71,7 @@ export default function ReadingTest({ exam }) {
           return (
             <div key={q.id} className="warm-card p-5">
               <p className="font-semibold text-slate-800">
-                Q{i + 1}. {q.text}
+                Q{i + 1}. {q.text || q.question}
               </p>
               <div className="mt-2 flex flex-wrap items-center gap-2 text-sm">
                 {d?.isCorrect ? (
@@ -90,8 +93,12 @@ export default function ReadingTest({ exam }) {
     );
   }
 
+  // Get the single active passage to render
+  const activePassage = (exam.passages ?? [])[activePassageIndex];
+
   return (
     <div className="space-y-6">
+      {/* Top Header: Progress and Timer */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <p className="text-sm font-medium text-slate-500">
           {Object.keys(answers).length}/{questions.length} answered
@@ -99,14 +106,34 @@ export default function ReadingTest({ exam }) {
         <Timer seconds={exam.durationMin * 60} onExpire={submit} />
       </div>
 
-      {(exam.passages ?? []).map((p) => (
-        <section key={p.id} className="warm-card p-6">
-          <h2 className="type-h3">{p.title}</h2>
+      {/* NEW: Part 1 | Part 2 | Part 3 Tab Switcher */}
+      {exam.passages && exam.passages.length > 1 && (
+        <div className="flex flex-wrap gap-2">
+          {exam.passages.map((p, idx) => (
+            <button
+              key={p.id || idx}
+              onClick={() => setActivePassageIndex(idx)}
+              className={`rounded-xl border px-5 py-2 text-sm font-bold transition-all ${
+                activePassageIndex === idx
+                  ? "border-[#D97706] bg-[#F59E0B] text-slate-950 shadow-sm"
+                  : "border-[#EBE3D5] bg-white text-slate-600 hover:border-[#D97706] hover:text-slate-900"
+              }`}
+            >
+              Part {idx + 1}
+            </button>
+          ))}
+        </div>
+      )}
+
+      {/* Render Only the Active Passage */}
+      {activePassage && (
+        <section className="warm-card p-6 animate-in fade-in slide-in-from-bottom-2 duration-300">
+          <h2 className="type-h3">{activePassage.title}</h2>
 
           {/* Paragraph-labeled passages (A, B, C...) — render with visible letters */}
-          {Array.isArray(p.paragraphs) ? (
+          {Array.isArray(activePassage.paragraphs) ? (
             <div className="mt-2 space-y-3 text-sm leading-relaxed text-slate-600">
-              {p.paragraphs.map((para) => (
+              {activePassage.paragraphs.map((para) => (
                 <p key={para.label}>
                   <span className="mr-2 inline-block rounded-md bg-[#F59E0B] px-2 py-0.5 text-xs font-black text-slate-950">
                     {para.label}
@@ -116,15 +143,18 @@ export default function ReadingTest({ exam }) {
               ))}
             </div>
           ) : (
-            <p className="mt-2 whitespace-pre-line text-sm leading-relaxed text-slate-600">{p.text}</p>
+            <p className="mt-2 whitespace-pre-line text-sm leading-relaxed text-slate-600">
+              {/* Fallback to support both 'content' and 'text' schemas */}
+              {activePassage.content || activePassage.text}
+            </p>
           )}
 
           {/* Shared word bank shown ONCE at top of a question group, if provided */}
-          {p.wordBank && (
+          {activePassage.wordBank && (
             <div className="mt-4 rounded-xl border border-[#EBE3D5] bg-white p-4">
               <p className="mb-2 text-xs font-bold uppercase tracking-wider text-slate-500">Word bank</p>
               <div className="flex flex-wrap gap-2">
-                {p.wordBank.map((w) => (
+                {activePassage.wordBank.map((w) => (
                   <span
                     key={w.label}
                     className="rounded-md border border-[#EBE3D5] bg-[#FCF9F2] px-3 py-1 text-sm font-semibold text-slate-800"
@@ -138,44 +168,60 @@ export default function ReadingTest({ exam }) {
           )}
 
           <div className="mt-5 space-y-4">
-            {(p.questions ?? []).map((q, idx) => (
+            {(activePassage.questions ?? []).map((q, idx) => (
               <QuestionInput
                 key={q.id}
                 q={q}
                 index={idx}
                 value={answers[q.id]}
                 onChange={(v) => setAnswer(q.id, v)}
-                wordBank={p.wordBank}
+                wordBank={activePassage.wordBank}
               />
             ))}
           </div>
         </section>
-      ))}
+      )}
 
       {error && <p className="rounded-xl bg-red-50 px-4 py-3 text-sm font-medium text-red-600">{error}</p>}
 
-      <button onClick={submit} disabled={submitting} className="btn-primary w-full sm:w-auto">
-        {submitting ? <Loader2 size={18} className="animate-spin" /> : <Send size={18} strokeWidth={1.75} />}
-        {submitting ? "Scoring…" : "Submit answers"}
-      </button>
+      {/* Bottom Actions: Next Part and Submit */}
+      <div className="mt-4 flex flex-wrap items-center justify-between gap-4 border-t border-[#EBE3D5] pt-6">
+        {activePassageIndex < (exam.passages?.length || 0) - 1 ? (
+          <button
+            onClick={() => {
+              setActivePassageIndex((prev) => prev + 1);
+              window.scrollTo({ top: 0, behavior: "smooth" });
+            }}
+            className="rounded-xl border border-[#EBE3D5] bg-white px-5 py-2.5 text-sm font-bold text-slate-700 transition-colors hover:border-slate-300 hover:bg-slate-50"
+          >
+            Go to Part {activePassageIndex + 2}
+          </button>
+        ) : (
+          <div /> /* Empty div keeps the submit button pushed to the right */
+        )}
+
+        <button onClick={submit} disabled={submitting} className="btn-primary w-full sm:w-auto">
+          {submitting ? <Loader2 size={18} className="animate-spin" /> : <Send size={18} strokeWidth={1.75} />}
+          {submitting ? "Scoring…" : "Submit answers"}
+        </button>
+      </div>
     </div>
   );
 }
 
 /**
  * Renders a single question — dispatches to the right UI based on `kind`.
- * Supported kinds: tfng, mcq, gap, flowchart, sentence-completion,
- * short-answer, paragraph-match, summary-wordbank, person-match
  */
 function QuestionInput({ q, value, onChange, wordBank }) {
-  const kind = q.kind ?? "gap";
+  const kind = q.kind ?? q.type ?? "gap"; // Added q.type fallback support
+  const questionText = q.text || q.question; // Support for both 'text' and 'question'
 
   // Word-bank powered questions render as a dropdown of A/B/C... options
   if (kind === "summary-wordbank") {
     const options = wordBank ?? q.options ?? [];
     return (
       <div className="rounded-xl border border-[#EBE3D5] bg-[#FCF9F2] p-4">
-        <p className="text-sm font-semibold text-slate-800">{q.text}</p>
+        <p className="text-sm font-semibold text-slate-800">{questionText}</p>
         <select
           className="warm-input mt-2 max-w-xs"
           value={value ?? ""}
@@ -196,12 +242,12 @@ function QuestionInput({ q, value, onChange, wordBank }) {
     );
   }
 
-  // Paragraph matching: dropdown A-H (or whatever letters passage provided)
-  if (kind === "paragraph-match" || kind === "person-match") {
+  // Paragraph matching: dropdown A-H
+  if (kind === "paragraph-match" || kind === "person-match" || kind === "matching-headings") {
     const options = q.options ?? [];
     return (
       <div className="rounded-xl border border-[#EBE3D5] bg-[#FCF9F2] p-4">
-        <p className="text-sm font-semibold text-slate-800">{q.text}</p>
+        <p className="text-sm font-semibold text-slate-800">{questionText}</p>
         <select
           className="warm-input mt-2 max-w-xs"
           value={value ?? ""}
@@ -231,7 +277,7 @@ function QuestionInput({ q, value, onChange, wordBank }) {
   ) {
     return (
       <div className="rounded-xl border border-[#EBE3D5] bg-[#FCF9F2] p-4">
-        <p className="text-sm font-semibold text-slate-800">{q.text}</p>
+        <p className="text-sm font-semibold text-slate-800">{questionText}</p>
         {q.hint && <p className="mt-1 text-xs text-slate-500">{q.hint}</p>}
         <input
           className="warm-input mt-2 max-w-md"
@@ -243,12 +289,13 @@ function QuestionInput({ q, value, onChange, wordBank }) {
     );
   }
 
-  // Default: tfng, mcq — button group
+  // Default: tfng, mcq, truefalse — button group
   return (
     <div className="rounded-xl border border-[#EBE3D5] bg-[#FCF9F2] p-4">
-      <p className="text-sm font-semibold text-slate-800">{q.text}</p>
+      <p className="text-sm font-semibold text-slate-800">{questionText}</p>
       <div className="mt-2 flex flex-wrap gap-2">
-        {(q.options ?? []).map((opt) => {
+        {/* Support both `q.options` and hardcoded True/False options if missing */}
+        {(q.options || (kind.includes("true") ? ["TRUE", "FALSE", "NOT GIVEN"] : [])).map((opt) => {
           const label = typeof opt === "string" ? opt : opt.label;
           const display = typeof opt === "string" ? opt : `${opt.label}. ${opt.text}`;
           return (
