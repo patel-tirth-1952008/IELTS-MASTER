@@ -1,70 +1,25 @@
-const writingTest5 = {
-  id: "writing-test-5",
-  type: "writing",
-  title: "Academic Writing — Practice Test 5",
-  description: "Task 1 (20 min · 150 words) + Task 2 (40 min · 250 words). Complete IELTS Academic Writing simulation.",
-  durationMin: 60,
-  questions: 2,
-  difficulty: "Medium",
-  minWords: 250,
-
-  prompt: `TASK 1: Electricity Production Sources (2000 vs 2024)
-TASK 2: Urban Air Pollution & Megacity Traffic`,
-
-  taskType: "task2",
-
-  tasks: [
+export default {
+  "id": "writing-test-5",
+  "type": "writing",
+  "title": "Writing Practice Test 5",
+  "description": "Full Writing Test 5: Task 1 (150 words) and Task 2 (250 words). AI band feedback on both tasks.",
+  "durationMin": 60,
+  "questions": 2,
+  "difficulty": "Hard",
+  "tasks": [
     {
-      taskNumber: 1,
-      type: "task1",
-      title: "Task 1: Pie Charts — Electricity Generation Sources",
-      durationMin: 20,
-      minWords: 150,
-      prompt: `You should spend about 20 minutes on this task.
-
-The two pie charts below compare the proportions of electricity generated from five energy sources in a European nation in 2000 and 2024.
-
-Summarise the information by selecting and reporting the main features, and make comparisons where relevant.
-
-============================================================
-ELECTRICITY GENERATION BY SOURCE (2000 vs 2024)
-
-2000:
-• Coal: 45%
-• Natural Gas: 25%
-• Nuclear: 18%
-• Hydroelectric: 8%
-• Wind & Solar: 4%
-
-2024:
-• Wind & Solar: 38%
-• Natural Gas: 28%
-• Nuclear: 16%
-• Hydroelectric: 10%
-• Coal: 8%
-============================================================
-
-Write at least 150 words.`,
+      "id": "w5-t1",
+      "type": "task1",
+      "minWords": 150,
+      "prompt": "The pie charts compare sources of electricity production in a country in 2010 and 2020.\n\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.\n\nWrite at least 150 words.",
+      "sampleAnswer": "The pie charts show how electricity was generated in a particular country in 2010 and 2020. Overall, the mix shifted away from coal towards gas and renewables.\n\nIn 2010, coal supplied the largest share of electricity, with gas and nuclear making up most of the remainder and renewables still limited. By 2020, coal’s portion had fallen substantially. Gas expanded to become a leading source, and renewables—such as wind and solar—captured a markedly larger slice of production. Nuclear changed only slightly. In summary, over the decade the country reduced coal dependence and diversified into cleaner and transitional energy sources."
     },
     {
-      taskNumber: 2,
-      type: "task2",
-      title: "Task 2: Essay — Traffic Congestion & Urban Air Quality",
-      durationMin: 40,
-      minWords: 250,
-      prompt: `You should spend about 40 minutes on this task.
-
-Write about the following topic:
-
-In many major metropolitan cities around the world, severe traffic congestion and deteriorating air quality have become critical problems that affect the health and daily lives of millions of residents.
-
-What are the primary causes of these problems, and what practical measures can governments and individuals take to address them?
-
-Give reasons for your answer and include any relevant examples from your own knowledge or experience.
-
-Write at least 250 words.`,
-    },
-  ],
+      "id": "w5-t2",
+      "type": "task2",
+      "minWords": 250,
+      "prompt": "Urban traffic congestion and pollution are major problems in cities worldwide.\n\nWhat are the main causes of these issues, and what measures can be taken to solve them?\n\nWrite at least 250 words.",
+      "sampleAnswer": "Congested roads and dirty air have become defining problems of modern cities, harming health, productivity and quality of life. Understanding the causes is essential for designing effective solutions.\n\nThe main driver is over-reliance on private cars, often encouraged by sprawling urban design and insufficient public transport. Rapid population growth and commuting from distant suburbs add vehicle numbers faster than road capacity. Older diesel fleets, construction dust and industrial activity near residential zones worsen pollution, while cheap parking and fuel subsidies make driving artificially attractive.\n\nSolutions must combine infrastructure, pricing and regulation. Cities can expand reliable metro, bus rapid transit and safe cycling networks so people have realistic alternatives. Congestion charges, reduced downtown parking and low-emission zones discourage unnecessary car trips and push cleaner vehicles. Land-use policy that builds housing near jobs shortens journeys. Electrifying buses and taxis, planting urban trees and enforcing industrial emission limits further improve air quality.\n\nIn conclusion, traffic and pollution stem largely from car-dependent growth and weak alternatives. Investment in public transport, smarter pricing and cleaner technology can make cities healthier and more efficient if implemented together rather than in isolation."
+    }
+  ]
 };
-
-export default writingTest5;
