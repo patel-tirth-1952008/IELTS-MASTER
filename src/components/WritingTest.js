@@ -281,7 +281,90 @@ function Task1Visual({ examId }) {
       </div>
     );
   }
+  
+  if (examId === "writing-test-16") {
+    return (
+      <table className="w-full text-left border-collapse border border-slate-300 mt-6 text-sm">
+        <thead><tr className="bg-slate-100"><th className="border border-slate-300 p-2">Vehicle Type</th><th className="border border-slate-300 p-2">2015 Sales</th><th className="border border-slate-300 p-2">2020 Sales</th><th className="border border-slate-300 p-2">2025 (Projected)</th></tr></thead>
+        <tbody>
+          <tr><td className="border border-slate-300 p-2 font-semibold">Petrol / Diesel Cars</td><td className="border border-slate-300 p-2">80 Million</td><td className="border border-slate-300 p-2">65 Million</td><td className="border border-slate-300 p-2">45 Million</td></tr>
+          <tr><td className="border border-slate-300 p-2 font-semibold">Electric Vehicles (EVs)</td><td className="border border-slate-300 p-2">1 Million</td><td className="border border-slate-300 p-2">5 Million</td><td className="border border-slate-300 p-2">30 Million</td></tr>
+        </tbody>
+      </table>
+    );
+  }
+  if (examId === "writing-test-17") {
+    return (
+      <div className="mt-6 space-y-3 text-xs font-semibold text-slate-700">
+        <p className="text-sm font-bold text-slate-900 border-b pb-2">Employment Rate 6 Months Post-Graduation (2022)</p>
+        <div className="flex items-center gap-2"><div className="w-[95%] bg-emerald-500 h-5 rounded-r"></div> Medicine (95%)</div>
+        <div className="flex items-center gap-2"><div className="w-[88%] bg-blue-500 h-5 rounded-r"></div> Engineering (88%)</div>
+        <div className="flex items-center gap-2"><div className="w-[78%] bg-indigo-500 h-5 rounded-r"></div> Business (78%)</div>
+        <div className="flex items-center gap-2"><div className="w-[55%] bg-amber-500 h-5 rounded-r"></div> Arts (55%)</div>
+      </div>
+    );
+  }
+  if (examId === "writing-test-18") {
+    return (
+      <div className="flex flex-col items-center gap-2 mt-6 text-sm font-bold text-slate-700">
+        <div className="p-3 border-2 border-amber-600 rounded-lg bg-amber-50 w-64 text-center">1. Roasting Raw Beans</div>
+        <div className="text-amber-600">↓</div>
+        <div className="p-3 border-2 border-amber-600 rounded-lg bg-amber-50 w-64 text-center">2. Coarse Grinding & Hot Water Brewing</div>
+        <div className="text-amber-600">↓</div>
+        <div className="p-3 border-2 border-amber-600 rounded-lg bg-amber-50 w-64 text-center">3. Vacuum Evaporation & Concentration</div>
+        <div className="text-amber-600">↓</div>
+        <div className="p-3 border-2 border-amber-600 rounded-lg bg-amber-50 w-64 text-center">4. Sub-zero Freeze Drying & Granulation</div>
+      </div>
+    );
+  }
+  if (examId === "writing-test-19") {
+    return (
+      <div className="mt-6 grid grid-cols-2 gap-6 text-sm">
+        <div className="p-4 border-2 border-slate-200 rounded-xl bg-slate-50">
+          <p className="font-black text-slate-900 border-b border-slate-200 pb-2 mb-3">2010 Energy Waste</p>
+          <ul className="space-y-2 font-medium text-slate-700">
+            <li><span className="inline-block w-3 h-3 bg-red-500 rounded-full mr-2"></span>Space Heating: 50%</li>
+            <li><span className="inline-block w-3 h-3 bg-blue-500 rounded-full mr-2"></span>Water Heating: 25%</li>
+            <li><span className="inline-block w-3 h-3 bg-yellow-500 rounded-full mr-2"></span>Lighting: 15%</li>
+            <li><span className="inline-block w-3 h-3 bg-purple-500 rounded-full mr-2"></span>Electronics: 10%</li>
+          </ul>
+        </div>
+        <div className="p-4 border-2 border-slate-200 rounded-xl bg-slate-50">
+          <p className="font-black text-slate-900 border-b border-slate-200 pb-2 mb-3">2020 Energy Waste</p>
+          <ul className="space-y-2 font-medium text-slate-700">
+            <li><span className="inline-block w-3 h-3 bg-red-500 rounded-full mr-2"></span>Space Heating: 45%</li>
+            <li><span className="inline-block w-3 h-3 bg-purple-500 rounded-full mr-2"></span>Electronics: 25%</li>
+            <li><span className="inline-block w-3 h-3 bg-blue-500 rounded-full mr-2"></span>Water Heating: 25%</li>
+            <li><span className="inline-block w-3 h-3 bg-yellow-500 rounded-full mr-2"></span>Lighting: 5%</li>
+          </ul>
+        </div>
+      </div>
+    );
+  }
+  if (examId === "writing-test-20") {
+    return (
+      <div className="mt-6 grid grid-cols-2 gap-4 text-sm font-semibold text-slate-700">
+        <div className="p-4 border-2 border-slate-200 rounded-xl bg-slate-50 text-center">
+          <p className="font-black text-slate-900 mb-3 text-lg">Before Sea Wall</p>
+          <div className="space-y-2">
+            <div className="p-3 bg-yellow-100 border border-yellow-300 rounded text-yellow-800">Unprotected Beach</div>
+            <div className="p-3 bg-red-100 border border-red-300 rounded text-red-800">Low-lying Houses</div>
+            <div className="p-3 bg-slate-200 border border-slate-300 rounded">Exposed Coastal Road</div>
+          </div>
+        </div>
+        <div className="p-4 border-2 border-slate-200 rounded-xl bg-slate-50 text-center">
+          <p className="font-black text-slate-900 mb-3 text-lg">After Sea Wall & Protection</p>
+          <div className="space-y-2">
+            <div className="p-3 bg-blue-100 border border-blue-300 rounded text-blue-800">Concrete Sea Wall & Wave Breakers</div>
+            <div className="p-3 bg-sky-100 border border-sky-300 rounded text-sky-800">Pedestrian Promenade & Seating</div>
+            <div className="p-2 bg-slate-700 border border-slate-800 rounded text-white">Elevated Road Embankment & Floodgate</div>
+          </div>
+        </div>
+      </div>
+    );
+  }
   return null;
+
 
 
 }

@@ -61,6 +61,18 @@ import speakingTest13 from "./speaking/speaking-test-13";
 import speakingTest14 from "./speaking/speaking-test-14";
 import speakingTest15 from "./speaking/speaking-test-15";
 
+
+import writingTest16 from "./writing/writing-test-16";
+import writingTest17 from "./writing/writing-test-17";
+import writingTest18 from "./writing/writing-test-18";
+import writingTest19 from "./writing/writing-test-19";
+import writingTest20 from "./writing/writing-test-20";
+import speakingTest16 from "./speaking/speaking-test-16";
+import speakingTest17 from "./speaking/speaking-test-17";
+import speakingTest18 from "./speaking/speaking-test-18";
+import speakingTest19 from "./speaking/speaking-test-19";
+import speakingTest20 from "./speaking/speaking-test-20";
+
 export const allExams = [
   readingTest1,
   readingTest2,
