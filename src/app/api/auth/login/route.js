@@ -1,22 +1,22 @@
-import { NextResponse } from 'next/server';
-import bcrypt from 'bcryptjs';
-import { prisma } from '@/lib/prisma';
-import { signToken } from '@/lib/jwt';
-import { checkRateLimit } from '@/lib/rateLimitRedis';
-import { AUTH_GENERIC_ERROR, responseJitter } from '@/lib/antiEnum';
-import { methodGuard } from '@/lib/methodGuard';
-import { checkAccountLock, recordFailedLogin, clearAccountLock } from '@/lib/accountLock';
+import { NextResponse } from "next/server";
+import bcrypt from "bcryptjs";
+import { prisma } from "@/lib/prisma";
+import { signToken } from "@/lib/jwt";
+import { checkRateLimit } from "@/lib/rateLimitRedis";
+import { AUTH_GENERIC_ERROR, responseJitter } from "@/lib/antiEnum";
+import { methodGuard } from "@/lib/methodGuard";
+import { checkAccountLock, recordFailedLogin, clearAccountLock } from "@/lib/accountLock";
 
 export async function POST(req) {
-  const methodBlock = methodGuard(req, ['POST']);
+  const methodBlock = methodGuard(req, ["POST"]);
   if (methodBlock) return methodBlock;
 
   await responseJitter();
 
-  const ip = req.headers.get('x-forwarded-for') || '127.0.0.1';
-  const rateCheck = await checkRateLimit(ip, 'login', 5, 60);
+  const ip = req.headers.get("x-forwarded-for") || "127.0.0.1";
+  const rateCheck = await checkRateLimit(ip, 5, 60);
   if (!rateCheck.allowed) {
-    return NextResponse.json({ error: 'Too many login attempts. Please try again in a minute.' }, { status: 429 });
+    return NextResponse.json({ error: "Too many login attempts. Please try again in a minute." }, { status: 429 });
   }
 
   try {
@@ -37,12 +37,14 @@ export async function POST(req) {
       where: { email: normalizedEmail },
     });
 
-    if (!user || !user.passwordHash || user.deletedAt) {
+    const storedHash = user?.password || user?.passwordHash;
+
+    if (!user || !storedHash || user.deletedAt) {
       await recordFailedLogin(normalizedEmail);
       return NextResponse.json(AUTH_GENERIC_ERROR, { status: 401 });
     }
 
-    const passwordValid = await bcrypt.compare(password, user.passwordHash);
+    const passwordValid = await bcrypt.compare(password, storedHash);
     if (!passwordValid) {
       await recordFailedLogin(normalizedEmail);
       return NextResponse.json(AUTH_GENERIC_ERROR, { status: 401 });
@@ -53,7 +55,7 @@ export async function POST(req) {
     const token = await signToken({
       userId: user.id,
       email: user.email,
-      role: user.role || 'USER',
+      role: user.role || "USER",
       tokenVersion: user.tokenVersion || 0,
     });
 
@@ -62,21 +64,21 @@ export async function POST(req) {
         id: user.id,
         email: user.email,
         name: user.name,
-        role: user.role || 'USER',
+        role: user.role || "USER",
       },
     });
 
-    response.cookies.set('ielts_token', token, {
+    response.cookies.set("ielts_token", token, {
       httpOnly: true,
-      secure: process.env.NODE_ENV === 'production',
-      sameSite: 'lax',
-      path: '/',
+      secure: process.env.NODE_ENV === "production",
+      sameSite: "lax",
+      path: "/",
       maxAge: 60 * 60 * 24 * 7,
     });
 
     return response;
   } catch (err) {
-    console.error('Login error:', err);
+    console.error("Login error:", err);
     return NextResponse.json(AUTH_GENERIC_ERROR, { status: 401 });
   }
 }

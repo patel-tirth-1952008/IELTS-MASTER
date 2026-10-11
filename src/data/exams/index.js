@@ -1,8 +1,9 @@
+// Auto-generated full exam registry
 import readingTest1 from "./reading/reading-test-1";
 import readingTest2 from "./reading/reading-test-2";
 import readingTest3 from "./reading/reading-test-3";
 import readingTest4 from "./reading/reading-test-4";
-import readingTest5 from "./reading/reading-test-5"; 
+import readingTest5 from "./reading/reading-test-5";
 import readingTest6 from "./reading/reading-test-6";
 import readingTest7 from "./reading/reading-test-7";
 import readingTest8 from "./reading/reading-test-8";
@@ -17,8 +18,6 @@ import readingTest16 from "./reading/reading-test-16";
 import readingTest17 from "./reading/reading-test-17";
 import readingTest18 from "./reading/reading-test-18";
 import readingTest19 from "./reading/reading-test-19";
-
-// Listening Tests
 import listeningTest1 from "./listening/listening-test-1";
 import listeningTest2 from "./listening/listening-test-2";
 import listeningTest3 from "./listening/listening-test-3";
@@ -33,8 +32,6 @@ import listeningTest11 from "./listening/listening-test-11";
 import listeningTest12 from "./listening/listening-test-12";
 import listeningTest13 from "./listening/listening-test-13";
 import listeningTest14 from "./listening/listening-test-14";
-
-// Writing Tests (ADD THESE)
 import writingTest1 from "./writing/writing-test-1";
 import writingTest2 from "./writing/writing-test-2";
 import writingTest3 from "./writing/writing-test-3";
@@ -55,8 +52,6 @@ import writingTest17 from "./writing/writing-test-17";
 import writingTest18 from "./writing/writing-test-18";
 import writingTest19 from "./writing/writing-test-19";
 import writingTest20 from "./writing/writing-test-20";
-
-// Speaking Tests (ADD THESE)
 import speakingTest1 from "./speaking/speaking-test-1";
 import speakingTest2 from "./speaking/speaking-test-2";
 import speakingTest3 from "./speaking/speaking-test-3";
@@ -78,17 +73,12 @@ import speakingTest18 from "./speaking/speaking-test-18";
 import speakingTest19 from "./speaking/speaking-test-19";
 import speakingTest20 from "./speaking/speaking-test-20";
 
-
-
-
-
-
 export const allExams = [
   readingTest1,
   readingTest2,
   readingTest3,
   readingTest4,
-  readingTest5, 
+  readingTest5,
   readingTest6,
   readingTest7,
   readingTest8,
@@ -156,13 +146,7 @@ export const allExams = [
   speakingTest17,
   speakingTest18,
   speakingTest19,
-  speakingTest20,
+  speakingTest20
 ];
 
-export function getExamById(id) {
-  return allExams.find((e) => e.id === id) ?? null;
-}
-
-export function getExamsByType(type) {
-  return allExams.filter((e) => e.type === type);
-}
+export default allExams;

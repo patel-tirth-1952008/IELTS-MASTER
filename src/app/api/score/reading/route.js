@@ -1,16 +1,15 @@
 import { NextResponse } from "next/server";
 import { requireAuth } from "@/lib/auth";
-import { rateLimit } from "@/lib/rateLimit";
+import { checkRateLimit } from "@/lib/rateLimitRedis";
 import { prisma } from "@/lib/prisma";
-import { methodGuard } from '@/lib/methodGuard';
-
-const limiter = rateLimit({ windowMs: 60 * 1000, max: 20 });
+import { methodGuard } from "@/lib/methodGuard";
 
 export async function POST(req) {
-  const methodBlock = methodGuard(req, ['POST']);
+  const methodBlock = methodGuard(req, ["POST"]);
   if (methodBlock) return methodBlock;
+
   try {
-    const rateErr = await limiter(req);
+    const rateErr = await checkRateLimit(req, 20, 60);
     if (rateErr) return rateErr;
 
     const user = await requireAuth(req);
@@ -18,8 +17,8 @@ export async function POST(req) {
       return NextResponse.json({ error: "Unauthorized access" }, { status: 401 });
     }
 
-    const body = await req.json();
-    const { examId, score, totalQuestions = 40 } = body;
+    const body = await req.json().catch(() => ({}));
+    const { examId, score, totalQuestions = 40 } = body || {};
 
     const rawScore = Number(score) || 0;
     let band = 5.0;

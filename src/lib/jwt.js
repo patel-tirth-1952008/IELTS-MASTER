@@ -18,7 +18,7 @@ function base64UrlDecode(str) {
   return Buffer.from(base64, 'base64').toString('utf8');
 }
 
-export async function signToken(payload, expiresInSeconds = 604800) {
+export function signToken(payload, expiresInSeconds = 604800) {
   const header = { alg: 'HS256', typ: 'JWT' };
   const now = Math.floor(Date.now() / 1000);
   const expPayload = { ...payload, iat: now, exp: now + expiresInSeconds };
@@ -38,7 +38,7 @@ export async function signToken(payload, expiresInSeconds = 604800) {
   return dataToSign + '.' + signature;
 }
 
-export async function verifyToken(token) {
+export function verifyToken(token) {
   if (!token || typeof token !== 'string') return null;
   const parts = token.split('.');
   if (parts.length !== 3) return null;
@@ -66,6 +66,5 @@ export async function verifyToken(token) {
   }
 }
 
-// Aliases for compatibility
 export const signJwt = signToken;
 export const verifyJwt = verifyToken;

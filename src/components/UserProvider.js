@@ -3,16 +3,9 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import { apiGet, apiPost } from "@/lib/client/api";
 
-// ── Session context ─────────────────────────────────────────
-// One session probe per browser tab, shared by the navbar, dashboard and
-// test runners. Previously each component fetched /api/stats on mount,
-// which caused repeat requests + a loading blink on every navigation.
-// The first result is cached in module scope, so subsequent navigations
-// render the signed-in state instantly.
-
 const UserContext = createContext(null);
 
-let cached = null; // { authenticated, user, stats, recent }
+let cached = null;
 let inflight = null;
 
 async function loadSession({ force = false } = {}) {
@@ -59,8 +52,6 @@ export function UserProvider({ children }) {
     return data;
   }, []);
 
-  /** Optimistic local update — used after a test is scored so the
-   *  dashboard numbers change without a refetch or page reload. */
   const applyStats = useCallback((stats) => {
     if (!stats) return;
     setState((prev) => {
@@ -73,11 +64,12 @@ export function UserProvider({ children }) {
   const signOut = useCallback(async () => {
     try {
       await apiPost("/api/auth/logout", {});
-    } catch {
+    } catch (e) {
       /* clear locally regardless */
     }
     cached = { authenticated: false, user: null, stats: null, recent: [] };
-    setState(cached);
+    setState({ authenticated: false, user: null, stats: null, recent: [] });
+    setReady(true);
   }, []);
 
   const value = useMemo(
@@ -91,7 +83,11 @@ export function UserProvider({ children }) {
       refresh,
       applyStats,
       signOut,
-      setUser: (user) => setState((prev) => ({ ...prev, user, authenticated: Boolean(user) })),
+      setUser: (user) => {
+        const updated = { ...state, user, authenticated: Boolean(user) };
+        cached = updated;
+        setState(updated);
+      },
     }),
     [ready, state, refresh, applyStats, signOut]
   );
