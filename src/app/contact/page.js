@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import Navbar from "@/components/Navbar";
+
 import Breadcrumbs from "@/components/Breadcrumbs";
 import { apiPost } from "@/lib/client/api";
 import { Mail, Send, Loader2, CheckCircle2, MessageSquare, Bug, Sparkles } from "lucide-react";
@@ -41,7 +41,7 @@ export default function ContactPage() {
 
   return (
     <div className="min-h-screen bg-[#FCF9F2]">
-      <Navbar />
+      
       <main id="main" className="page-wrap max-w-5xl py-10">
         <Breadcrumbs trail={[{ label: "Contact" }]} />
 

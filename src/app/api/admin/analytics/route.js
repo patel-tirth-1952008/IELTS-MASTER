@@ -1,3 +1,4 @@
+export const dynamic = "force-dynamic";
 import { analyticsSummary } from "@/lib/analytics";
 import { withApiGuard, jsonOk, jsonError } from "@/lib/apiGuard";
 

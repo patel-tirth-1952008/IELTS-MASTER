@@ -1,8 +1,8 @@
 "use client";
-
+import { useTestGuard } from "@/hooks/useTestGuard";
 import { useState } from "react";
 import Link from "next/link";
-import Navbar from "@/components/Navbar";
+
 import Sidebar from "@/components/Sidebar";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import { BookOpen, PenLine, Headphones, Mic, ArrowRight, ClipboardList } from "lucide-react";
@@ -15,11 +15,12 @@ const STEPS = [
 ];
 
 export default function MockTestPage() {
+  useTestGuard(true);
   const [done, setDone] = useState({});
 
   return (
     <div className="min-h-screen bg-[#FCF9F2]">
-      <Navbar />
+      
       <main id="main" className="page-wrap flex gap-6 py-10">
         <Sidebar active="/mock-test" />
         <div className="min-w-0 flex-1">

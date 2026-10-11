@@ -1,5 +1,5 @@
 import Link from "next/link";
-import Navbar from "@/components/Navbar";
+
 import { pageMetadata, structuredData } from "@/lib/site";
 import {
   BookOpen, PenLine, Headphones, Mic, Sparkles, Trophy, Layers,
@@ -87,7 +87,7 @@ export default function Home() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData({ faqs: FAQS })) }}
       />
-      <Navbar />
+      
       <main id="main">
         {/* Hero */}
         <section className="page-wrap pb-10 pt-12 text-center sm:pt-16">

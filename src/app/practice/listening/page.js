@@ -1,9 +1,9 @@
 "use client";
-
+import { useTestGuard } from "@/hooks/useTestGuard";
 import { Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
-import Navbar from "@/components/Navbar";
+
 import Breadcrumbs from "@/components/Breadcrumbs";
 import ListeningTest from "@/components/ListeningTest";
 import { getExamById, getExamsByType } from "@/data/sampleExams";
@@ -35,9 +35,10 @@ function Runner() {
 }
 
 export default function PracticeListeningPage() {
+  useTestGuard(true);
   return (
     <div className="min-h-screen bg-[#FCF9F2]">
-      <Navbar />
+      
       <main id="main" className="page-wrap max-w-4xl py-10">
         <Suspense fallback={<div className="skeleton h-96 rounded-2xl" />}>
           <Runner />

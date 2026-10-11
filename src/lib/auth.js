@@ -1,3 +1,4 @@
+import { NextResponse } from "next/server";
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
 import { cookies } from "next/headers";
@@ -184,4 +185,15 @@ export function publicUser(user) {
     twoFactorEnabled: user.twoFactorEnabled ?? false,
     createdAt: user.createdAt,
   };
+}
+
+/**
+ * Helper guard function for API routes. Returns authenticated user, or 401 NextResponse.
+ */
+export async function requireAuth(req) {
+  const user = await getSessionUser();
+  if (!user) {
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
+  return user;
 }

@@ -1,4 +1,4 @@
-import Navbar from "@/components/Navbar";
+
 import Sidebar from "@/components/Sidebar";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import ExamListFilter from "@/components/ExamListFilter";
@@ -21,7 +21,7 @@ export default function ListeningPage() {
   const exams = getExamsByType("listening");
   return (
     <div className="min-h-screen bg-[#FCF9F2]">
-      <Navbar />
+      
       <main id="main" className="page-wrap flex gap-6 py-10">
         <Sidebar active="/listening" />
         <div className="min-w-0 flex-1">

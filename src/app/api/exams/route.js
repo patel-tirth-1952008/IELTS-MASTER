@@ -1,3 +1,4 @@
+export const dynamic = "force-dynamic";
 import { sampleExams, getExamsByType, EXAM_TYPES } from "@/data/sampleExams";
 import { withApiGuard, jsonError, jsonCached } from "@/lib/apiGuard";
 

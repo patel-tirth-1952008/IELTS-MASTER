@@ -1,5 +1,5 @@
 import Link from "next/link";
-import Navbar from "@/components/Navbar";
+
 import Breadcrumbs from "@/components/Breadcrumbs";
 import { pageMetadata } from "@/lib/site";
 import { ShieldCheck, Eye, Database, Mail } from "lucide-react";
@@ -54,7 +54,7 @@ const SECTIONS = [
 export default function PrivacyPage() {
   return (
     <div className="min-h-screen bg-[#FCF9F2]">
-      <Navbar />
+      
       <main id="main" className="page-wrap max-w-3xl py-10">
         <Breadcrumbs trail={[{ label: "Privacy" }]} />
         <h1 className="type-h1">Privacy &amp; cookies</h1>

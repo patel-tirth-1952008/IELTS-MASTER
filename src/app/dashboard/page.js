@@ -4,7 +4,7 @@ import { useEffect } from "react";
 import Link from "next/link";
 import dynamic from "next/dynamic";
 import { useRouter } from "next/navigation";
-import Navbar from "@/components/Navbar";
+
 import Breadcrumbs from "@/components/Breadcrumbs";
 import ScoreCard from "@/components/ScoreCard";
 import XPBar from "@/components/XPBar";
@@ -51,7 +51,7 @@ export default function DashboardPage() {
   if (!ready || !authenticated) {
     return (
       <div className="min-h-screen bg-[#FCF9F2]">
-        <Navbar />
+        
         <main className="page-wrap space-y-4 py-10">
           <div className="skeleton h-10 w-64 rounded-xl" />
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -76,7 +76,7 @@ export default function DashboardPage() {
 
   return (
     <div className="min-h-screen bg-[#FCF9F2]">
-      <Navbar />
+      
       <main id="main" className="page-wrap py-10">
         <Breadcrumbs trail={[{ label: "Dashboard" }]} />
         <div className="flex flex-wrap items-center justify-between gap-3">

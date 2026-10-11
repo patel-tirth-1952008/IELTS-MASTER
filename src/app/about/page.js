@@ -1,5 +1,5 @@
 import Link from "next/link";
-import Navbar from "@/components/Navbar";
+
 import Breadcrumbs from "@/components/Breadcrumbs";
 import { pageMetadata } from "@/lib/site";
 import {
@@ -67,7 +67,7 @@ const FAQ_LINKS = [
 export default function AboutPage() {
   return (
     <div className="min-h-screen bg-[#FCF9F2]">
-      <Navbar />
+      
       <main id="main" className="page-wrap max-w-4xl py-10">
         <Breadcrumbs trail={[{ label: "About" }]} />
         <h1 className="type-h1 max-w-2xl">

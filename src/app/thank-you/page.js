@@ -1,5 +1,5 @@
 import Link from "next/link";
-import Navbar from "@/components/Navbar";
+
 import Breadcrumbs from "@/components/Breadcrumbs";
 import { pageMetadata } from "@/lib/site";
 import { CheckCircle2, ArrowRight, BookOpen, Trophy, BarChart3 } from "lucide-react";
@@ -35,7 +35,7 @@ const NEXT_STEPS = [
 export default function ThankYouPage() {
   return (
     <div className="min-h-screen bg-[#FCF9F2]">
-      <Navbar />
+      
       <main id="main" className="page-wrap max-w-3xl py-14">
         <Breadcrumbs trail={[{ label: "Thank you" }]} />
         <div className="text-center">

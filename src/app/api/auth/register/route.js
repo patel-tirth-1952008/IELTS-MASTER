@@ -1,3 +1,5 @@
+import { checkRateLimit } from '@/lib/rateLimitRedis';
+import { secureApiGuard } from '@/lib/apiSecurity';
 import { prisma } from "@/lib/prisma";
 import { hashPassword, publicUser } from "@/lib/auth";
 import {
@@ -11,6 +13,9 @@ import {
 import { getClientIp } from "@/lib/rateLimit";
 import { sendVerificationEmail } from "@/lib/mailer";
 import { withApiGuard, jsonError, jsonOk } from "@/lib/apiGuard";
+import { AUTH_GENERIC_ERROR, responseJitter } from '@/lib/antiEnum';
+import { pickSafe, USER_REGISTER_FIELDS } from '@/lib/pickSafe';
+import { methodGuard } from '@/lib/methodGuard';
 
 const CODE_TTL_MS = 15 * 60 * 1000;
 

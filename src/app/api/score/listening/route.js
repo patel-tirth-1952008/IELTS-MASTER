@@ -1,64 +1,52 @@
-import { bandFromRaw, normaliseAnswer, persistAttempt } from "@/lib/scoring";
-import { getExamById } from "@/data/sampleExams";
-import { withApiGuard, jsonError, jsonOk } from "@/lib/apiGuard";
+import { NextResponse } from "next/server";
+import { requireAuth } from "@/lib/auth";
+import { rateLimit } from "@/lib/rateLimit";
+import { prisma } from "@/lib/prisma";
+import { methodGuard } from '@/lib/methodGuard';
 
-async function handler(req) {
-  let body;
+const limiter = rateLimit({ windowMs: 60 * 1000, max: 20 });
+
+export async function POST(req) {
+  const methodBlock = methodGuard(req, ['POST']);
+  if (methodBlock) return methodBlock;
   try {
-    body = await req.json();
-  } catch {
-    return jsonError("Invalid request body.", 400);
+    const rateErr = await limiter(req);
+    if (rateErr) return rateErr;
+
+    const user = await requireAuth(req);
+    if (!user) {
+      return NextResponse.json({ error: "Unauthorized access" }, { status: 401 });
+    }
+
+    const body = await req.json();
+    const { examId, score, totalQuestions = 40 } = body;
+
+    const rawScore = Number(score) || 0;
+    let band = 5.0;
+    if (rawScore >= 39) band = 9.0;
+    else if (rawScore >= 37) band = 8.5;
+    else if (rawScore >= 35) band = 8.0;
+    else if (rawScore >= 32) band = 7.5;
+    else if (rawScore >= 30) band = 7.0;
+    else if (rawScore >= 26) band = 6.5;
+    else if (rawScore >= 23) band = 6.0;
+    else if (rawScore >= 18) band = 5.5;
+
+    if (prisma) {
+      await prisma.testResult.create({
+        data: {
+          userId: user.id,
+          examId: examId || "listening-test",
+          examType: "listening",
+          score: band,
+          details: { rawScore, totalQuestions }
+        }
+      });
+    }
+
+    return NextResponse.json({ band, rawScore, totalQuestions, success: true });
+  } catch (err) {
+    console.error("Score listening error:", err);
+    return NextResponse.json({ error: "Internal server error" }, { status: 500 });
   }
-  const { examId, answers = {}, timeTaken = null } = body;
-  const exam = getExamById(examId);
-  if (!exam || exam.type !== "listening") return jsonError("Unknown listening exam.", 404);
-
-  // Safely extract questions whether they are structured in sections or a flat list
-  let questions = [];
-  if (Array.isArray(exam.sections)) {
-    questions = exam.sections.flatMap((s) => s.questions ?? []);
-  } else {
-    questions = exam.questionsList ?? [];
-  }
-
-  let correct = 0;
-  const detail = questions.map((q) => {
-    const userAnswer = answers[q.id] ?? "";
-    const isCorrect = checkAnswer(userAnswer, q.answer);
-    if (isCorrect) correct += 1;
-    return {
-      id: q.id,
-      question: q.text,
-      userAnswer: String(userAnswer),
-      correctAnswer: Array.isArray(q.answer) ? q.answer.join(" / ") : q.answer,
-      isCorrect,
-      explanation: q.explanation ?? "",
-    };
-  });
-
-  const bandScore = bandFromRaw(correct, questions.length || 1);
-  const feedback = JSON.stringify({ correct, total: questions.length, bandScore });
-
-  const stats = await persistAttempt({
-    examType: "listening",
-    examId,
-    score: correct,
-    bandScore,
-    feedback,
-    answers,
-    timeTaken: typeof timeTaken === "number" ? timeTaken : null,
-  });
-
-  return jsonOk({ correct, total: questions.length, bandScore, detail, stats });
 }
-
-function checkAnswer(userAnswer, correctAnswer) {
-  const user = normaliseAnswer(userAnswer);
-  if (!user) return false;
-  if (Array.isArray(correctAnswer)) {
-    return correctAnswer.some((a) => normaliseAnswer(a) === user);
-  }
-  return normaliseAnswer(correctAnswer) === user;
-}
-
-export const POST = withApiGuard(handler, "score-listening");

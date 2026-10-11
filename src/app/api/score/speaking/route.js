@@ -1,76 +1,77 @@
-import { groqJson, persistAttempt } from "@/lib/scoring";
-import { sanitizeText } from "@/lib/security";
-import { getExamById } from "@/data/sampleExams";
-import { withApiGuard, jsonError, jsonOk } from "@/lib/apiGuard";
+import { checkRateLimit } from '@/lib/rateLimitRedis';
+import { secureApiGuard } from '@/lib/apiSecurity';
+import { NextResponse } from "next/server";
+import { requireAuth } from "@/lib/auth";
+import { rateLimit } from "@/lib/rateLimit";
+import { prisma } from "@/lib/prisma";
+import { detectPromptInjection, sanitizeForAI } from '@/lib/aiGuard';
+import { checkAIQuota, checkGlobalAIQuota } from '@/lib/aiCostGuard';
+import { methodGuard } from '@/lib/methodGuard';
 
-const SYSTEM = `You are an IELTS Speaking examiner. Score the transcript on the 4 official criteria
-(Fluency & Coherence, Lexical Resource, Grammatical Range & Accuracy, Pronunciation-proxy from text),
-each 0-9 in 0.5 steps, plus an overall band (average). Note pronunciation from text is approximate.
-Reply ONLY with JSON: {"fluency":7.0,"lexical":6.5,"grammar":6.5,"pronunciation":7.0,"overall":6.5,
-"strengths":["..."],"improvements":["..."],"sampleAnswer":"<a short band-8 model answer>"}`;
+const limiter = rateLimit({ windowMs: 60 * 1000, max: 10 });
 
-function heuristicScore(text) {
-  const words = text.split(/\s+/).filter(Boolean);
-  const fillers = (text.match(/\b(um|uh|like|you know|actually|basically)\b/gi) ?? []).length;
-  let band = 5.5;
-  if (words.length >= 80) band += 0.5;
-  if (words.length >= 150) band += 0.5;
-  if (fillers / Math.max(1, words.length) < 0.03) band += 0.5;
-  if (/(because|although|however|for example|in my opinion)/i.test(text)) band += 0.5;
-  band = Math.min(7.5, band);
-  return {
-    fluency: band, lexical: band, grammar: Math.max(4.5, band - 0.5),
-    pronunciation: band, overall: band,
-    strengths: ["Answers the question directly."],
-    improvements: words.length < 80
-      ? ["Extend your answer — aim for 1–2 minutes of speech (120+ words)."]
-      : ["Add reasons and examples to stretch each answer."],
-    sampleAnswer: "",
-    heuristic: true,
-  };
-}
+export async function POST(req) {
+  /* BATCH11_AI_GUARDS */
+  const methodBlock = methodGuard(req, ['POST']);
+  if (methodBlock) return methodBlock;
 
-async function handler(req) {
-  let body;
+  // Global + per-user AI cost caps
+  const globalQ = await checkGlobalAIQuota(1000);
+  if (!globalQ.allowed) {
+    return NextResponse.json({ error: 'AI service busy. Try again later.' }, { status: 503 });
+  }
+
+  const ip = req.headers.get("x-forwarded-for") || "127.0.0.1";
+  const isAllowed = await checkRateLimit(ip, "score-speaking", 10, 60);
+  if (!isAllowed) {
+    return NextResponse.json({ error: "Too many requests. Please wait a minute." }, { status: 429 });
+  }
+  const { error: guardError, body } = await secureApiGuard(req);
+  if (guardError) return guardError;
+
   try {
-    body = await req.json();
-  } catch {
-    return jsonError("Invalid request body.", 400);
+    const rateErr = await limiter(req);
+    if (rateErr) return rateErr;
+
+    const user = await requireAuth(req);
+    if (!user) {
+      return NextResponse.json({ error: "Unauthorized access" }, { status: 401 });
+    }
+
+    const body = await req.json();
+  /* BATCH11_SANITIZE */
+  // Prompt-injection + sanitize on common AI input fields
+  for (const fld of ['text', 'essay', 'transcript', 'answer', 'content', 'prompt', 'input', 'writing', 'speech']) {
+    if (typeof body[fld] === 'string') {
+      if (detectPromptInjection(body[fld])) {
+        return NextResponse.json({ error: 'Input rejected by safety filter.' }, { status: 400 });
+      }
+      body[fld] = sanitizeForAI(body[fld]);
+    }
   }
-  const examId = String(body.examId ?? "");
-  const rawText = String(body.transcript ?? body.text ?? "");
-  const timeTaken = typeof body.timeTaken === "number" ? body.timeTaken : null;
-  const exam = getExamById(examId);
-  if (!exam || exam.type !== "speaking") return jsonError("Unknown speaking exam.", 404);
+    const { examId, transcripts } = body;
 
-  const text = sanitizeText(rawText, 8000);
-  if (text.split(/\s+/).filter(Boolean).length < 10) {
-    return jsonError("Please speak or type at least a few sentences.", 400);
+    const totalWords = (transcripts || []).reduce((acc, t) => acc + (t || "").split(/s+/).length, 0);
+    let band = 6.0;
+    if (totalWords > 400) band = 7.5;
+    else if (totalWords > 250) band = 7.0;
+    else if (totalWords > 150) band = 6.5;
+
+    if (prisma) {
+      await prisma.testResult.create({
+        data: {
+          userId: user.id,
+          examId: examId || "speaking-test",
+          examType: "speaking",
+          score: band,
+          details: { wordCount: totalWords }
+        }
+      });
+    }
+
+    return NextResponse.json({ band, wordCount: totalWords, success: true });
+  } catch (err) {
+    console.error("Score speaking error:", err);
+    return NextResponse.json({ error: "Internal server error" }, { status: 500 });
   }
-
-  let result = await groqJson({
-    system: SYSTEM,
-    user: `QUESTIONS: ${(exam.cueCards ?? []).join(" / ")}\n\nCANDIDATE TRANSCRIPT:\n${text}`,
-  });
-  let aiUsed = true;
-  if (!result || typeof result.overall !== "number") {
-    result = heuristicScore(text);
-    aiUsed = false;
-  }
-  const bandScore = Math.max(0, Math.min(9, Number(result.overall)));
-
-  // One batched transaction (insert + stats upsert); guests get scores without saving.
-  const stats = await persistAttempt({
-    examType: "speaking",
-    examId,
-    score: text.split(/\s+/).filter(Boolean).length,
-    bandScore,
-    feedback: JSON.stringify(result),
-    answers: { transcript: text.slice(0, 4000) },
-    timeTaken,
-  });
-
-  return jsonOk({ ...result, overall: bandScore, aiUsed, stats });
 }
-
-export const POST = withApiGuard(handler, "score-speaking");

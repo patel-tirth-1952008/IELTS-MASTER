@@ -1,6 +1,8 @@
 import { prisma } from "@/lib/prisma";
 import { isValidEmail, normalizeEmail, sanitizeText, sanitizeName } from "@/lib/security";
 import { withApiGuard, jsonError, jsonOk } from "@/lib/apiGuard";
+import { methodGuard } from '@/lib/methodGuard';
+import { responseJitter } from '@/lib/antiEnum';
 
 // Stores contact messages server-side (3 per 15 min per IP, rate limited).
 async function handler(req, ctx) {

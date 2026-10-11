@@ -1,3 +1,4 @@
+export const dynamic = "force-dynamic";
 import { getCurrentUser, getSessionUser, publicUser } from "@/lib/auth";
 import { withApiGuard, jsonOk } from "@/lib/apiGuard";
 

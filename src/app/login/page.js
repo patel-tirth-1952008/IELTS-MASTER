@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import Navbar from "@/components/Navbar";
+
 import PasswordMeter, { scorePassword } from "@/components/PasswordMeter";
 import { useUser } from "@/components/UserProvider";
 import { apiPost } from "@/lib/client/api";
@@ -168,7 +168,7 @@ export default function LoginPage() {
 
   return (
     <div className="min-h-screen bg-[#FCF9F2]">
-      <Navbar />
+      
       <main id="main" className="page-wrap flex flex-col py-10 lg:py-14">
         <div className="mx-auto grid w-full max-w-5xl gap-8 lg:grid-cols-[1.05fr_minmax(0,420px)] lg:items-start">
           {/* ── CTA block: sits ABOVE the form fields so the value and the

@@ -2,6 +2,8 @@ import { prisma } from "@/lib/prisma";
 import { hashPassword, verifyPassword, revokeAllSessions } from "@/lib/auth";
 import { validatePasswordStrength } from "@/lib/security";
 import { withApiGuard, jsonError, jsonOk } from "@/lib/apiGuard";
+import { methodGuard } from '@/lib/methodGuard';
+import { responseJitter } from '@/lib/antiEnum';
 
 // Changing a password requires: an authenticated session, a valid CSRF
 // token, and the current password. All other devices are signed out.

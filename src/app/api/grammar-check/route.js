@@ -1,42 +1,86 @@
-import { groqJson } from "@/lib/scoring";
-import { sanitizeText } from "@/lib/security";
-import { withApiGuard, jsonError, jsonOk } from "@/lib/apiGuard";
+import { NextResponse } from 'next/server';
+import { getSessionUser } from '@/lib/auth';
+import { detectPromptInjection, sanitizeForAI } from '@/lib/aiGuard';
+import { checkAIQuota, checkGlobalAIQuota } from '@/lib/aiCostGuard';
+import { methodGuard } from '@/lib/methodGuard';
+import { checkRateLimit } from '@/lib/rateLimitRedis';
 
-const SYSTEM = `You are a friendly English grammar coach. Check the sentence(s) and reply ONLY with JSON:
-{"corrected":"<full corrected text>","issues":[{"original":"...","fix":"...","rule":"<short grammar rule name>"}],
-"score":<0-100>,"tip":"<one short improvement tip>"}`;
+export async function POST(req) {
+  const methodBlock = methodGuard(req, ['POST']);
+  if (methodBlock) return methodBlock;
 
-async function handler(req) {
-  let body;
+  const globalQ = await checkGlobalAIQuota(1000);
+  if (!globalQ.allowed) {
+    return NextResponse.json({ error: 'AI service busy. Try again later.' }, { status: 503 });
+  }
+
+  const ip = req.headers.get('x-forwarded-for') || '127.0.0.1';
+  const rateCheck = await checkRateLimit(ip, 'grammar-check', 10, 60);
+  if (!rateCheck.allowed) {
+    return NextResponse.json({ error: 'Rate limit exceeded. Please try again later.' }, { status: 429 });
+  }
+
+  const user = await getSessionUser(req);
+  if (user?.id) {
+    const q = await checkAIQuota(user.id, 50);
+    if (!q.allowed) {
+      return NextResponse.json({ error: q.reason || 'AI daily quota exceeded' }, { status: 429 });
+    }
+  }
+
   try {
-    body = await req.json();
-  } catch {
-    return jsonError("Invalid request body.", 400);
-  }
-  const text = sanitizeText(body.text, 1500);
-  if (text.trim().length < 5) return jsonError("Please enter a sentence to check.", 400);
+    const body = await req.json();
+    let text = body?.text || '';
 
-  const ai = await groqJson({ system: SYSTEM, user: text, maxTokens: 800 });
-  if (ai && ai.corrected) {
-    return jsonOk({ ...ai, aiUsed: true });
-  }
+    if (!text || typeof text !== 'string') {
+      return NextResponse.json({ error: 'Text is required for grammar check.' }, { status: 400 });
+    }
 
-  // Offline fallback: a few common fixes so the tool still feels alive.
-  let corrected = text
-    .replace(/\bi\b/g, "I")
-    .replace(/\s+([.,!?])/g, "$1")
-    .replace(/([.!?])\s*([a-z])/g, (_, p, c) => `${p} ${c.toUpperCase()}`);
-  corrected = corrected.charAt(0).toUpperCase() + corrected.slice(1);
-  const changed = corrected !== text;
-  return jsonOk({
-    corrected,
-    issues: changed
-      ? [{ original: text.slice(0, 80), fix: corrected.slice(0, 80), rule: "Capitalisation & spacing" }]
-      : [],
-    score: changed ? 82 : 95,
-    tip: "AI detail is unavailable — add a GROQ_API_KEY for full grammar explanations.",
-    aiUsed: false,
-  });
+    if (detectPromptInjection(text)) {
+      return NextResponse.json({ error: 'Input rejected by safety filter.' }, { status: 400 });
+    }
+
+    text = sanitizeForAI(text);
+
+    const apiKey = process.env.GROQ_API_KEY;
+    if (!apiKey) {
+      return NextResponse.json({ error: 'AI service configuration missing.' }, { status: 500 });
+    }
+
+    const groqRes = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+      method: 'POST',
+      headers: {
+        'Authorization': 'Bearer ' + apiKey,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        model: 'llama-3.3-70b-versatile',
+        messages: [
+          {
+            role: 'system',
+            content: 'You are an expert IELTS grammar assistant. Analyze the user text for grammar, vocabulary, sentence structure, and cohesion. Return JSON with fields: corrections (array), score (number), suggestions (array).',
+          },
+          {
+            role: 'user',
+            content: text,
+          },
+        ],
+        temperature: 0.3,
+      }),
+    });
+
+    if (!groqRes.ok) {
+      const errText = await groqRes.text();
+      console.error('Groq API error:', errText);
+      return NextResponse.json({ error: 'Grammar check service temporarily unavailable.' }, { status: 502 });
+    }
+
+    const data = await groqRes.json();
+    const resultText = data?.choices?.[0]?.message?.content || '{}';
+
+    return NextResponse.json({ result: resultText, raw: data });
+  } catch (err) {
+    console.error('Grammar check error:', err);
+    return NextResponse.json({ error: 'Grammar check failed. Please try again.' }, { status: 500 });
+  }
 }
-
-export const POST = withApiGuard(handler, "grammar-check");

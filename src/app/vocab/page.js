@@ -1,7 +1,7 @@
 "use client";
 
 import { memo, useCallback, useMemo, useState } from "react";
-import Navbar from "@/components/Navbar";
+
 import Sidebar from "@/components/Sidebar";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import { useUser } from "@/components/UserProvider";
@@ -123,7 +123,7 @@ export default function VocabPage() {
 
   return (
     <div className="min-h-screen bg-[#FCF9F2]">
-      <Navbar />
+      
       <main id="main" className="page-wrap flex gap-6 py-10">
         <Sidebar active="/vocab" />
         <div className="min-w-0 flex-1">
