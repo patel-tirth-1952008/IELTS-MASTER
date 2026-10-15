@@ -6,18 +6,16 @@ import { rateLimit } from "@/lib/rateLimit";
 import { prisma } from "@/lib/prisma";
 import Groq from "groq-sdk";
 import { detectPromptInjection, sanitizeForAI } from '@/lib/aiGuard';
-import { checkAIQuota, checkGlobalAIQuota } from '@/lib/aiCostGuard';
+import { checkGlobalAIQuota } from '@/lib/aiCostGuard';
 import { methodGuard } from '@/lib/methodGuard';
 
 const limiter = rateLimit({ windowMs: 60 * 1000, max: 10 });
 
 // safetyFilter: Active AI Prompt Injection Defense
 export async function POST(req) {
-  /* BATCH11_AI_GUARDS */
   const methodBlock = methodGuard(req, ['POST']);
   if (methodBlock) return methodBlock;
 
-  // Global + per-user AI cost caps
   const globalQ = await checkGlobalAIQuota(1000);
   if (!globalQ.allowed) {
     return NextResponse.json({ error: 'AI service busy. Try again later.' }, { status: 503 });
@@ -25,10 +23,11 @@ export async function POST(req) {
 
   const ip = req.headers.get("x-forwarded-for") || "127.0.0.1";
   const isAllowed = await checkRateLimit(ip, "score-writing", 10, 60);
-  if (!isAllowed) {
+  if (isAllowed && !isAllowed.allowed) {
     return NextResponse.json({ error: "Too many requests. Please wait a minute." }, { status: 429 });
   }
-  const { error: guardError, body } = await secureApiGuard(req);
+
+  const { error: guardError } = await secureApiGuard(req);
   if (guardError) return guardError;
 
   try {
@@ -40,18 +39,17 @@ export async function POST(req) {
       return NextResponse.json({ error: "Unauthorized access. Please log in." }, { status: 401 });
     }
 
-    const body = await req.json();
-  /* BATCH11_SANITIZE */
-  // Prompt-injection + sanitize on common AI input fields
-  for (const fld of ['text', 'essay', 'transcript', 'answer', 'content', 'prompt', 'input', 'writing', 'speech']) {
-    if (typeof body[fld] === 'string') {
-      if (detectPromptInjection(body[fld])) {
-        return NextResponse.json({ error: 'Input rejected by safety filter.' }, { status: 400 });
+    const body = await req.json().catch(() => ({}));
+
+    for (const fld of ['text', 'essay', 'transcript', 'answer', 'content', 'prompt', 'input', 'writing', 'speech']) {
+      if (typeof body[fld] === 'string') {
+        if (detectPromptInjection(body[fld])) {
+          return NextResponse.json({ error: 'Input rejected by safety filter.' }, { status: 400 });
+        }
+        body[fld] = sanitizeForAI(body[fld]);
       }
-      body[fld] = sanitizeForAI(body[fld]);
     }
-  }
-    const { examId, task1Response, task2Response } = body;
+    const { examId, task1Response, task2Response } = body || {};
 
     const t1 = (task1Response || "").trim();
     const t2 = (task2Response || "").trim();
@@ -83,13 +81,14 @@ Task 2: ${t2}`;
     }
 
     if (prisma) {
-      await prisma.testResult.create({
+      await prisma.submission.create({
         data: {
           userId: user.id,
           examId: examId || "writing-test",
           examType: "writing",
-          score: overallBand,
-          details: { task1Length: t1.length, task2Length: t2.length, feedback }
+          bandScore: overallBand,
+          feedback: feedback,
+          answers: { task1Length: t1.length, task2Length: t2.length }
         }
       });
     }

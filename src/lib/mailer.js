@@ -7,7 +7,7 @@ export async function sendEmail({ to, subject, body, html }) {
 
   if (!process.env.RESEND_API_KEY || process.env.RESEND_API_KEY === 'your_resend_api_key_here') {
     console.log('\n--------------------------------------------------');
-    console.log('📧 [MAILER: DEV MOCK MODE]');
+    console.log('?? [MAILER: DEV MOCK MODE]');
     console.log('To:', to);
     console.log('Subject:', subject);
     console.log('Body:', content);
@@ -16,7 +16,6 @@ export async function sendEmail({ to, subject, body, html }) {
   }
 
   try {
-    // Resend Free Tier requires onboarding@resend.dev until custom domain is verified
     const fromAddress = 'IELTS Master <onboarding@resend.dev>';
 
     const data = await resend.emails.send({
@@ -28,10 +27,10 @@ export async function sendEmail({ to, subject, body, html }) {
         : '<div style="font-family: sans-serif; padding: 20px;">' + content.replace(/\n/g, '<br/>') + '</div>',
     });
 
-    console.log('✅ [MAILER: SUCCESS] Email sent via Resend ID:', data?.id);
+    console.log('? [MAILER: SUCCESS] Email sent via Resend ID:', data?.id);
     return { success: true, data };
   } catch (error) {
-    console.error('❌ [MAILER: ERROR] Failed to send email:', error);
+    console.error('? [MAILER: ERROR] Failed to send email:', error);
     return { success: false, error: error?.message || 'Email sending failed' };
   }
 }
@@ -54,16 +53,28 @@ export async function sendVerificationEmail(to, code) {
 export async function sendPasswordResetEmail(to, resetToken) {
   const appUrl = process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000';
   const resetUrl = appUrl + '/reset-password?token=' + resetToken;
-  const subject = 'Reset your IELTS Master password';
+  const subject = resetToken + ' is your IELTS Master password reset code';
   const html = `
     <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; border: 1px solid #e0e0e0; border-radius: 8px;">
-      <h2 style="color: #4F46E5; margin-bottom: 20px;">Password Reset Request</h2>
-      <p style="font-size: 16px; color: #333;">Click the button below to reset your password:</p>
-      <div style="text-align: center; margin: 25px 0;">
-        <a href="${resetUrl}" style="background-color: #4F46E5; color: white; padding: 12px 24px; text-decoration: none; border-radius: 6px; font-weight: bold; display: inline-block;">Reset Password</a>
+      <h2 style="color: #4F46E5; margin-bottom: 15px;">Password Reset Request</h2>
+      <p style="font-size: 15px; color: #333; margin-bottom: 10px;">Your 6-digit password reset code is:</p>
+      
+      <!-- Big Readable Code Box -->
+      <div style="background-color: #EEF2FF; border: 1px solid #C7D2FE; padding: 16px; border-radius: 8px; font-size: 32px; font-weight: bold; letter-spacing: 6px; text-align: center; color: #3730A3; margin: 20px 0;">
+        ${resetToken}
       </div>
-      <p style="font-size: 14px; color: #6B7280;">Or copy and paste this URL into your browser:<br/><a href="${resetUrl}">${resetUrl}</a></p>
-      <p style="font-size: 14px; color: #6B7280; margin-top: 20px;">This link expires in 15 minutes.</p>
+
+      <p style="font-size: 14px; color: #4B5563; text-align: center; margin-bottom: 20px;">
+        Enter this code directly on the website reset password screen.
+      </p>
+
+      <hr style="border: 0; border-top: 1px solid #E5E7EB; margin: 20px 0;" />
+
+      <p style="font-size: 14px; color: #6B7280;">Or if you are on the same device where the server is running, click below:</p>
+      <div style="text-align: center; margin: 15px 0;">
+        <a href="${resetUrl}" style="background-color: #4F46E5; color: white; padding: 10px 20px; text-decoration: none; border-radius: 6px; font-weight: bold; display: inline-block;">Reset Password Button</a>
+      </div>
+      <p style="font-size: 13px; color: #9CA3AF; margin-top: 15px;">This code expires in 20 minutes.</p>
     </div>
   `;
   return sendEmail({ to, subject, body: html, html });
