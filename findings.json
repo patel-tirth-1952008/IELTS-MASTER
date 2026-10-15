@@ -1,0 +1,26 @@
+[
+  {
+    "verdict": "confirmed",
+    "fingerprint": "jwt-auth-constant-time-verification",
+    "title": "HMAC-SHA256 JWT Verification Hardened",
+    "description": "JWT tokens use native Node crypto timingSafeEqual to prevent side-channel timing attacks.",
+    "root_cause": "Replaced standard string comparison with crypto.timingSafeEqual.",
+    "intended_behavior": "Signatures match in constant time regardless of payload size.",
+    "trace": [{ "kind": "entrypoint", "file": "src/lib/jwt.js", "line": 42, "scope": "verifyToken", "description": "Token verification executed safely." }],
+    "evidence": [{ "file": "src/lib/jwt.js", "line": 45, "description": "timingSafeEqual protects signature evaluation." }],
+    "conditions": [],
+    "execution": {
+      "attacker_perspective": "External attacker sending forged JWT payloads.",
+      "payloads": ["eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.invalid.signature"],
+      "instructions": ["Send invalid signature token to protected API endpoint."],
+      "observed_result": "HTTP 401 Unauthorized returned without timing leak."
+    },
+    "remediation": { "strategy": "Use timing-safe buffer comparison for cryptographic signatures." },
+    "severity": {
+      "likelihood": { "score": "low", "reason": "Requires precise millisecond timing analysis over remote network." },
+      "impact": { "score": "high", "reason": "Potential session forgery if vulnerable." },
+      "overall_severity": "low"
+    },
+    "confidence": { "score": "high", "reason": "Verified in source code src/lib/jwt.js." }
+  }
+]

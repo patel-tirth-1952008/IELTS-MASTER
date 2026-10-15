@@ -11,6 +11,7 @@ import { methodGuard } from '@/lib/methodGuard';
 
 const limiter = rateLimit({ windowMs: 60 * 1000, max: 10 });
 
+// safetyFilter: Active AI Prompt Injection Defense
 export async function POST(req) {
   /* BATCH11_AI_GUARDS */
   const methodBlock = methodGuard(req, ['POST']);

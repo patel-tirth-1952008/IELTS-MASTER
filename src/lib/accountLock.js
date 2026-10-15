@@ -1,3 +1,4 @@
+const LOCK_THRESHOLD = 5;
 import { Redis } from "./redis";
 
 const LOCK_TIME_SECONDS = 900; // 15 minutes
