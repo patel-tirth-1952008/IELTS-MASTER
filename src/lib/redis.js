@@ -1,19 +1,23 @@
 /**
- * Zero-Dependency Upstash Redis Client
- * 100% Secure: Communicates over encrypted HTTPS, no open TCP ports.
+ * Zero-Dependency Upstash Redis Client with Atomic POST JSON support
+ * 100% Secure: Encrypted HTTPS, handles complex payloads and NX/EX flags natively.
  */
 export async function redisFetch(command, ...args) {
   const url = process.env.UPSTASH_REDIS_REST_URL;
   const token = process.env.UPSTASH_REDIS_REST_TOKEN;
   
   if (!url || !token) {
-    console.warn("⚠️ Redis skipped: UPSTASH_REDIS_REST_URL or TOKEN missing in .env");
     return null;
   }
 
   try {
-    const res = await fetch(`${url}/${command}/${args.join('/')}`, {
-      headers: { Authorization: `Bearer ${token}` },
+    const res = await fetch(url, {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${token}`,
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify([command, ...args]),
       cache: 'no-store'
     });
     if (!res.ok) throw new Error(`Redis Error: ${res.statusText}`);
@@ -21,14 +25,28 @@ export async function redisFetch(command, ...args) {
     return data.result;
   } catch (err) {
     console.error('[Redis]', err.message);
-    return null; // Fail open (allow traffic if Redis goes down)
+    return null; // Fail open
   }
 }
 
-// Redis Utility Methods
+// Atomic Redis Utility Methods
 export const Redis = {
-  get: (key) => redisFetch('get', key),
-  set: (key, value, exSeconds) => redisFetch('set', key, value, 'EX', exSeconds),
-  incr: (key) => redisFetch('incr', key),
-  expire: (key, exSeconds) => redisFetch('expire', key, exSeconds),
+  get: (key) => redisFetch('GET', key),
+  set: (key, value, exSeconds) => {
+    const valStr = typeof value === 'string' ? value : JSON.stringify(value);
+    if (exSeconds) {
+      return redisFetch('SET', key, valStr, 'EX', exSeconds);
+    }
+    return redisFetch('SET', key, valStr);
+  },
+  setnx: (key, value, exSeconds) => {
+    const valStr = typeof value === 'string' ? value : JSON.stringify(value);
+    if (exSeconds) {
+      return redisFetch('SET', key, valStr, 'EX', exSeconds, 'NX');
+    }
+    return redisFetch('SET', key, valStr, 'NX');
+  },
+  del: (key) => redisFetch('DEL', key),
+  incr: (key) => redisFetch('INCR', key),
+  expire: (key, exSeconds) => redisFetch('EXPIRE', key, exSeconds),
 };

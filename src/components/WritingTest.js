@@ -3,8 +3,8 @@
 import { useEffect, useState } from "react";
 import Timer from "./Timer";
 import { useUser } from "@/components/UserProvider";
-import { apiPost } from "@/lib/client/api";
-import { Loader2, Send, Sparkles, CheckCircle2, AlertCircle } from "lucide-react";
+import { apiPost, apiGet, apiDelete } from "@/lib/client/api";
+import { Loader2, Send, Sparkles, CheckCircle2, AlertCircle, Trash2 } from "lucide-react";
 
 function Task1Visual({ examId }) {
   if (examId === "writing-test-1") {

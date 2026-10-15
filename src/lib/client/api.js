@@ -58,3 +58,6 @@ export async function apiFetch(path, { method = "GET", body, headers = {}, signa
 
 export const apiGet = (path, opts) => apiFetch(path, { ...opts, method: "GET" });
 export const apiPost = (path, body, opts) => apiFetch(path, { ...opts, method: "POST", body });
+
+
+export const apiDelete = (path, opts) => apiFetch(path, { ...opts, method: "DELETE" });

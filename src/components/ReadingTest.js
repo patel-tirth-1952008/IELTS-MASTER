@@ -3,14 +3,56 @@
 import { useEffect, useMemo, useState } from "react";
 import Timer from "./Timer";
 import { useUser } from "@/components/UserProvider";
-import { apiPost } from "@/lib/client/api";
-import { CheckCircle2, XCircle, Loader2, Send } from "lucide-react";
+import { apiPost, apiGet, apiDelete } from "@/lib/client/api";
+import { CheckCircle2, XCircle, Loader2, Send, Trash2 } from "lucide-react";
 
 export default function ReadingTest({ exam }) {
   const { applyStats } = useUser();
   const [mounted, setMounted] = useState(false);
   const [answers, setAnswers] = useState({});
   const [result, setResult] = useState(null);
+  const [pastSub, setPastSub] = useState(null);
+  const [loadingPast, setLoadingPast] = useState(true);
+
+  useEffect(() => {
+    if (!exam?.id) return;
+    apiGet(`/api/submissions?examId=${exam.id}`)
+      .then((res) => {
+        if (res?.submission) {
+          setPastSub(res.submission);
+          const detail = res.submission.answers?.detail || [];
+          const pastAnswers = {};
+          detail.forEach((d) => {
+            if (d.userAnswer && d.userAnswer !== '�') {
+              if (d.id) pastAnswers[d.id] = d.userAnswer;
+              if (d.qId) pastAnswers[d.qId] = d.userAnswer;
+              if (d.questionId) pastAnswers[d.questionId] = d.userAnswer;
+            }
+          });
+          setAnswers(pastAnswers);
+        }
+        setLoadingPast(false);
+      })
+      .catch(() => setLoadingPast(false));
+  }, [exam?.id]);
+
+  const eraseData = async () => {
+    if (!confirm("Are you sure you want to erase your previous score and retake this test?")) return;
+    setSubmitting(true);
+    try {
+      const res = await apiDelete(`/api/submissions?examId=${exam.id}`);
+      if (res.stats && applyStats) applyStats(res.stats);
+      setPastSub(null);
+      setResult(null);
+      if (typeof setAnswers === "function") setAnswers({});
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    } catch (e) {
+      console.error("Erase error", e);
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
   const [startedAt] = useState(() => Date.now());
@@ -31,6 +73,10 @@ export default function ReadingTest({ exam }) {
     return <div className="skeleton h-96 rounded-2xl" />;
   }
 
+  if (loadingPast) {
+    return <div className="skeleton h-96 rounded-2xl flex items-center justify-center"><Loader2 className="animate-spin text-emerald-600" size={32} /></div>;
+  }
+
   function setAnswer(id, value) {
     if (result) return;
     setAnswers((a) => ({ ...a, [id]: value }));
@@ -46,8 +92,8 @@ export default function ReadingTest({ exam }) {
         timeTaken: Math.round((Date.now() - startedAt) / 1000),
       });
       setResult(data);
-      if (data.stats) applyStats(data.stats);
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      if (data.stats && applyStats) applyStats(data.stats);
+      window.location.href = `/results?id=${data.submissionId}`;
     } catch (e) {
       setError(e.message);
     } finally {
@@ -98,6 +144,19 @@ export default function ReadingTest({ exam }) {
 
   return (
     <div className="space-y-6">
+      {pastSub && !result && (
+        <div className="mb-6 warm-card p-6 text-center border-t-4 border-t-emerald-500 bg-white shadow-sm">
+          <h2 className="text-2xl font-bold text-slate-800">Exam Completed</h2>
+          <p className="text-slate-600 mt-1">You previously scored <span className="font-extrabold text-emerald-600">{pastSub.bandScore} Band</span> on this exam.</p>
+          <div className="mt-4 flex flex-wrap justify-center gap-3">
+            <a href={`/results?id=${pastSub.id}`} className="btn-primary">View Detailed Breakdown</a>
+            <button onClick={eraseData} disabled={submitting} className="btn-secondary text-red-600 border-red-200 hover:bg-red-50 flex items-center gap-2">
+              <Trash2 size={16} /> Erase Data & Retake
+            </button>
+          </div>
+        </div>
+      )}
+
       {/* Top Header: Progress and Timer */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <p className="text-sm font-medium text-slate-500">

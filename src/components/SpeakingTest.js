@@ -2,19 +2,8 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useUser } from "@/components/UserProvider";
-import { apiPost } from "@/lib/client/api";
-import {
-  Loader2,
-  Send,
-  Mic,
-  Square,
-  CheckCircle2,
-  AlertCircle,
-  Sparkles,
-  Volume2,
-  ChevronLeft,
-  ChevronRight,
-} from "lucide-react";
+import { apiPost, apiGet, apiDelete } from "@/lib/client/api";
+import { Loader2, Send, Mic, Square, CheckCircle2, AlertCircle, Sparkles, Volume2, ChevronLeft, ChevronRight, Trash2 } from "lucide-react";
 
 /** Split a part prompt into one-at-a-time examiner questions. Part 2 = whole cue card. */
 function splitIntoQuestions(prompt, part) {

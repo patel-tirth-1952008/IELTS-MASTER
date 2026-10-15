@@ -1,40 +1,33 @@
 import { NextResponse } from 'next/server';
 import { getSessionUser } from '@/lib/auth';
 import { prisma } from '@/lib/prisma';
+import { recalculateUserStats } from '@/lib/userStats';
 import { checkRateLimit } from '@/lib/rateLimitRedis';
 import { pickSafe } from '@/lib/pickSafe';
+import allExams from '@/data/exams';
 
-function calculateReadingBand(rawScore) {
-  if (rawScore >= 39) return 9.0;
-  if (rawScore >= 37) return 8.5;
-  if (rawScore >= 35) return 8.0;
-  if (rawScore >= 33) return 7.5;
-  if (rawScore >= 30) return 7.0;
-  if (rawScore >= 27) return 6.5;
-  if (rawScore >= 23) return 6.0;
-  if (rawScore >= 19) return 5.5;
-  if (rawScore >= 15) return 5.0;
-  if (rawScore >= 13) return 4.5;
-  if (rawScore >= 10) return 4.0;
-  if (rawScore >= 6) return 3.5;
-  if (rawScore >= 4) return 3.0;
+function calculateReadingBand(rawScore, totalQuestions = 40) {
+  const scaled = totalQuestions > 0 ? (rawScore / totalQuestions) * 40 : rawScore;
+  if (scaled >= 39) return 9.0;
+  if (scaled >= 37) return 8.5;
+  if (scaled >= 35) return 8.0;
+  if (scaled >= 33) return 7.5;
+  if (scaled >= 30) return 7.0;
+  if (scaled >= 27) return 6.5;
+  if (scaled >= 23) return 6.0;
+  if (scaled >= 19) return 5.5;
+  if (scaled >= 15) return 5.0;
+  if (scaled >= 13) return 4.5;
+  if (scaled >= 10) return 4.0;
+  if (scaled >= 6) return 3.5;
+  if (scaled >= 4) return 3.0;
   return 2.5;
 }
 
-const READING_ANSWER_KEYS = {
-  'reading-1': {
-    1: { answer: 'TRUE', explanation: 'Paragraph 1 explicitly confirms this statement.' },
-    2: { answer: 'FALSE', explanation: 'Paragraph 2 states the opposite effect.' },
-    3: { answer: 'NOT GIVEN', explanation: 'The passage mentions the study but not this statistic.' },
-    4: { answer: 'B', explanation: 'Paragraph 3 highlights option B as the primary cause.' },
-    5: { answer: 'C', explanation: 'Option C is supported in the second section.' },
-    6: { answer: 'Solar Energy', explanation: 'Paragraph 4 states Solar Energy replaced coal.' },
-    7: { answer: 'Efficiency', explanation: 'Paragraph 5 emphasizes efficiency improvements.' },
-    8: { answer: 'TRUE', explanation: 'Confirmed in Paragraph 6.' },
-    9: { answer: 'FALSE', explanation: 'Contradicted in final paragraph.' },
-    10: { answer: 'A', explanation: 'Summary paragraph conclusion.' }
-  }
-};
+function normalizeAnswer(ans) {
+  if (ans === null || ans === undefined) return '';
+  return ans.toString().trim().toLowerCase().replace(/\s+/g, ' ');
+}
 
 export async function POST(req) {
   try {
@@ -45,50 +38,84 @@ export async function POST(req) {
     }
 
     const body = await req.json().catch(() => ({}));
-    const cleanBody = pickSafe(body, ['testId', 'answers']);
-    const { testId = 'reading-1', answers = {} } = cleanBody;
+    const cleanBody = pickSafe(body, ['examId', 'testId', 'answers']);
+    const examId = cleanBody.examId || cleanBody.testId || 'reading-test-1';
+    const answers = cleanBody.answers || {};
 
     const user = await getSessionUser(req);
     const userId = user ? user.id : null;
 
-    const key = READING_ANSWER_KEYS[testId] || READING_ANSWER_KEYS['reading-1'];
-    const questionKeys = Object.keys(key);
-    const total = questionKeys.length;
+    // Find the exam object dynamically from registry
+    const targetExam = allExams.find(
+      (e) => e.id === examId || e.id === `reading-${examId}` || e.id === `reading-test-${examId}`
+    ) || allExams.find((e) => e.type === 'reading') || allExams[0];
+
+    // Flatten all questions across passages
+    let questionsList = [];
+    if (targetExam?.passages && Array.isArray(targetExam.passages)) {
+      targetExam.passages.forEach((p) => {
+        if (p.questions && Array.isArray(p.questions)) {
+          questionsList.push(...p.questions);
+        }
+      });
+    } else if (targetExam?.questions && Array.isArray(targetExam.questions)) {
+      questionsList = targetExam.questions;
+    }
+
+    const total = questionsList.length || 40;
     let correct = 0;
     const detail = [];
 
-    questionKeys.forEach((qId) => {
-      const qNum = Number(qId);
-      const expectedInfo = key[qNum];
-      const userAns = (answers[qNum] || answers[qId] || '').toString().trim();
-      const expectedAns = expectedInfo.answer.toString().trim();
+    questionsList.forEach((q, idx) => {
+      const qNum = idx + 1;
+      const qId = q.id || `q${qNum}`;
 
-      const isCorrect = userAns.toLowerCase() === expectedAns.toLowerCase();
+      // Extract user answer using multiple lookup strategies
+      const rawUserAns = answers[qId] ?? answers[qNum] ?? answers[idx] ?? '';
+      const userNorm = normalizeAnswer(rawUserAns);
+
+      // Extract correct answer options (array or string)
+      let validAnswers = [];
+      if (Array.isArray(q.answer)) {
+        validAnswers = q.answer.map(normalizeAnswer);
+      } else if (q.answer !== undefined) {
+        validAnswers = [normalizeAnswer(q.answer)];
+      }
+
+      const isCorrect = userNorm !== '' && validAnswers.some((valid) => valid === userNorm);
       if (isCorrect) correct++;
 
+      const displayExpected = Array.isArray(q.answer) ? q.answer.join(' / ') : (q.answer || '�');
+
       detail.push({
+        id: qId,
         questionId: qNum,
-        userAnswer: userAns || '�',
-        correctAnswer: expectedAns,
+        questionText: q.text || `Question ${qNum}`,
+        userAnswer: rawUserAns || '�',
+        correctAnswer: displayExpected,
         isCorrect,
-        explanation: expectedInfo.explanation || ''
+        explanation: q.explanation || ''
       });
     });
 
-    const bandScore = calculateReadingBand(correct);
+    const bandScore = calculateReadingBand(correct, total);
 
     let submissionId = null;
+    let stats = null;
     if (userId) {
       try {
         const sub = await prisma.submission.create({
           data: {
             userId,
-            testType: 'READING',
-            score: bandScore,
-            details: { testId, correct, total, detail }
+            examType: 'READING',
+            examId: targetExam?.id || examId,
+            score: correct,
+            bandScore: bandScore,
+            answers: { examId, correct, total, detail }
           }
         });
         submissionId = sub.id;
+        stats = await recalculateUserStats(userId);
       } catch (dbErr) {
         console.error('Prisma submission save error:', dbErr);
       }
@@ -102,7 +129,8 @@ export async function POST(req) {
       total,
       rawScore: correct,
       totalQuestions: total,
-      detail
+      detail,
+      stats
     });
   } catch (error) {
     console.error('Reading score handler error:', error);
