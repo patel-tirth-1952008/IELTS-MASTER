@@ -10,7 +10,7 @@ import { getExamById, getExamsByType } from "@/data/sampleExams";
 
 function Runner() {
   const params = useSearchParams();
-  const id = params.get("exam") ?? getExamsByType("writing")[0]?.id;
+  const id = (params.get("id") || params.get("exam")) ?? getExamsByType("writing")[0]?.id;
   const exam = getExamById(id);
 
   if (!exam || exam.type !== "writing") {
@@ -26,7 +26,7 @@ function Runner() {
 
   return (
     <>
-      <Breadcrumbs trail={[{ label: "Writing", href: "/writing" }, { label: exam.title }]} />
+      <Breadcrumbs trail={exam?.id?.includes('mock') ? [{ label: "Mock Tests", href: "/mock-test" }, { label: exam?.title || "Mock Test" }] : [{ label: "Writing", href: "/writing" }, { label: exam?.title || "Practice Test" }]} />
       <h1 className="type-h1">{exam.title}</h1>
       <p className="mb-6 mt-1 text-slate-600">{exam.description}</p>
       <WritingTest exam={exam} />

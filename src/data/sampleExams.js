@@ -1,4 +1,4 @@
-import allExams from "./exams";
+import allExams, { listeningExams, readingExams, writingExams, speakingExams, mockExams } from "./exams/index.js";
 
 export const EXAM_TYPES = ["reading", "writing", "listening", "speaking"];
 
@@ -9,13 +9,8 @@ export const BAND_LABELS = {
   speaking: "Speaking",
 };
 
-// Full catalogue comes from src/data/exams
 export const sampleExams = [...allExams];
 
-/**
- * Smart Exam Resolver:
- * Finds exam by exact ID or fuzzy patterns (e.g. '1', 'reading-1', 'reading-academic-1' -> 'reading-test-1')
- */
 export function getExamById(id) {
   if (!id) return null;
   
@@ -23,23 +18,27 @@ export function getExamById(id) {
   let exam = sampleExams.find((e) => e.id === id);
   if (exam) return exam;
 
-  // 2. Standardized ID normalization (extract numeric suffix)
+  // GUARD: If it is a mock test, STOP here. Do not fall back to regular reading/listening tests.
+  if (id.includes("mock")) {
+    return null;
+  }
+
+  // 2. Fuzzy match for standard practice tests only
   const matchNum = id.match(/\d+/);
   const num = matchNum ? matchNum[0] : null;
 
-  if (id.includes('reading')) {
-    exam = sampleExams.find((e) => e.id === `reading-test-${num}` || e.id === `reading-${num}`);
-  } else if (id.includes('listening')) {
+  if (id.includes("reading")) {
+    exam = sampleExams.find((e) => e.id === `reading-test-${num}` || e.id === `reading-${num}` || e.id === `reading-full-${num}`);
+  } else if (id.includes("listening")) {
     exam = sampleExams.find((e) => e.id === `listening-test-${num}` || e.id === `listening-${num}`);
-  } else if (id.includes('writing')) {
+  } else if (id.includes("writing")) {
     exam = sampleExams.find((e) => e.id === `writing-test-${num}` || e.id === `writing-${num}`);
-  } else if (id.includes('speaking')) {
+  } else if (id.includes("speaking")) {
     exam = sampleExams.find((e) => e.id === `speaking-test-${num}` || e.id === `speaking-${num}`);
   }
 
   if (exam) return exam;
 
-  // 3. Fallback: match by number only
   if (num) {
     exam = sampleExams.find((e) => e.id.endsWith(`-${num}`));
   }
@@ -48,5 +47,9 @@ export function getExamById(id) {
 }
 
 export function getExamsByType(type) {
-  return sampleExams.filter((e) => e.type === type);
+  if (type === "listening") return listeningExams;
+  if (type === "reading") return readingExams;
+  if (type === "writing") return writingExams;
+  if (type === "speaking") return speakingExams;
+  return sampleExams.filter((e) => e.type === type && !e.id.startsWith("mock-"));
 }
