@@ -1,3 +1,4 @@
+import { acquireIdempotencyLock } from '@/lib/redis';
 import { NextResponse } from 'next/server';
 import { getSessionUser } from '@/lib/auth';
 import { prisma } from '@/lib/prisma';
@@ -30,6 +31,14 @@ function normalizeAnswer(ans) {
 }
 
 export async function POST(req) {
+  // --- Idempotency Lock (Double-Click Defense) ---
+  const idemIp = (req.headers && req.headers.get("x-forwarded-for")) || "127.0.0.1";
+  const lockAcquired = await acquireIdempotencyLock(`score-listening:${idemIp}`, 10);
+  if (!lockAcquired) {
+    return new Response(JSON.stringify({ error: "Request already in progress. Please wait." }), { status: 409, headers: { 'Content-Type': 'application/json' } });
+  }
+  // -----------------------------------------------
+
   try {
     const ip = req.headers.get('x-forwarded-for') || '127.0.0.1';
     const rateCheck = await checkRateLimit(ip, 'score-listening', 20, 60);

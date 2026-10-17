@@ -1,3 +1,4 @@
+import { acquireIdempotencyLock } from '@/lib/redis';
 import { checkRateLimit } from '@/lib/rateLimitRedis';
 import { secureApiGuard } from '@/lib/apiSecurity';
 import { NextResponse } from "next/server";
@@ -13,6 +14,14 @@ import { methodGuard } from '@/lib/methodGuard';
 const limiter = rateLimit({ windowMs: 60 * 1000, max: 10 });
 
 export async function POST(req) {
+  // --- Idempotency Lock (Double-Click Defense) ---
+  const idemIp = (req.headers && req.headers.get("x-forwarded-for")) || "127.0.0.1";
+  const lockAcquired = await acquireIdempotencyLock(`score-writing:${idemIp}`, 10);
+  if (!lockAcquired) {
+    return new Response(JSON.stringify({ error: "Request already in progress. Please wait." }), { status: 409, headers: { 'Content-Type': 'application/json' } });
+  }
+  // -----------------------------------------------
+
   const methodBlock = methodGuard(req, ['POST']);
   if (methodBlock) return methodBlock;
 

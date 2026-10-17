@@ -50,3 +50,19 @@ export const Redis = {
   incr: (key) => redisFetch('INCR', key),
   expire: (key, exSeconds) => redisFetch('EXPIRE', key, exSeconds),
 };
+
+/**
+ * Idempotency Lock (Double-Click Defense)
+ * Prevents identical concurrent requests (e.g. double clicking 'Submit') 
+ * by locking a unique key for X seconds.
+ */
+export async function acquireIdempotencyLock(key, ttlSeconds = 10) {
+  try {
+    const lockKey = `idem:${key}`;
+    const acquired = await Redis.setnx(lockKey, "1", ttlSeconds);
+    return acquired === 1 || acquired === "OK";
+  } catch (e) {
+    console.warn("[Idempotency] Redis error, failing open:", e.message);
+    return true; // Fail open to allow traffic if cache is down
+  }
+}

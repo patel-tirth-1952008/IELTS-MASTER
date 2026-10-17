@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: ielts-master
+    env: node
+    plan: standard # Required for Auto-Scaling
+    scaling:
+      minInstances: 1
+      maxInstances: 5
+      targetCPUPercent: 70
+      targetMemoryPercent: 70
