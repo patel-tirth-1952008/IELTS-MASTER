@@ -9,9 +9,9 @@ import { BookOpen, PenLine, Headphones, Mic, ArrowRight, ClipboardList } from "l
 
 const STEPS = [
   { type: "Listening", icon: Headphones, href: "/practice/listening?exam=listening-test-1", min: 20, note: "Demo transcript format" },
-  { type: "Reading", icon: BookOpen, href: "/practice/reading?exam=reading-academic-1", min: 60, note: "2 passages · 6 questions (demo)" },
-  { type: "Writing", icon: PenLine, href: "/practice/writing?exam=writing-task-2-1", min: 40, note: "Task 2 opinion essay · AI marked" },
-  { type: "Speaking", icon: Mic, href: "/practice/speaking?exam=speaking-part-1-1", min: 12, note: "Part 1 · record or type" },
+  { type: "Reading", icon: BookOpen, href: "/practice/reading?exam=reading-test-1", min: 60, note: "2 passages · 6 questions (demo)" },
+  { type: "Writing", icon: PenLine, href: "/practice/writing?exam=writing-test-1", min: 40, note: "Task 2 opinion essay · AI marked" },
+  { type: "Speaking", icon: Mic, href: "/practice/speaking?exam=speaking-test-1", min: 12, note: "Part 1 · record or type" },
 ];
 
 export default function MockTestPage() {
