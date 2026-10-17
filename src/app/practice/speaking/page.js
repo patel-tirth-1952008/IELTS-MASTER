@@ -13,7 +13,7 @@ function Runner() {
   const id = (params.get("id") || params.get("exam")) ?? getExamsByType("speaking")[0]?.id;
   const exam = getExamById(id);
 
-  if (!exam || exam.type !== "speaking") {
+  if (!exam || (exam.type || exam.kind) !== "speaking") {
     return (
       <div className="warm-card p-8 text-center">
         <p className="type-h3">Exam not found.</p>
@@ -47,3 +47,4 @@ export default function PracticeSpeakingPage() {
     </div>
   );
 }
+

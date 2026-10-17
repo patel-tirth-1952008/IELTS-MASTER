@@ -13,7 +13,7 @@ function Runner() {
   const id = (params.get("id") || params.get("exam")) ?? getExamsByType("reading")[0]?.id;
   const exam = getExamById(id);
 
-  if (!exam || exam.type !== "reading") {
+  if (!exam || (exam.type || exam.kind) !== "reading") {
     return (
       <div className="warm-card p-8 text-center">
         <p className="type-h3">Exam not found.</p>

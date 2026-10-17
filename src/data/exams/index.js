@@ -73,9 +73,44 @@ import mock1Listening from "./mock-tests/mock-test-1/listening.js";
 import mock1Reading from "./mock-tests/mock-test-1/reading.js";
 import mock1Writing from "./mock-tests/mock-test-1/writing.js";
 import mock1Speaking from "./mock-tests/mock-test-1/speaking.js";
+import mock10Listening from "./mock-tests/mock-test-10/listening.js";
+import mock10Reading from "./mock-tests/mock-test-10/reading.js";
+import mock10Writing from "./mock-tests/mock-test-10/writing.js";
+import mock10Speaking from "./mock-tests/mock-test-10/speaking.js";
+import mock2Listening from "./mock-tests/mock-test-2/listening.js";
+import mock2Reading from "./mock-tests/mock-test-2/reading.js";
+import mock2Writing from "./mock-tests/mock-test-2/writing.js";
+import mock2Speaking from "./mock-tests/mock-test-2/speaking.js";
+import mock3Listening from "./mock-tests/mock-test-3/listening.js";
+import mock3Reading from "./mock-tests/mock-test-3/reading.js";
+import mock3Writing from "./mock-tests/mock-test-3/writing.js";
+import mock3Speaking from "./mock-tests/mock-test-3/speaking.js";
+import mock4Listening from "./mock-tests/mock-test-4/listening.js";
+import mock4Reading from "./mock-tests/mock-test-4/reading.js";
+import mock4Writing from "./mock-tests/mock-test-4/writing.js";
+import mock4Speaking from "./mock-tests/mock-test-4/speaking.js";
+import mock5Listening from "./mock-tests/mock-test-5/listening.js";
+import mock5Reading from "./mock-tests/mock-test-5/reading.js";
+import mock5Writing from "./mock-tests/mock-test-5/writing.js";
+import mock5Speaking from "./mock-tests/mock-test-5/speaking.js";
+import mock6Listening from "./mock-tests/mock-test-6/listening.js";
+import mock6Reading from "./mock-tests/mock-test-6/reading.js";
+import mock6Writing from "./mock-tests/mock-test-6/writing.js";
+import mock6Speaking from "./mock-tests/mock-test-6/speaking.js";
+import mock7Listening from "./mock-tests/mock-test-7/listening.js";
+import mock7Reading from "./mock-tests/mock-test-7/reading.js";
+import mock7Writing from "./mock-tests/mock-test-7/writing.js";
+import mock7Speaking from "./mock-tests/mock-test-7/speaking.js";
+import mock8Listening from "./mock-tests/mock-test-8/listening.js";
+import mock8Reading from "./mock-tests/mock-test-8/reading.js";
+import mock8Writing from "./mock-tests/mock-test-8/writing.js";
+import mock8Speaking from "./mock-tests/mock-test-8/speaking.js";
+import mock9Listening from "./mock-tests/mock-test-9/listening.js";
+import mock9Reading from "./mock-tests/mock-test-9/reading.js";
+import mock9Writing from "./mock-tests/mock-test-9/writing.js";
+import mock9Speaking from "./mock-tests/mock-test-9/speaking.js";
 
-export const listeningExams = [
-  listeningTest1,
+export const listeningExams = [ listeningTest1,
   listeningTest10,
   listeningTest11,
   listeningTest12,
@@ -88,11 +123,8 @@ export const listeningExams = [
   listeningTest6,
   listeningTest7,
   listeningTest8,
-  listeningTest9
-];
-
-export const readingExams = [
-  readingTest1,
+  listeningTest9 ];
+export const readingExams = [ readingTest1,
   readingTest10,
   readingTest11,
   readingTest12,
@@ -110,11 +142,8 @@ export const readingExams = [
   readingTest6,
   readingTest7,
   readingTest8,
-  readingTest9
-];
-
-export const writingExams = [
-  writingTest1,
+  readingTest9 ];
+export const writingExams = [ writingTest1,
   writingTest10,
   writingTest11,
   writingTest12,
@@ -132,11 +161,8 @@ export const writingExams = [
   writingTest6,
   writingTest7,
   writingTest8,
-  writingTest9
-];
-
-export const speakingExams = [
-  speakingTest1,
+  writingTest9 ];
+export const speakingExams = [ speakingTest1,
   speakingTest10,
   speakingTest11,
   speakingTest12,
@@ -154,22 +180,49 @@ export const speakingExams = [
   speakingTest6,
   speakingTest7,
   speakingTest8,
-  speakingTest9
-];
-
-export const mockExams = [
-  mock1Listening,
+  speakingTest9 ];
+export const mockExams = [ mock1Listening,
   mock1Reading,
   mock1Writing,
-  mock1Speaking
-];
+  mock1Speaking,
+  mock10Listening,
+  mock10Reading,
+  mock10Writing,
+  mock10Speaking,
+  mock2Listening,
+  mock2Reading,
+  mock2Writing,
+  mock2Speaking,
+  mock3Listening,
+  mock3Reading,
+  mock3Writing,
+  mock3Speaking,
+  mock4Listening,
+  mock4Reading,
+  mock4Writing,
+  mock4Speaking,
+  mock5Listening,
+  mock5Reading,
+  mock5Writing,
+  mock5Speaking,
+  mock6Listening,
+  mock6Reading,
+  mock6Writing,
+  mock6Speaking,
+  mock7Listening,
+  mock7Reading,
+  mock7Writing,
+  mock7Speaking,
+  mock8Listening,
+  mock8Reading,
+  mock8Writing,
+  mock8Speaking,
+  mock9Listening,
+  mock9Reading,
+  mock9Writing,
+  mock9Speaking ];
 
 const allExams = [
-  ...listeningExams,
-  ...readingExams,
-  ...writingExams,
-  ...speakingExams,
-  ...mockExams
+  ...listeningExams, ...readingExams, ...writingExams, ...speakingExams, ...mockExams
 ];
-
 export default allExams;
