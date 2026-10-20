@@ -250,15 +250,26 @@ export default function LoginPage() {
                   </div>
                   <div>
                     <label className="warm-label" htmlFor="password">Password</label>
-                    <input
-                      id="password"
-                      type="password"
-                      className="warm-input"
-                      autoComplete="current-password"
-                      value={form.password}
-                      onChange={(e) => setForm({ ...form, password: e.target.value })}
-                      required
-                    />
+                    <div className="relative">
+                      <input
+                        id="password"
+                        type={showPassword ? "text" : "password"}
+                        className="warm-input pr-10"
+                        autoComplete="current-password"
+                        value={form.password}
+                        onChange={(e) => setForm({ ...form, password: e.target.value })}
+                        required
+                      />
+                      <button
+                        type="button"
+                        onClick={() => setShowPassword(!showPassword)}
+                        className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 focus:outline-none"
+                        tabIndex={-1}
+                        aria-label={showPassword ? "Hide password" : "Show password"}
+                      >
+                        {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+                      </button>
+                    </div>
                   </div>
                   <button type="submit" disabled={loading} className="btn-primary w-full">
                     {loading && <Loader2 size={18} className="animate-spin" />}
@@ -388,15 +399,26 @@ export default function LoginPage() {
                   </div>
                   <div>
                     <label className="warm-label" htmlFor="newPassword">New password</label>
-                    <input
-                      id="newPassword"
-                      type="password"
-                      autoComplete="new-password"
-                      className="warm-input"
-                      value={form.newPassword}
-                      onChange={(e) => setForm({ ...form, newPassword: e.target.value })}
-                      required
-                    />
+                    <div className="relative">
+                      <input
+                        id="newPassword"
+                        type={showNewPassword ? "text" : "password"}
+                        autoComplete="new-password"
+                        className="warm-input pr-10"
+                        value={form.newPassword}
+                        onChange={(e) => setForm({ ...form, newPassword: e.target.value })}
+                        required
+                      />
+                      <button
+                        type="button"
+                        onClick={() => setShowNewPassword(!showNewPassword)}
+                        className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 focus:outline-none"
+                        tabIndex={-1}
+                        aria-label={showNewPassword ? "Hide password" : "Show password"}
+                      >
+                        {showNewPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+                      </button>
+                    </div>
                     <PasswordMeter password={form.newPassword} email={form.email} />
                   </div>
                   <button type="submit" disabled={loading} className="btn-primary w-full">
