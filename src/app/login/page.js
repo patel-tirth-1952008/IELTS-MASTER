@@ -9,7 +9,7 @@ import { useUser } from "@/components/UserProvider";
 import { apiPost } from "@/lib/client/api";
 import {
   GraduationCap, Loader2, KeyRound, ArrowLeft, ShieldCheck,
-  CheckCircle2, Sparkles, Smartphone,
+  CheckCircle2, Sparkles, Smartphone, Eye, EyeOff,
 } from "lucide-react";
 
 const CTA_POINTS = [
@@ -24,6 +24,8 @@ export default function LoginPage() {
   const [mode, setMode] = useState("login"); // login | forgot | reset | verify | 2fa
   const [form, setForm] = useState({ email: "", password: "", code: "", newPassword: "" });
   const [challengeId, setChallengeId] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
+  const [showNewPassword, setShowNewPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [info, setInfo] = useState("");

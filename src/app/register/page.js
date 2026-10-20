@@ -8,7 +8,7 @@ import PasswordMeter, { scorePassword } from "@/components/PasswordMeter";
 import { useUser } from "@/components/UserProvider";
 import { apiPost } from "@/lib/client/api";
 import {
-  GraduationCap, Loader2, MailCheck, CheckCircle2, ArrowRight, Sparkles,
+  GraduationCap, Loader2, MailCheck, CheckCircle2, ArrowRight, Sparkles, Eye, EyeOff,
 } from "lucide-react";
 
 const BANDS = ["6.0", "6.5", "7.0", "7.5", "8.0", "8.5"];
@@ -25,6 +25,7 @@ export default function RegisterPage() {
   const [mode, setMode] = useState("register"); // register | verify
   const [form, setForm] = useState({ name: "", email: "", password: "", targetBand: "7.5", code: "" });
   const [loading, setLoading] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState("");
   const [info, setInfo] = useState("");
 
