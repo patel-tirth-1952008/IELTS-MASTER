@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useEffect, useState } from "react";
 import Timer from "./Timer";
@@ -54,13 +54,13 @@ function Task1Visual({ examId }) {
     return (
       <div className="flex flex-col items-center gap-2 mt-6 text-sm font-bold text-slate-700">
         <div className="p-3 border-2 border-emerald-400 rounded-lg bg-emerald-50 w-64 text-center">1. Collection from households</div>
-        <div className="text-emerald-500">â†“</div>
+        <div className="text-emerald-500">↓</div>
         <div className="p-3 border-2 border-emerald-400 rounded-lg bg-emerald-50 w-64 text-center">2. Sorting by plastic type & colour</div>
-        <div className="text-emerald-500">â†“</div>
+        <div className="text-emerald-500">↓</div>
         <div className="p-3 border-2 border-emerald-400 rounded-lg bg-emerald-50 w-64 text-center">3. Washing & shredding into flakes</div>
-        <div className="text-emerald-500">â†“</div>
+        <div className="text-emerald-500">↓</div>
         <div className="p-3 border-2 border-emerald-400 rounded-lg bg-emerald-50 w-64 text-center">4. Melting down into pellets</div>
-        <div className="text-emerald-500">â†“</div>
+        <div className="text-emerald-500">↓</div>
         <div className="p-3 border-2 border-emerald-400 rounded-lg bg-emerald-50 w-64 text-center">5. Manufacturing new items</div>
       </div>
     );
@@ -111,7 +111,7 @@ function Task1Visual({ examId }) {
   
   if (examId === "writing-test-6") {
     return (
-      <div className="mt-6 grid grid-cols-2 gap-4 text-sm font-semibold text-slate-700">
+      <div className="mt-6 grid grid-cols-2 gap-4 text-sm font-bold text-slate-800">
         <div className="p-4 border-2 border-slate-200 rounded-xl bg-slate-50 text-center">
           <p className="font-black text-slate-900 mb-3 text-lg">1990</p>
           <div className="space-y-2">
@@ -138,9 +138,9 @@ function Task1Visual({ examId }) {
       <table className="w-full text-left border-collapse border border-slate-300 mt-6 text-sm">
         <thead><tr className="bg-slate-100"><th className="border border-slate-300 p-2">Month</th><th className="border border-slate-300 p-2">City X</th><th className="border border-slate-300 p-2">City Y</th><th className="border border-slate-300 p-2">City Z</th></tr></thead>
         <tbody>
-          <tr><td className="border border-slate-300 p-2">Jan</td><td className="border border-slate-300 p-2">5°C</td><td className="border border-slate-300 p-2">15°C</td><td className="border border-slate-300 p-2">30°C</td></tr>
-          <tr><td className="border border-slate-300 p-2">Jun</td><td className="border border-slate-300 p-2">25°C</td><td className="border border-slate-300 p-2">20°C</td><td className="border border-slate-300 p-2">12°C</td></tr>
-          <tr><td className="border border-slate-300 p-2">Dec</td><td className="border border-slate-300 p-2">4°C</td><td className="border border-slate-300 p-2">14°C</td><td className="border border-slate-300 p-2">28°C</td></tr>
+          <tr><td className="border border-slate-300 p-2">Jan</td><td className="border border-slate-300 p-2">5�C</td><td className="border border-slate-300 p-2">15�C</td><td className="border border-slate-300 p-2">30�C</td></tr>
+          <tr><td className="border border-slate-300 p-2">Jun</td><td className="border border-slate-300 p-2">25�C</td><td className="border border-slate-300 p-2">20�C</td><td className="border border-slate-300 p-2">12�C</td></tr>
+          <tr><td className="border border-slate-300 p-2">Dec</td><td className="border border-slate-300 p-2">4�C</td><td className="border border-slate-300 p-2">14�C</td><td className="border border-slate-300 p-2">28�C</td></tr>
         </tbody>
       </table>
     );
@@ -173,11 +173,11 @@ function Task1Visual({ examId }) {
     return (
       <div className="flex flex-col items-center gap-2 mt-6 text-sm font-bold text-slate-700">
         <div className="p-3 border-2 border-orange-400 rounded-lg bg-orange-50 w-64 text-center">1. Harvesting Cacao Pods</div>
-        <div className="text-orange-500">↓</div>
+        <div className="text-orange-500">?</div>
         <div className="p-3 border-2 border-orange-400 rounded-lg bg-orange-50 w-64 text-center">2. Fermenting Beans (6 days)</div>
-        <div className="text-orange-500">↓</div>
+        <div className="text-orange-500">?</div>
         <div className="p-3 border-2 border-orange-400 rounded-lg bg-orange-50 w-64 text-center">3. Sun-Drying</div>
-        <div className="text-orange-500">↓</div>
+        <div className="text-orange-500">?</div>
         <div className="p-3 border-2 border-orange-400 rounded-lg bg-orange-50 w-64 text-center">4. Roasting & Grinding</div>
       </div>
     );
@@ -200,11 +200,11 @@ function Task1Visual({ examId }) {
     return (
       <div className="flex flex-col items-center gap-2 mt-6 text-sm font-bold text-slate-700">
         <div className="p-3 border-2 border-yellow-400 rounded-lg bg-yellow-50 w-64 text-center">1. Sunlight strikes Photovoltaic Panels</div>
-        <div className="text-yellow-500">↓</div>
+        <div className="text-yellow-500">?</div>
         <div className="p-3 border-2 border-yellow-400 rounded-lg bg-yellow-50 w-64 text-center">2. Direct Current (DC) to Inverter</div>
-        <div className="text-yellow-500">↓</div>
+        <div className="text-yellow-500">?</div>
         <div className="p-3 border-2 border-yellow-400 rounded-lg bg-yellow-50 w-64 text-center">3. AC Electricity to Main Breaker Box</div>
-        <div className="text-yellow-500">↓</div>
+        <div className="text-yellow-500">?</div>
         <div className="p-3 border-2 border-yellow-400 rounded-lg bg-yellow-50 w-64 text-center">4. Power Home Appliances / Grid Export</div>
       </div>
     );
@@ -261,7 +261,7 @@ function Task1Visual({ examId }) {
   }
   if (examId === "writing-test-15") {
     return (
-      <div className="mt-6 grid grid-cols-2 gap-4 text-sm font-semibold text-slate-700">
+      <div className="mt-6 grid grid-cols-2 gap-4 text-sm font-bold text-slate-800">
         <div className="p-4 border-2 border-slate-200 rounded-xl bg-slate-50 text-center">
           <p className="font-black text-slate-900 mb-3 text-lg">Before Construction</p>
           <div className="space-y-2">
@@ -308,11 +308,11 @@ function Task1Visual({ examId }) {
     return (
       <div className="flex flex-col items-center gap-2 mt-6 text-sm font-bold text-slate-700">
         <div className="p-3 border-2 border-amber-600 rounded-lg bg-amber-50 w-64 text-center">1. Roasting Raw Beans</div>
-        <div className="text-amber-600">↓</div>
+        <div className="text-amber-600">?</div>
         <div className="p-3 border-2 border-amber-600 rounded-lg bg-amber-50 w-64 text-center">2. Coarse Grinding & Hot Water Brewing</div>
-        <div className="text-amber-600">↓</div>
+        <div className="text-amber-600">?</div>
         <div className="p-3 border-2 border-amber-600 rounded-lg bg-amber-50 w-64 text-center">3. Vacuum Evaporation & Concentration</div>
-        <div className="text-amber-600">↓</div>
+        <div className="text-amber-600">?</div>
         <div className="p-3 border-2 border-amber-600 rounded-lg bg-amber-50 w-64 text-center">4. Sub-zero Freeze Drying & Granulation</div>
       </div>
     );
@@ -343,7 +343,7 @@ function Task1Visual({ examId }) {
   }
   if (examId === "writing-test-20") {
     return (
-      <div className="mt-6 grid grid-cols-2 gap-4 text-sm font-semibold text-slate-700">
+      <div className="mt-6 grid grid-cols-2 gap-4 text-sm font-bold text-slate-800">
         <div className="p-4 border-2 border-slate-200 rounded-xl bg-slate-50 text-center">
           <p className="font-black text-slate-900 mb-3 text-lg">Before Sea Wall</p>
           <div className="space-y-2">
@@ -490,11 +490,11 @@ export default function WritingTest({ exam }) {
         <div className="space-y-4">
           <div className="warm-card p-6 text-center">
             <p className="text-sm font-bold uppercase tracking-wider text-slate-500">
-              Overall band {currentResult.aiUsed ? "Â· AI examiner" : "Â· quick estimate"}
+              Overall band {currentResult.aiUsed ? "· AI examiner" : "· quick estimate"}
             </p>
             <p className="text-5xl font-black tracking-tight text-slate-900">{currentResult.overall}</p>
             <p className="mt-1 text-sm text-slate-600">
-              {currentResult.wordCount} words Â· target {currentResult.minWords}+
+              {currentResult.wordCount} words · target {currentResult.minWords}+
             </p>
           </div>
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
@@ -505,7 +505,7 @@ export default function WritingTest({ exam }) {
               ["Grammar Range & Accuracy", currentResult.grammar],
             ].map(([label, band]) => (
               <div key={label} className="warm-card p-4 text-center">
-                <p className="text-2xl font-black text-slate-900">{band ?? "â€”"}</p>
+                <p className="text-2xl font-black text-slate-900">{band ?? "—"}</p>
                 <p className="text-xs font-semibold text-slate-600">{label}</p>
               </div>
             ))}
@@ -560,7 +560,7 @@ export default function WritingTest({ exam }) {
           </div>
           <textarea
             className="warm-input min-h-[320px] leading-relaxed"
-            placeholder="Write your essay hereâ€¦"
+            placeholder="Write your essay here…"
             value={currentText}
             onChange={(e) => setTexts((prev) => ({ ...prev, [activeIdx]: e.target.value }))}
           />
@@ -569,7 +569,7 @@ export default function WritingTest({ exam }) {
           )}
           <button type="button" onClick={submit} disabled={submitting} className="btn-primary w-full sm:w-auto">
             {submitting ? <Loader2 size={18} className="animate-spin" /> : <Send size={18} strokeWidth={1.75} />}
-            {submitting ? "AI is markingâ€¦" : "Get AI band score"}
+            {submitting ? "AI is marking…" : "Get AI band score"}
           </button>
         </div>
       )}

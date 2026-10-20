@@ -283,7 +283,7 @@ export default function ListeningTest({ exam }) {
               const d = byId[q.id];
               return (
                 <div key={q.id} className="warm-card p-5">
-                  <p className="font-semibold text-slate-800">Q{globalIdx}. {q.text}</p>
+                  <p className="font-bold text-slate-800">Q{globalIdx}. {q.text}</p>
                   <div className="mt-2 text-sm">
                     {d?.isCorrect ? (
                       <span className="flex items-center gap-1 font-semibold text-emerald-600">
@@ -481,7 +481,7 @@ export default function ListeningTest({ exam }) {
         </div>
         
         {showTranscript && (
-          <p className="mt-3 text-sm leading-relaxed text-slate-600 whitespace-pre-line bg-[#FCF9F2] p-4 rounded-xl border border-[#EBE3D5] max-h-56 overflow-y-auto">
+          <p className="mt-3 text-sm font-bold leading-relaxed text-slate-800 whitespace-pre-line bg-[#FCF9F2] p-4 rounded-xl border border-[#EBE3D5] max-h-56 overflow-y-auto">
             {activeSection === "all"
               ? (exam.sections ?? []).map((s, idx) => `[SECTION ${idx + 1}]\n${s.transcript}`).join("\n\n")
               : (exam.sections ?? []).find(s => s.id === activeSection)?.transcript ?? exam.transcript}
@@ -542,7 +542,7 @@ export default function ListeningTest({ exam }) {
                     key={q.id}
                     className="flex flex-col gap-2 rounded-xl border border-[#EBE3D5] bg-[#FCF9F2] p-4 md:flex-row md:items-center"
                   >
-                    <label htmlFor={q.id} className="flex-1 text-sm font-semibold text-slate-800">
+                    <label htmlFor={q.id} className="flex-1 text-sm font-bold text-slate-800">
                       <span className="mr-1 inline-flex h-6 w-6 items-center justify-center rounded-full bg-[#D97706] text-xs font-black text-white">
                         {qNumberMap[q.id]}
                       </span>

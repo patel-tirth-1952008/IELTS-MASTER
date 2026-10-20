@@ -33,3 +33,6 @@ yarn-error.log*
 
 # prisma
 prisma/migrations/
+
+# Archived one-off scripts
+scripts/archive/

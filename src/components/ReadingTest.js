@@ -116,7 +116,7 @@ export default function ReadingTest({ exam }) {
           const d = byId[q.id];
           return (
             <div key={q.id} className="warm-card p-5">
-              <p className="font-semibold text-slate-800">
+              <p className="font-bold text-slate-800">
                 Q{i + 1}. {q.text || q.question}
               </p>
               <div className="mt-2 flex flex-wrap items-center gap-2 text-sm">
@@ -216,7 +216,7 @@ export default function ReadingTest({ exam }) {
                 {activePassage.wordBank.map((w) => (
                   <span
                     key={w.label}
-                    className="rounded-md border border-[#EBE3D5] bg-[#FCF9F2] px-3 py-1 text-sm font-semibold text-slate-800"
+                    className="rounded-md border border-[#EBE3D5] bg-[#FCF9F2] px-3 py-1 text-sm font-bold text-slate-800"
                   >
                     <span className="mr-1 font-black text-[#D97706]">{w.label}.</span>
                     {w.text}
@@ -280,7 +280,7 @@ function QuestionInput({ q, value, onChange, wordBank }) {
     const options = wordBank ?? q.options ?? [];
     return (
       <div className="rounded-xl border border-[#EBE3D5] bg-[#FCF9F2] p-4">
-        <p className="text-sm font-semibold text-slate-800">{questionText}</p>
+        <p className="text-sm font-bold text-slate-800">{questionText}</p>
         <select
           className="warm-input mt-2 max-w-xs"
           value={value ?? ""}
@@ -306,7 +306,7 @@ function QuestionInput({ q, value, onChange, wordBank }) {
     const options = q.options ?? [];
     return (
       <div className="rounded-xl border border-[#EBE3D5] bg-[#FCF9F2] p-4">
-        <p className="text-sm font-semibold text-slate-800">{questionText}</p>
+        <p className="text-sm font-bold text-slate-800">{questionText}</p>
         <select
           className="warm-input mt-2 max-w-xs"
           value={value ?? ""}
@@ -336,7 +336,7 @@ function QuestionInput({ q, value, onChange, wordBank }) {
   ) {
     return (
       <div className="rounded-xl border border-[#EBE3D5] bg-[#FCF9F2] p-4">
-        <p className="text-sm font-semibold text-slate-800">{questionText}</p>
+        <p className="text-sm font-bold text-slate-800">{questionText}</p>
         {q.hint && <p className="mt-1 text-xs text-slate-500">{q.hint}</p>}
         <input
           className="warm-input mt-2 max-w-md"
@@ -351,7 +351,7 @@ function QuestionInput({ q, value, onChange, wordBank }) {
   // Default: tfng, mcq, truefalse — button group
   return (
     <div className="rounded-xl border border-[#EBE3D5] bg-[#FCF9F2] p-4">
-      <p className="text-sm font-semibold text-slate-800">{questionText}</p>
+      <p className="text-sm font-bold text-slate-800">{questionText}</p>
       <div className="mt-2 flex flex-wrap gap-2">
         {/* Support both `q.options` and hardcoded True/False options if missing */}
         {(q.options || (kind.includes("true") ? ["TRUE", "FALSE", "NOT GIVEN"] : [])).map((opt) => {

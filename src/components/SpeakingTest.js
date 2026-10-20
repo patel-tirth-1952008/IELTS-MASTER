@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useUser } from "@/components/UserProvider";
@@ -149,7 +149,7 @@ export default function SpeakingTest({ exam }) {
       if (!final) return;
       setTexts((prev) => {
         const key = `${activeIdxRef.current}:${safeQIdx}`;
-        // Use ref-free append for active part; key rebuilt on render — store by composite in toggle
+        // Use ref-free append for active part; key rebuilt on render � store by composite in toggle
         const existing = prev[key] || "";
         return { ...prev, [key]: (existing ? existing + " " : "") + final.trim() };
       });
@@ -373,7 +373,7 @@ export default function SpeakingTest({ exam }) {
           )}
         </div>
 
-        {/* Examiner controls: listen one question → answer or re-listen */}
+        {/* Examiner controls: listen one question ? answer or re-listen */}
         <div className="mt-5 flex flex-wrap items-center gap-2 border-t border-slate-200 pt-4">
           <button
             type="button"
@@ -415,12 +415,12 @@ export default function SpeakingTest({ exam }) {
           )}
 
           {phase === "listening" && isSpeaking && (
-            <span className="text-sm font-semibold text-sky-700">Examiner is speaking…</span>
+            <span className="text-sm font-semibold text-sky-700">Examiner is speaking�</span>
           )}
 
           {phase === "answer" && !isSpeaking && (
             <span className="text-sm font-medium text-slate-500">
-              Your turn — record/type your answer, or re-listen.
+              Your turn � record/type your answer, or re-listen.
             </span>
           )}
         </div>
@@ -430,7 +430,7 @@ export default function SpeakingTest({ exam }) {
         <div className="space-y-4">
           <div className="warm-card p-6 text-center">
             <p className="text-sm font-bold uppercase tracking-wider text-slate-500">
-              Overall band {currentResult.aiUsed ? "· AI examiner" : "· quick estimate"}
+              Overall band {currentResult.aiUsed ? "� AI examiner" : "� quick estimate"}
             </p>
             <p className="text-5xl font-black tracking-tight text-slate-900">
               {currentResult.overall}
@@ -444,7 +444,7 @@ export default function SpeakingTest({ exam }) {
               ["Pronunciation*", currentResult.pronunciation],
             ].map(([label, band]) => (
               <div key={label} className="warm-card p-4 text-center">
-                <p className="text-2xl font-black text-slate-900">{band ?? "—"}</p>
+                <p className="text-2xl font-black text-slate-900">{band ?? "�"}</p>
                 <p className="text-xs font-semibold text-slate-600">{label}</p>
               </div>
             ))}
@@ -522,19 +522,19 @@ export default function SpeakingTest({ exam }) {
               </button>
             ) : (
               <span className="badge-yellow">
-                Mic transcription not supported here — please type below
+                Mic transcription not supported here � please type below
               </span>
             )}
             {recording && (
               <span className="flex items-center gap-2 text-sm font-semibold text-red-500">
                 <span className="h-2 w-2 animate-pulse rounded-full bg-red-500" />{" "}
-                Listening…
+                Listening�
               </span>
             )}
           </div>
           <textarea
             className="warm-input min-h-[180px] leading-relaxed"
-            placeholder="Your answer for this question will appear here as you speak — or type it directly…"
+            placeholder="Your answer for this question will appear here as you speak � or type it directly�"
             value={currentText}
             onChange={(e) =>
               setTexts((prev) => ({ ...prev, [answerKey]: e.target.value }))
@@ -543,8 +543,8 @@ export default function SpeakingTest({ exam }) {
           <p className="text-xs text-slate-500">
             {currentText.split(/\s+/).filter(Boolean).length} words
             {partLabel === 2
-              ? " · aim for 120+ for a full Part 2 answer."
-              : " · a clear 3–5 sentence answer is enough for Part 1 / 3."}
+              ? " � aim for 120+ for a full Part 2 answer."
+              : " � a clear 3�5 sentence answer is enough for Part 1 / 3."}
           </p>
           {error && (
             <p className="rounded-xl bg-red-50 px-4 py-3 text-sm font-medium text-red-600">
@@ -563,7 +563,7 @@ export default function SpeakingTest({ exam }) {
               ) : (
                 <Send size={18} strokeWidth={1.75} />
               )}
-              {submitting ? "AI is marking…" : "Get AI band score"}
+              {submitting ? "AI is marking�" : "Get AI band score"}
             </button>
             {safeQIdx < totalQ - 1 && (
               <button
