@@ -530,16 +530,16 @@ export default function SpeakingTest({ exam }) {
         <div className="space-y-4">
           <div className="warm-card p-6 text-center">
             <p className="text-sm font-bold uppercase tracking-wider text-slate-500">
-              Overall band {currentResult.aiUsed ? "� AI examiner" : "� quick estimate"}
+              Overall band {currentResult.success ? "\u2714 AI examiner" : "\u26a1 quick estimate"}
             </p>
-            <p className="text-5xl font-black tracking-tight text-slate-900">{currentResult.overall}</p>
+            <p className="text-5xl font-black tracking-tight text-slate-900">{currentResult.band ?? "\u2014"}</p>
           </div>
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {[
-              ["Fluency & Coherence", currentResult.fluency],
-              ["Lexical Resource", currentResult.lexical],
-              ["Grammar", currentResult.grammar],
-              ["Pronunciation*", currentResult.pronunciation],
+              ["Fluency & Coherence", currentResult.breakdown?.fluencyCoherence?.score],
+              ["Lexical Resource", currentResult.breakdown?.lexicalResource?.score],
+              ["Grammar", currentResult.breakdown?.grammaticalRange?.score],
+              ["Pronunciation*", currentResult.breakdown?.pronunciation?.score],
             ].map(([label, band]) => (
               <div key={label} className="warm-card p-4 text-center">
                 <p className="text-2xl font-black text-slate-900">{band ?? "�"}</p>
@@ -550,7 +550,7 @@ export default function SpeakingTest({ exam }) {
           <div className="grid gap-4 md:grid-cols-2">
             <div className="warm-card p-5">
               <h3 className="flex items-center gap-2 font-bold text-slate-900"><CheckCircle2 size={18} className="text-emerald-500" /> Strengths</h3>
-              <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-slate-600">{(currentResult.strengths ?? []).map((s, i) => <li key={i}>{s}</li>)}</ul>
+              <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-slate-600">{(currentResult.feedback ? [currentResult.feedback] : []).map((s, i) => <li key={i}>{s}</li>)}</ul>
             </div>
             <div className="warm-card p-5">
               <h3 className="flex items-center gap-2 font-bold text-slate-900"><AlertCircle size={18} className="text-[#D97706]" /> To improve</h3>

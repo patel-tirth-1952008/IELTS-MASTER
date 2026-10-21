@@ -3,15 +3,12 @@ import { checkRateLimit } from '@/lib/rateLimitRedis';
 import { secureApiGuard } from '@/lib/apiSecurity';
 import { NextResponse } from "next/server";
 import { requireAuth } from "@/lib/auth";
-import { rateLimit } from "@/lib/rateLimit";
 import { prisma } from '@/lib/prisma';
 import { recalculateUserStats } from '@/lib/userStats';
 import Groq from "groq-sdk";
 import { detectPromptInjection, sanitizeForAI } from '@/lib/aiGuard';
 import { checkGlobalAIQuota } from '@/lib/aiCostGuard';
 import { methodGuard } from '@/lib/methodGuard';
-
-const limiter = rateLimit({ windowMs: 60 * 1000, max: 10 });
 
 export async function POST(req) {
   // --- Idempotency Lock (Double-Click Defense) ---
@@ -40,9 +37,6 @@ export async function POST(req) {
   if (guardError) return guardError;
 
   try {
-    const rateErr = await limiter(req);
-    if (rateErr && rateErr.status) return rateErr;
-
     const user = await requireAuth(req);
     if (!user) {
       return NextResponse.json({ error: "Unauthorized access" }, { status: 401 });
