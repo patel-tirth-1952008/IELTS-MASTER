@@ -37,6 +37,20 @@ function stopSpeech() {
   }
 }
 
+function cleanTranscript(text) {
+  return String(text || "")
+    .replace(/[\u0000-\u001F]/g, " ")
+    .replace(/\s+/g, " ")
+    .replace(/\s+([,.!?])/g, "$1")
+    .replace(/([,.!?])(?=\S)/g, "$1 ")
+    .replace(/\b(\w+)(?:\s+\1){2,}\b/gi, "$1 $1")
+    .trim();
+}
+
+function joinTranscriptParts(parts) {
+  return cleanTranscript(parts.filter(Boolean).join(" "));
+}
+
 function splitIntoQuestions(promptText, partNum) {
   if (!promptText) return [{ intro: "", question: "" }];
   const lines = promptText
@@ -161,7 +175,9 @@ export default function SpeakingTest({ exam }) {
     const rec = new SR();
     rec.continuous = true;
     rec.interimResults = true;
-    rec.lang = "en-GB";
+    rec.lang = (typeof navigator !== "undefined" && navigator.language && navigator.language.toLowerCase().startsWith("en"))
+      ? navigator.language
+      : "en-US";
     rec.maxAlternatives = 1;
 
     rec.onstart = () => {
@@ -174,18 +190,22 @@ export default function SpeakingTest({ exam }) {
       let interim = "";
       let finalPiece = "";
       for (let i = event.resultIndex; i < event.results.length; i++) {
-        const transcript = event.results[i][0].transcript;
+        const alt = event.results[i][0];
+        const transcript = alt?.transcript || "";
+        if (typeof alt?.confidence === "number" && alt.confidence > 0 && alt.confidence < 0.12) {
+          continue;
+        }
         if (event.results[i].isFinal) finalPiece += transcript + " ";
         else interim += transcript;
       }
       if (finalPiece) {
-        finalChunkRef.current = (finalChunkRef.current + " " + finalPiece).replace(/\s+/g, " ").trim();
+        finalChunkRef.current = joinTranscriptParts([finalChunkRef.current, finalPiece]);
       }
-      const live = [baseTextRef.current, finalChunkRef.current, interim]
-        .filter(Boolean)
-        .join(" ")
-        .replace(/\s+/g, " ")
-        .trim();
+      const live = joinTranscriptParts([
+        baseTextRef.current,
+        finalChunkRef.current,
+        interim,
+      ]);
       const key = answerKeyRef.current;
       setTexts((prev) => ({ ...prev, [key]: live }));
     };
@@ -210,9 +230,15 @@ export default function SpeakingTest({ exam }) {
 
     rec.onend = () => {
       setRecording(false);
-      if (shouldListenRef.current && recRef.current) {
-        try { recRef.current.start(); } catch (e) {}
-      }
+      if (!shouldListenRef.current || !recRef.current) return;
+      setTimeout(() => {
+        if (!shouldListenRef.current || !recRef.current) return;
+        try {
+          recRef.current.start();
+          setRecording(true);
+          setMicStatus("listening");
+        } catch (e) {}
+      }, 280);
     };
 
     recRef.current = rec;
@@ -234,19 +260,27 @@ export default function SpeakingTest({ exam }) {
     setTimerActive(false);
     setRecording(false);
     if (!silent && supported && micStatus === "listening") setMicStatus("");
+    try {
+      const key = answerKeyRef.current;
+      const committed = joinTranscriptParts([baseTextRef.current, finalChunkRef.current]);
+      if (committed) {
+        setTexts((prev) => ({
+          ...prev,
+          [key]: cleanTranscript(committed || prev[key] || ""),
+        }));
+      }
+    } catch (e) {}
     try { recRef.current?.stop(); } catch (e) {}
   }
 
-  // Must be called directly from a click handler (user gesture)
   async function requestMicAccess() {
     setError("");
     if (!window.isSecureContext) {
       setMicStatus("blocked");
-      setError("Microphone needs HTTPS or localhost. Open http://localhost:3000 (not a LAN IP) or the Render https URL.");
+      setError("Microphone needs HTTPS or localhost. Open http://localhost:3000 or the Render https URL.");
       return false;
     }
     if (!navigator?.mediaDevices?.getUserMedia) {
-      // SpeechRecognition may still work in some browsers
       return true;
     }
     try {
@@ -254,6 +288,8 @@ export default function SpeakingTest({ exam }) {
         audio: {
           echoCancellation: true,
           noiseSuppression: true,
+          autoGainControl: true,
+          channelCount: 1,
         },
       });
       stream.getTracks().forEach((t) => t.stop());
@@ -266,19 +302,15 @@ export default function SpeakingTest({ exam }) {
       if (name === "NotAllowedError" || name === "PermissionDeniedError") {
         setMicStatus("blocked");
         setError(
-          "Browser blocked the mic without prompt (or you clicked Block earlier). " +
-            "Click the lock icon next to the URL ? Microphone ? Allow ? Reload page. " +
-            "Chrome settings: chrome://settings/content/microphone � remove this site from Blocked. Details: " +
-            name
+          "Browser blocked the mic. Click the lock icon next to the URL ? Microphone ? Allow ? Reload page. Chrome settings: chrome://settings/content/microphone. Details: " + name
         );
         return false;
       }
       if (name === "NotFoundError") {
-        setError("No microphone found on this device. Plug in a mic or type your answer. (" + name + ")");
+        setError("No microphone found on this device. Plug in a mic or type your answer.");
         return false;
       }
-      // Other errors: still try SpeechRecognition
-      setError("Mic pre-check: " + name + " � " + msg + ". Trying speech recognition anyway...");
+      setError("Mic pre-check: " + name + " - " + msg + ". Trying speech recognition anyway...");
       return true;
     }
   }
@@ -289,7 +321,7 @@ export default function SpeakingTest({ exam }) {
       setError("Live speech-to-text needs Chrome or Edge. You can still type your answer against the timer.");
       return false;
     }
-    baseTextRef.current = (texts[answerKeyRef.current] || "").trim();
+    baseTextRef.current = cleanTranscript(texts[answerKeyRef.current] || "");
     finalChunkRef.current = "";
     shouldListenRef.current = true;
     setMicStatus("listening");
@@ -328,7 +360,6 @@ export default function SpeakingTest({ exam }) {
     setPhase("answer");
     setError("");
 
-    // Toggle off
     if (timerActive) {
       stopRecordingAndTimer();
       return;
@@ -336,17 +367,12 @@ export default function SpeakingTest({ exam }) {
 
     setTimeout(() => textareaRef.current?.focus(), 50);
 
-    // 1) Request mic on this click (this is what triggers the browser popup)
     const micOk = await requestMicAccess();
-
-    // 2) Start timer for answer window (typing always allowed)
     setTimerActive(true);
 
-    // 3) Start STT if mic path is usable
     if (micOk) {
       await startSpeechRecognition();
     } else {
-      // Timer still runs; user can type
       setError((prev) =>
         (prev ? prev + " " : "") +
         "Timer is running � type your answer in the box, or fix mic permission and click Speak Answer again."
