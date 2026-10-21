@@ -10,32 +10,48 @@ import CookieBanner from "@/components/CookieBanner";
 import StructuredData from "@/components/StructuredData";
 
 export const metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL || "https://ieltsmaster.com"),
+  metadataBase: new URL("https://ielts-master-5fzm.onrender.com"),
   title: {
-    default: "IELTS Master — AI-Powered IELTS Preparation & Practice Tests",
+    default: "IELTS Master � Free Online IELTS Practice Tests with AI Evaluation",
     template: "%s | IELTS Master",
   },
-  description: "Master the IELTS exam with realistic AI-graded Speaking & Writing tests, Reading & Listening practice, vocabulary, and grammar checks.",
-  keywords: ["IELTS", "IELTS practice", "IELTS preparation", "IELTS speaking", "IELTS writing", "AI band score"],
+  description: "Take free online IELTS Academic & General practice tests for Speaking, Writing, Reading, and Listening. Instant Band 9 AI scoring and detailed feedback.",
+  keywords: [
+    "online free ielts",
+    "free ielts practice test",
+    "free ielts mock test",
+    "ielts speaking practice ai",
+    "ielts writing ai evaluation",
+    "ielts reading test online",
+    "ielts listening test online",
+    "ielts preparation online free"
+  ],
   authors: [{ name: "IELTS Master Team" }],
   creator: "IELTS Master",
+  publisher: "IELTS Master",
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://ieltsmaster.com",
-    title: "IELTS Master — Complete IELTS Preparation",
-    description: "Realistic IELTS practice tests with instant AI scoring.",
+    url: "https://ielts-master-5fzm.onrender.com",
     siteName: "IELTS Master",
-    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "IELTS Master" }],
+    title: "IELTS Master � Free Online IELTS Practice Tests & AI Scoring",
+    description: "Master the IELTS exam with realistic AI-graded Speaking & Writing tests, Reading & Listening practice.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "IELTS Master",
-    description: "Complete IELTS practice tests with AI evaluation.",
-    images: ["/og-image.png"],
-  },
-  icons: {
-    icon: "/favicon.ico",
+    title: "IELTS Master � Free Online IELTS Practice Tests",
+    description: "Realistic IELTS practice tests with instant AI band scoring.",
   },
 };
 

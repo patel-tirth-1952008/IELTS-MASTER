@@ -78,6 +78,7 @@ export default function SpeakingTest({ exam }) {
   const [error, setError] = useState("");
   const [startedAt] = useState(() => Date.now());
   const [recording, setRecording] = useState(false);
+  const [speakingTimeLeft, setSpeakingTimeLeft] = useState(40);
   const [supported, setSupported] = useState(false);
   const [isSpeaking, setIsSpeaking] = useState(false);
   const recRef = useRef(null);
@@ -159,6 +160,28 @@ export default function SpeakingTest({ exam }) {
     return cleanup;
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  
+  // Mic-synced timer effect: 40s for Part 1, 90s (1m30s) for Part 2 & Part 3
+  useEffect(() => {
+    if (!recording) return;
+    const limit = (activePart?.part || activeIdx + 1) === 1 ? 40 : 90;
+    setSpeakingTimeLeft(limit);
+
+    const timer = setInterval(() => {
+      setSpeakingTimeLeft((prev) => {
+        if (prev <= 1) {
+          clearInterval(timer);
+          try { recRef.current?.stop(); } catch {}
+          setRecording(false);
+          return 0;
+        }
+        return prev - 1;
+      });
+    }, 1000);
+
+    return () => clearInterval(timer);
+  }, [recording, activePart, activeIdx]);
 
   // Keep speech-recognition append target correct when question changes
   const answerKeyRef = useRef(answerKey);
@@ -526,9 +549,14 @@ export default function SpeakingTest({ exam }) {
               </span>
             )}
             {recording && (
-              <span className="flex items-center gap-2 text-sm font-semibold text-red-500">
-                <span className="h-2 w-2 animate-pulse rounded-full bg-red-500" />{" "}
-                Listening�
+              <span className="flex items-center gap-2 rounded-xl bg-red-50 border border-red-200 px-3 py-1 text-sm font-bold text-red-600 animate-pulse">
+                <span className="h-2.5 w-2.5 rounded-full bg-red-600" />
+                Listening... {Math.floor(speakingTimeLeft / 60)}:${String(speakingTimeLeft % 60).padStart(2, "0")} remaining
+              </span>
+            )}
+            {!recording && (
+              <span className="text-xs font-semibold text-slate-500 bg-slate-100 px-2.5 py-1 rounded-lg">
+                ?? Time limit: {(activePart?.part || activeIdx + 1) === 1 ? "40 sec" : "1 min 30 sec"}
               </span>
             )}
           </div>
