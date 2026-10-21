@@ -7,7 +7,7 @@ export const metadata = pageMetadata({
   description:
     "Timed IELTS reading passages with instant answer review, band conversion and explanations.",
   path: "/practice/reading",
-  noindex: true,
+  noindex: false,
 });
 
 export default function Layout({ children }) {

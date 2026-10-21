@@ -7,7 +7,7 @@ export const metadata = pageMetadata({
   description:
     "Practise IELTS speaking cue cards by voice or typing and get AI feedback on fluency, lexis and grammar.",
   path: "/practice/speaking",
-  noindex: true,
+  noindex: false,
 });
 
 export default function Layout({ children }) {

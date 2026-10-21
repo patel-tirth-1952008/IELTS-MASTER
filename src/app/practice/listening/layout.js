@@ -7,7 +7,7 @@ export const metadata = pageMetadata({
   description:
     "Timed IELTS listening sections with instant scoring, transcripts and band conversion.",
   path: "/practice/listening",
-  noindex: true,
+  noindex: false,
 });
 
 export default function Layout({ children }) {

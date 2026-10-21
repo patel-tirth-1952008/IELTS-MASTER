@@ -7,7 +7,7 @@ export const metadata = pageMetadata({
   description:
     "Write IELTS task 1 or task 2 under exam timing and get AI band feedback on all four criteria.",
   path: "/practice/writing",
-  noindex: true,
+  noindex: false,
 });
 
 export default function Layout({ children }) {
