@@ -50,19 +50,15 @@ function splitIntoQuestions(promptText, partNum) {
 
   const items = [];
   let currentIntro = "";
-
   lines.forEach((line) => {
-    if (line.endsWith("?") || line.includes("?")) {
+    if (line.includes("?")) {
       items.push({ intro: currentIntro, question: line });
       currentIntro = "";
     } else {
       currentIntro = currentIntro ? currentIntro + " " + line : line;
     }
   });
-
-  if (items.length === 0) {
-    return [{ intro: "", question: promptText }];
-  }
+  if (items.length === 0) return [{ intro: "", question: promptText }];
   return items;
 }
 
@@ -83,7 +79,6 @@ export default function SpeakingTest({ exam }) {
         : [];
 
   const hasMultipleParts = partsList.length > 0;
-
   const [activeIdx, setActiveIdx] = useState(0);
   const [qIdx, setQIdx] = useState(0);
   const [phase, setPhase] = useState("ready");
@@ -95,18 +90,19 @@ export default function SpeakingTest({ exam }) {
   const [recording, setRecording] = useState(false);
   const [supported, setSupported] = useState(false);
   const [isSpeaking, setIsSpeaking] = useState(false);
-
+  const [micStatus, setMicStatus] = useState(""); // listening | blocked | unsupported | ""
   const [speakingTimeLeft, setSpeakingTimeLeft] = useState(40);
   const [timerActive, setTimerActive] = useState(false);
 
   const recRef = useRef(null);
   const activeIdxRef = useRef(0);
+  const answerKeyRef = useRef("0:0");
   const textareaRef = useRef(null);
+  const shouldListenRef = useRef(false);
+  const baseTextRef = useRef("");
+  const finalChunkRef = useRef("");
 
-  const activePart = hasMultipleParts
-    ? partsList[activeIdx]
-    : { part: 1, prompt: "" };
-
+  const activePart = hasMultipleParts ? partsList[activeIdx] : { part: 1, prompt: "" };
   const currentPartNum = Number(activePart?.part || activeIdx + 1);
   const timeLimitSeconds = currentPartNum === 1 ? 40 : 90;
 
@@ -121,9 +117,8 @@ export default function SpeakingTest({ exam }) {
   const displayQuestion = currentItem.question;
   const answerKey = activeIdx + ":" + safeQIdx;
 
-  useEffect(() => {
-    activeIdxRef.current = activeIdx;
-  }, [activeIdx]);
+  useEffect(() => { activeIdxRef.current = activeIdx; }, [activeIdx]);
+  useEffect(() => { answerKeyRef.current = answerKey; }, [answerKey]);
 
   useEffect(() => {
     stopSpeech();
@@ -131,18 +126,12 @@ export default function SpeakingTest({ exam }) {
     setQIdx(0);
     setPhase("ready");
     setError("");
-    setTimerActive(false);
-    setRecording(false);
-    try {
-      recRef.current?.stop();
-    } catch (e) {}
+    stopRecordingAndTimer(true);
   }, [activeIdx]);
 
   useEffect(() => {
     if (!timerActive) return;
-
     setSpeakingTimeLeft(timeLimitSeconds);
-
     const timer = setInterval(() => {
       setSpeakingTimeLeft((prev) => {
         if (prev <= 1) {
@@ -153,7 +142,6 @@ export default function SpeakingTest({ exam }) {
         return prev - 1;
       });
     }, 1000);
-
     return () => clearInterval(timer);
   }, [timerActive, timeLimitSeconds]);
 
@@ -163,15 +151,10 @@ export default function SpeakingTest({ exam }) {
       typeof window !== "undefined" &&
       (window.SpeechRecognition || window.webkitSpeechRecognition);
 
-    const cleanup = () => {
-      stopSpeech();
-      try {
-        recRef.current?.stop();
-      } catch (e) {}
-    };
-
     if (!SR) {
-      return cleanup;
+      setSupported(false);
+      setMicStatus("unsupported");
+      return () => stopSpeech();
     }
 
     setSupported(true);
@@ -179,48 +162,66 @@ export default function SpeakingTest({ exam }) {
     rec.continuous = true;
     rec.interimResults = true;
     rec.lang = "en-GB";
+    rec.maxAlternatives = 1;
 
-    rec.onresult = (e) => {
-      let final = "";
-      for (let i = e.resultIndex; i < e.results.length; i++) {
-        if (e.results[i].isFinal) final += e.results[i][0].transcript + " ";
+    rec.onstart = () => {
+      setRecording(true);
+      setMicStatus("listening");
+      setError("");
+    };
+
+    rec.onresult = (event) => {
+      let interim = "";
+      let finalPiece = "";
+      for (let i = event.resultIndex; i < event.results.length; i++) {
+        const transcript = event.results[i][0].transcript;
+        if (event.results[i].isFinal) finalPiece += transcript + " ";
+        else interim += transcript;
       }
-      if (!final) return;
-      setTexts((prev) => {
-        const key = activeIdxRef.current + ":" + safeQIdx;
-        const existing = prev[key] || "";
-        return { ...prev, [key]: (existing ? existing + " " : "") + final.trim() };
-      });
+      if (finalPiece) {
+        finalChunkRef.current = (finalChunkRef.current + " " + finalPiece).replace(/\s+/g, " ").trim();
+      }
+      const live = [baseTextRef.current, finalChunkRef.current, interim]
+        .filter(Boolean)
+        .join(" ")
+        .replace(/\s+/g, " ")
+        .trim();
+      const key = answerKeyRef.current;
+      setTexts((prev) => ({ ...prev, [key]: live }));
+    };
+
+    rec.onerror = (event) => {
+      const err = event?.error || "unknown";
+      if (err === "not-allowed" || err === "service-not-allowed") {
+        setMicStatus("blocked");
+        shouldListenRef.current = false;
+        setRecording(false);
+        setError(
+          "Microphone is blocked for this site. In the address bar click the lock icon ? Site settings ? Microphone ? Allow, then reload and try again. You can also type your answer."
+        );
+      } else if (err === "no-speech") {
+        setMicStatus("listening");
+      } else if (err === "aborted") {
+        setRecording(false);
+      } else {
+        setError("Speech recognition: " + err + ". You can keep typing.");
+      }
     };
 
     rec.onend = () => {
       setRecording(false);
+      if (shouldListenRef.current && recRef.current) {
+        try { recRef.current.start(); } catch (e) {}
+      }
     };
 
     recRef.current = rec;
-    return cleanup;
-  }, [safeQIdx]);
-
-  const answerKeyRef = useRef(answerKey);
-  useEffect(() => {
-    answerKeyRef.current = answerKey;
-  }, [answerKey]);
-
-  useEffect(() => {
-    if (!recRef.current) return;
-    recRef.current.onresult = (e) => {
-      let final = "";
-      for (let i = e.resultIndex; i < e.results.length; i++) {
-        if (e.results[i].isFinal) final += e.results[i][0].transcript + " ";
-      }
-      if (!final) return;
-      const key = answerKeyRef.current;
-      setTexts((prev) => {
-        const existing = prev[key] || "";
-        return { ...prev, [key]: (existing ? existing + " " : "") + final.trim() };
-      });
+    return () => {
+      shouldListenRef.current = false;
+      stopSpeech();
+      try { rec.stop(); } catch (e) {}
     };
-  }, [answerKey]);
+  }, []);
 
   if (!mounted) return <div className="skeleton h-96 rounded-2xl" />;
 
@@ -228,33 +229,128 @@ export default function SpeakingTest({ exam }) {
   const currentResult = results[answerKey] || null;
   const partLabel = currentPartNum;
 
-  function stopRecordingAndTimer() {
+  function stopRecordingAndTimer(silent) {
+    shouldListenRef.current = false;
     setTimerActive(false);
     setRecording(false);
-    try {
-      recRef.current?.stop();
-    } catch (e) {}
+    if (!silent && supported && micStatus === "listening") setMicStatus("");
+    try { recRef.current?.stop(); } catch (e) {}
   }
 
-  function startAnswering() {
+  // Must be called directly from a click handler (user gesture)
+  async function requestMicAccess() {
+    setError("");
+    if (!window.isSecureContext) {
+      setMicStatus("blocked");
+      setError("Microphone needs HTTPS or localhost. Open http://localhost:3000 (not a LAN IP) or the Render https URL.");
+      return false;
+    }
+    if (!navigator?.mediaDevices?.getUserMedia) {
+      // SpeechRecognition may still work in some browsers
+      return true;
+    }
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({
+        audio: {
+          echoCancellation: true,
+          noiseSuppression: true,
+        },
+      });
+      stream.getTracks().forEach((t) => t.stop());
+      setMicStatus("");
+      setError("");
+      return true;
+    } catch (e) {
+      const name = e?.name || "Error";
+      const msg = e?.message || String(e);
+      if (name === "NotAllowedError" || name === "PermissionDeniedError") {
+        setMicStatus("blocked");
+        setError(
+          "Browser blocked the mic without prompt (or you clicked Block earlier). " +
+            "Click the lock icon next to the URL ? Microphone ? Allow ? Reload page. " +
+            "Chrome settings: chrome://settings/content/microphone � remove this site from Blocked. Details: " +
+            name
+        );
+        return false;
+      }
+      if (name === "NotFoundError") {
+        setError("No microphone found on this device. Plug in a mic or type your answer. (" + name + ")");
+        return false;
+      }
+      // Other errors: still try SpeechRecognition
+      setError("Mic pre-check: " + name + " � " + msg + ". Trying speech recognition anyway...");
+      return true;
+    }
+  }
+
+  async function startSpeechRecognition() {
+    if (!supported || !recRef.current) {
+      setMicStatus("unsupported");
+      setError("Live speech-to-text needs Chrome or Edge. You can still type your answer against the timer.");
+      return false;
+    }
+    baseTextRef.current = (texts[answerKeyRef.current] || "").trim();
+    finalChunkRef.current = "";
+    shouldListenRef.current = true;
+    setMicStatus("listening");
+    try {
+      recRef.current.start();
+      setRecording(true);
+      return true;
+    } catch (e) {
+      try { recRef.current.stop(); } catch (err) {}
+      await new Promise((r) => setTimeout(r, 250));
+      try {
+        recRef.current.start();
+        setRecording(true);
+        return true;
+      } catch (err2) {
+        shouldListenRef.current = false;
+        setRecording(false);
+        setError("Could not start speech recognition. Allow mic permission, use Chrome/Edge, or type your answer.");
+        return false;
+      }
+    }
+  }
+
+  async function enableMicrophoneOnly() {
+    stopSpeech();
+    const ok = await requestMicAccess();
+    if (ok) {
+      setError("Microphone enabled. Click Speak Answer and start talking � text will appear in the box.");
+      setMicStatus("");
+    }
+  }
+
+  async function startAnswering() {
     stopSpeech();
     setIsSpeaking(false);
     setPhase("answer");
     setError("");
 
+    // Toggle off
     if (timerActive) {
       stopRecordingAndTimer();
+      return;
+    }
+
+    setTimeout(() => textareaRef.current?.focus(), 50);
+
+    // 1) Request mic on this click (this is what triggers the browser popup)
+    const micOk = await requestMicAccess();
+
+    // 2) Start timer for answer window (typing always allowed)
+    setTimerActive(true);
+
+    // 3) Start STT if mic path is usable
+    if (micOk) {
+      await startSpeechRecognition();
     } else {
-      setTimerActive(true);
-      if (supported && recRef.current) {
-        try {
-          recRef.current.start();
-          setRecording(true);
-        } catch (e) {
-          setRecording(false);
-        }
-      }
-      setTimeout(() => textareaRef.current?.focus(), 100);
+      // Timer still runs; user can type
+      setError((prev) =>
+        (prev ? prev + " " : "") +
+        "Timer is running � type your answer in the box, or fix mic permission and click Speak Answer again."
+      );
     }
   }
 
@@ -263,7 +359,7 @@ export default function SpeakingTest({ exam }) {
     setIsSpeaking(false);
     setPhase("ready");
     setError("");
-    stopRecordingAndTimer();
+    stopRecordingAndTimer(true);
     setQIdx(next);
   }
 
@@ -272,35 +368,24 @@ export default function SpeakingTest({ exam }) {
       setError("Text-to-speech is not supported in this browser.");
       return;
     }
-
-    stopRecordingAndTimer();
-
+    stopRecordingAndTimer(true);
     if (isSpeaking) {
       stopSpeech();
       setIsSpeaking(false);
       setPhase("ready");
       return;
     }
-
     const chunks = [];
     if (currentItem.intro) chunks.push(currentItem.intro);
     chunks.push(currentItem.question);
     chunks.push("Please answer the question, or press listen again if you need to hear it once more.");
-
     const full = chunks.filter(Boolean).join(". ");
     setPhase("listening");
     setIsSpeaking(true);
     setError("");
-
     speakText(full, {
-      onEnd: () => {
-        setIsSpeaking(false);
-        setPhase("answer");
-      },
-      onError: () => {
-        setIsSpeaking(false);
-        setPhase("answer");
-      },
+      onEnd: () => { setIsSpeaking(false); setPhase("answer"); },
+      onError: () => { setIsSpeaking(false); setPhase("answer"); },
     });
   }
 
@@ -309,11 +394,9 @@ export default function SpeakingTest({ exam }) {
       setError("Please speak or type an answer (at least 5 words).");
       return;
     }
-
     stopSpeech();
     setIsSpeaking(false);
-    stopRecordingAndTimer();
-
+    stopRecordingAndTimer(true);
     setSubmitting(true);
     setError("");
     try {
@@ -346,10 +429,7 @@ export default function SpeakingTest({ exam }) {
             <button
               key={q.id || i}
               type="button"
-              onClick={() => {
-                setError("");
-                setActiveIdx(i);
-              }}
+              onClick={() => { setError(""); setActiveIdx(i); }}
               className={
                 "rounded-lg px-4 py-2 text-sm font-bold transition-colors " +
                 (activeIdx === i
@@ -369,29 +449,16 @@ export default function SpeakingTest({ exam }) {
             <span className="badge-blue">Part {partLabel}</span>
             {totalQ > 0 && (
               <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-bold text-slate-600">
-                {partLabel === 2
-                  ? "Cue card"
-                  : "Question " + (safeQIdx + 1) + " of " + totalQ}
+                {partLabel === 2 ? "Cue card" : "Question " + (safeQIdx + 1) + " of " + totalQ}
               </span>
             )}
           </div>
-
           {totalQ > 1 && (
             <div className="flex items-center gap-2">
-              <button
-                type="button"
-                disabled={safeQIdx <= 0}
-                onClick={() => goToQuestion(safeQIdx - 1)}
-                className="btn-secondary !px-3 !py-1.5 disabled:opacity-40"
-              >
+              <button type="button" disabled={safeQIdx <= 0} onClick={() => goToQuestion(safeQIdx - 1)} className="btn-secondary !px-3 !py-1.5 disabled:opacity-40">
                 <ChevronLeft size={16} /> Prev
               </button>
-              <button
-                type="button"
-                disabled={safeQIdx >= totalQ - 1}
-                onClick={() => goToQuestion(safeQIdx + 1)}
-                className="btn-secondary !px-3 !py-1.5 disabled:opacity-40"
-              >
+              <button type="button" disabled={safeQIdx >= totalQ - 1} onClick={() => goToQuestion(safeQIdx + 1)} className="btn-secondary !px-3 !py-1.5 disabled:opacity-40">
                 Next <ChevronRight size={16} />
               </button>
             </div>
@@ -403,11 +470,7 @@ export default function SpeakingTest({ exam }) {
         ) : null}
 
         <div className="mt-3 whitespace-pre-wrap text-base font-semibold leading-relaxed text-slate-900">
-          {displayQuestion || (
-            <span className="text-slate-400 italic font-medium">
-              No prompt found for this part.
-            </span>
-          )}
+          {displayQuestion || <span className="text-slate-400 italic font-medium">No prompt found for this part.</span>}
         </div>
 
         <div className="mt-5 flex flex-wrap items-center gap-3 border-t border-slate-200 pt-4">
@@ -416,21 +479,10 @@ export default function SpeakingTest({ exam }) {
             onClick={playCurrentQuestion}
             className={
               "flex items-center gap-2 rounded-full px-4 py-2 text-sm font-bold transition-colors " +
-              (isSpeaking
-                ? "bg-red-50 text-red-600 ring-1 ring-red-200"
-                : "bg-sky-50 text-sky-800 ring-1 ring-sky-200 hover:bg-sky-100")
+              (isSpeaking ? "bg-red-50 text-red-600 ring-1 ring-red-200" : "bg-sky-50 text-sky-800 ring-1 ring-sky-200 hover:bg-sky-100")
             }
           >
-            {isSpeaking ? (
-              <>
-                <Square size={16} /> Stop
-              </>
-            ) : (
-              <>
-                <Volume2 size={16} />
-                {phase === "answer" ? "Re-listen to question" : "Listen to question"}
-              </>
-            )}
+            {isSpeaking ? (<><Square size={16} /> Stop</>) : (<><Volume2 size={16} />{phase === "answer" ? "Re-listen to question" : "Listen to question"}</>)}
           </button>
 
           {!isSpeaking && (
@@ -439,25 +491,11 @@ export default function SpeakingTest({ exam }) {
               onClick={startAnswering}
               className={
                 "flex items-center gap-2 rounded-full px-5 py-2 text-sm font-bold transition-all " +
-                (timerActive
-                  ? "bg-red-600 text-white hover:bg-red-700 animate-pulse shadow-md"
-                  : "bg-amber-500 text-slate-950 hover:bg-amber-400 shadow-sm")
+                (timerActive ? "bg-red-600 text-white hover:bg-red-700 animate-pulse shadow-md" : "bg-amber-500 text-slate-950 hover:bg-amber-400 shadow-sm")
               }
             >
-              {timerActive ? (
-                <>
-                  <Square size={16} /> Stop Answering ({timeFormatted})
-                </>
-              ) : (
-                <>
-                  <Mic size={16} /> Start Answer ({partLabel === 1 ? "40s" : "1:30"})
-                </>
-              )}
+              {timerActive ? (<><Square size={16} /> Stop Answering ({timeFormatted})</>) : (<><Mic size={16} /> Speak Answer ({partLabel === 1 ? "40s" : "1:30"})</>)}
             </button>
-          )}
-
-          {phase === "listening" && isSpeaking && (
-            <span className="text-sm font-semibold text-sky-700">Examiner is speaking...</span>
           )}
         </div>
       </div>
@@ -468,9 +506,7 @@ export default function SpeakingTest({ exam }) {
             <p className="text-sm font-bold uppercase tracking-wider text-slate-500">
               Overall band {currentResult.aiUsed ? "� AI examiner" : "� quick estimate"}
             </p>
-            <p className="text-5xl font-black tracking-tight text-slate-900">
-              {currentResult.overall}
-            </p>
+            <p className="text-5xl font-black tracking-tight text-slate-900">{currentResult.overall}</p>
           </div>
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {[
@@ -487,82 +523,62 @@ export default function SpeakingTest({ exam }) {
           </div>
           <div className="grid gap-4 md:grid-cols-2">
             <div className="warm-card p-5">
-              <h3 className="flex items-center gap-2 font-bold text-slate-900">
-                <CheckCircle2 size={18} className="text-emerald-500" /> Strengths
-              </h3>
-              <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-slate-600">
-                {(currentResult.strengths ?? []).map((s, i) => (
-                  <li key={i}>{s}</li>
-                ))}
-              </ul>
+              <h3 className="flex items-center gap-2 font-bold text-slate-900"><CheckCircle2 size={18} className="text-emerald-500" /> Strengths</h3>
+              <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-slate-600">{(currentResult.strengths ?? []).map((s, i) => <li key={i}>{s}</li>)}</ul>
             </div>
             <div className="warm-card p-5">
-              <h3 className="flex items-center gap-2 font-bold text-slate-900">
-                <AlertCircle size={18} className="text-[#D97706]" /> To improve
-              </h3>
-              <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-slate-600">
-                {(currentResult.improvements ?? []).map((s, i) => (
-                  <li key={i}>{s}</li>
-                ))}
-              </ul>
+              <h3 className="flex items-center gap-2 font-bold text-slate-900"><AlertCircle size={18} className="text-[#D97706]" /> To improve</h3>
+              <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-slate-600">{(currentResult.improvements ?? []).map((s, i) => <li key={i}>{s}</li>)}</ul>
             </div>
           </div>
           {currentResult.sampleAnswer && (
             <div className="warm-card p-5">
-              <h3 className="flex items-center gap-2 font-bold text-slate-900">
-                <Sparkles size={18} className="text-[#0284C7]" /> Band-8 model answer
-              </h3>
-              <p className="mt-2 whitespace-pre-wrap text-sm leading-relaxed text-slate-600">
-                {currentResult.sampleAnswer}
-              </p>
+              <h3 className="flex items-center gap-2 font-bold text-slate-900"><Sparkles size={18} className="text-[#0284C7]" /> Band-8 model answer</h3>
+              <p className="mt-2 whitespace-pre-wrap text-sm leading-relaxed text-slate-600">{currentResult.sampleAnswer}</p>
             </div>
           )}
           <div className="flex flex-wrap gap-2">
-            <button
-              type="button"
-              onClick={() => setResults((prev) => ({ ...prev, [answerKey]: null }))}
-              className="btn-secondary"
-            >
-              Try this question again
-            </button>
+            <button type="button" onClick={() => setResults((prev) => ({ ...prev, [answerKey]: null }))} className="btn-secondary">Try this question again</button>
             {safeQIdx < totalQ - 1 && (
-              <button
-                type="button"
-                onClick={() => goToQuestion(safeQIdx + 1)}
-                className="btn-primary"
-              >
-                Next question <ChevronRight size={16} />
-              </button>
+              <button type="button" onClick={() => goToQuestion(safeQIdx + 1)} className="btn-primary">Next question <ChevronRight size={16} /></button>
             )}
           </div>
         </div>
       ) : (
         <div className="warm-card space-y-3 p-6">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               <button
                 type="button"
                 onClick={startAnswering}
-                className={
-                  "flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-bold transition-colors " +
-                  (timerActive
-                    ? "bg-red-600 text-white"
-                    : "btn-primary")
-                }
+                className={"flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-bold transition-colors " + (timerActive ? "bg-red-600 text-white" : "btn-primary")}
               >
                 {timerActive ? <Square size={18} /> : <Mic size={18} />}
-                {timerActive
-                  ? "Stop (" + timeFormatted + ")"
-                  : "Record / Answer (" + (partLabel === 1 ? "40s" : "1:30") + ")"}
+                {timerActive ? "Stop (" + timeFormatted + ")" : "Speak Answer (" + (partLabel === 1 ? "40s" : "1:30") + ")"}
               </button>
-              {!supported && (
-                <span className="text-xs font-semibold text-amber-700 bg-amber-50 border border-amber-200 px-2.5 py-1 rounded-lg">
-                  Mic transcription unavailable � type answer below against clock
+
+              <button type="button" onClick={enableMicrophoneOnly} className="btn-secondary !text-xs">
+                Enable Microphone
+              </button>
+
+              {micStatus === "listening" && (
+                <span className="flex items-center gap-2 rounded-xl border border-red-200 bg-red-50 px-3 py-1.5 text-xs font-bold text-red-600">
+                  <span className="h-2.5 w-2.5 animate-pulse rounded-full bg-red-500" />
+                  Listening � speak now
+                </span>
+              )}
+              {micStatus === "blocked" && (
+                <span className="rounded-xl border border-amber-200 bg-amber-50 px-3 py-1.5 text-xs font-bold text-amber-800">
+                  Mic blocked � use Enable Microphone or site settings
+                </span>
+              )}
+              {micStatus === "unsupported" && (
+                <span className="rounded-xl border border-amber-200 bg-amber-50 px-3 py-1.5 text-xs font-bold text-amber-800">
+                  Use Chrome/Edge for speech-to-text, or type
                 </span>
               )}
             </div>
-
-            <div className="flex items-center gap-1.5 text-xs font-bold text-slate-600 bg-slate-100 px-3 py-1.5 rounded-xl">
+            <div className="flex items-center gap-1.5 rounded-xl bg-slate-100 px-3 py-1.5 text-xs font-bold text-slate-600">
               <Clock size={14} className="text-slate-500" /> Time limit: {partLabel === 1 ? "40s" : "1:30"}
             </div>
           </div>
@@ -570,47 +586,27 @@ export default function SpeakingTest({ exam }) {
           <textarea
             ref={textareaRef}
             className="warm-input min-h-[180px] leading-relaxed"
-            placeholder="Click 'Start Answer' to begin timer. Speak or type your answer here..."
+            placeholder="Click Speak Answer (allow mic when asked). Your speech appears here automatically � or type."
             value={currentText}
-            onChange={(e) =>
-              setTexts((prev) => ({ ...prev, [answerKey]: e.target.value }))
-            }
+            onChange={(e) => setTexts((prev) => ({ ...prev, [answerKey]: e.target.value }))}
           />
+
           <p className="text-xs text-slate-500">
             {currentText.split(/\s+/).filter(Boolean).length} words
-            {partLabel === 2
-              ? " � aim for 120+ words for a full Part 2 answer."
-              : " � a clear 3�5 sentence answer is enough for Part 1 / 3."}
+            {partLabel === 2 ? " � aim for 120+ words for a full Part 2 answer." : " � a clear 3�5 sentence answer is enough for Part 1 / 3."}
           </p>
 
           {error && (
-            <p className="rounded-xl bg-red-50 px-4 py-3 text-sm font-medium text-red-600">
-              {error}
-            </p>
+            <p className="rounded-xl bg-red-50 px-4 py-3 text-sm font-medium text-red-600">{error}</p>
           )}
 
           <div className="flex flex-wrap gap-2">
-            <button
-              type="button"
-              onClick={submit}
-              disabled={submitting}
-              className="btn-primary w-full sm:w-auto"
-            >
-              {submitting ? (
-                <Loader2 size={18} className="animate-spin" />
-              ) : (
-                <Send size={18} strokeWidth={1.75} />
-              )}
+            <button type="button" onClick={submit} disabled={submitting} className="btn-primary w-full sm:w-auto">
+              {submitting ? <Loader2 size={18} className="animate-spin" /> : <Send size={18} strokeWidth={1.75} />}
               {submitting ? "AI is marking..." : "Get AI band score"}
             </button>
             {safeQIdx < totalQ - 1 && (
-              <button
-                type="button"
-                onClick={() => goToQuestion(safeQIdx + 1)}
-                className="btn-secondary"
-              >
-                Skip to next question
-              </button>
+              <button type="button" onClick={() => goToQuestion(safeQIdx + 1)} className="btn-secondary">Skip to next question</button>
             )}
           </div>
         </div>
