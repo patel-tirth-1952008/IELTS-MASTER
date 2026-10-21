@@ -10,6 +10,9 @@ import CookieBanner from "@/components/CookieBanner";
 import StructuredData from "@/components/StructuredData";
 
 export const metadata = {
+  verification: {
+    google: "MGTNh3RLDusTlD2XXoud3mJmXTXN6typSTfEnOuxOXE",
+  },
   metadataBase: new URL("https://ielts-master-5fzm.onrender.com"),
   title: {
     default: "IELTS Master � Free Online IELTS Practice Tests with AI Evaluation",
