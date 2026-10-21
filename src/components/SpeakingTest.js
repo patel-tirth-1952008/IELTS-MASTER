@@ -359,6 +359,11 @@ export default function SpeakingTest({ exam }) {
     setIsSpeaking(false);
     setPhase("answer");
     setError("");
+    if (!timerActive) {
+      setTexts((prev) => ({ ...prev, [answerKey]: "" }));
+      baseTextRef.current = "";
+      finalChunkRef.current = "";
+    }
 
     if (timerActive) {
       stopRecordingAndTimer();
@@ -564,7 +569,7 @@ export default function SpeakingTest({ exam }) {
             </div>
           )}
           <div className="flex flex-wrap gap-2">
-            <button type="button" onClick={() => setResults((prev) => ({ ...prev, [answerKey]: null }))} className="btn-secondary">Try this question again</button>
+            <button type="button" onClick={() => { setResults((prev) => ({ ...prev, [answerKey]: null })); setTexts((prev) => ({ ...prev, [answerKey]: "" })); baseTextRef.current = ""; finalChunkRef.current = ""; }} className="btn-secondary">Try this question again</button>
             {safeQIdx < totalQ - 1 && (
               <button type="button" onClick={() => goToQuestion(safeQIdx + 1)} className="btn-primary">Next question <ChevronRight size={16} /></button>
             )}

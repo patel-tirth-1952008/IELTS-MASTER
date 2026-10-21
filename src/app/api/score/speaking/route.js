@@ -33,6 +33,9 @@ export async function POST(req) {
     return NextResponse.json({ error: "Too many requests. Please wait a minute." }, { status: 429 });
   }
 
+  // Parse body BEFORE secureApiGuard (which consumes the request stream)
+  const body = await req.clone().json().catch(() => ({}));
+
   const { error: guardError } = await secureApiGuard(req);
   if (guardError) return guardError;
 
@@ -42,7 +45,7 @@ export async function POST(req) {
       return NextResponse.json({ error: "Unauthorized access" }, { status: 401 });
     }
 
-    const body = await req.json().catch(() => ({}));
+    
 
     for (const fld of ['text', 'essay', 'transcript', 'answer', 'content', 'prompt', 'input', 'writing', 'speech']) {
       if (typeof body[fld] === 'string') {
@@ -52,10 +55,10 @@ export async function POST(req) {
         body[fld] = sanitizeForAI(body[fld]);
       }
     }
-    const { examId, transcripts } = body || {};
+    const { examId, transcript, transcripts } = body || {};
 
-    const speechText = Array.isArray(transcripts) ? transcripts.join(" ") : String(transcripts || "");
-    const wordCount = speechText.trim().split(/s+/).filter(Boolean).length;
+    const speechText = transcript ? String(transcript) : Array.isArray(transcripts) ? transcripts.join(" ") : String(transcripts || "");
+    const wordCount = speechText.trim().split(/\s+/).filter(Boolean).length;
 
     let resultData = {
       overallBand: 6.5,
@@ -73,25 +76,71 @@ export async function POST(req) {
       ]
     };
 
-    if (process.env.GROQ_API_KEY && wordCount > 5) {
+    
+    // --- Pre-check: catch garbage/repetitive input BEFORE calling AI ---
+    const uniqueWords = new Set(speechText.toLowerCase().replace(/[^a-z0-9\s]/g, '').split(/\s+/).filter(Boolean));
+    const uniqueRatio = wordCount > 0 ? uniqueWords.size / wordCount : 0;
+    const isGarbage = wordCount < 5 || uniqueRatio < 0.3;
+
+    const isVeryShort = wordCount >= 5 && wordCount < 15;
+
+    if (isGarbage) {
+      resultData = {
+        overallBand: wordCount < 3 ? 1.0 : 2.0,
+        breakdown: {
+          fluencyCoherence: { score: 1.5, feedback: "No coherent speech detected. Response consists of repeated or meaningless words." },
+          lexicalResource: { score: 1.5, feedback: "Vocabulary is limited to one or two repeated words." },
+          grammaticalRange: { score: 1.5, feedback: "No grammatical structures present." },
+          pronunciation: { score: 2.0, feedback: "Cannot assess pronunciation from repetitive single-word input." }
+        },
+        feedback: "This response does not demonstrate any meaningful communication. In a real IELTS test, you must speak in full sentences addressing the question. Try again with a genuine answer.",
+        improvements: [
+          "Speak in complete sentences, not single repeated words.",
+          "Address the question directly � describe your situation, opinions, or experiences.",
+          "Aim for at least 3-5 sentences per answer to demonstrate fluency."
+        ]
+      };
+    } else if (isVeryShort) {
+      resultData.overallBand = Math.min(resultData.overallBand, 3.5);
+      resultData.breakdown.fluencyCoherence.score = Math.min(resultData.breakdown.fluencyCoherence.score, 3.5);
+      resultData.breakdown.lexicalResource.score = Math.min(resultData.breakdown.lexicalResource.score, 3.5);
+      resultData.feedback = "Response is too short for a proper assessment. IELTS requires extended speech. " + resultData.feedback;
+    }
+
+if (!isGarbage && process.env.GROQ_API_KEY && wordCount > 5) {
       try {
         const groq = new Groq({ apiKey: process.env.GROQ_API_KEY });
-        const systemPrompt = `You are a Senior Certified IELTS Speaking Examiner. Evaluate candidate speech transcripts according to the 4 official IELTS criteria:
-1. Fluency & Coherence
-2. Lexical Resource
-3. Grammatical Range & Accuracy
-4. Pronunciation & Intonation
+        const systemPrompt = `You are a strict, experienced IELTS Speaking Examiner. Score the candidate's spoken response using the official IELTS Speaking Band Descriptors.
 
-Return ONLY a raw valid JSON object with the following schema:
+CRITICAL SCORING RULES � follow these BEFORE evaluating:
+
+1. GIBBERISH / REPETITION CHECK: If the transcript is mostly repeated words (e.g. "hello hello hello"), random sounds, single-word loops, or meaningless filler with no communicative content, award Band 1.0�2.0 MAX. Do NOT give a generous score out of politeness.
+
+2. LENGTH PENALTY: If the response is under 15 words, cap the overall band at 3.0 regardless of quality. A real candidate must produce extended speech.
+
+3. OFF-TOPIC CHECK: If the response does not address the question at all, cap Fluency & Coherence at 3.0 and Lexical Resource at 3.0.
+
+4. MEMORIZED / IRRELEVANT: If the response sounds like a memorized monologue unrelated to the prompt, penalize Fluency & Coherence heavily (Band 3�4).
+
+5. REALISTIC SCORING: Most casual/short answers should score 4.0�5.5. Reserve 7.0+ for genuinely fluent, well-structured, lexically rich responses with complex grammar. Do NOT default to 6.5.
+
+BAND DESCRIPTORS (simplified):
+- Band 1�2: No real communication. Repetition, single words, silence, gibberish.
+- Band 3�4: Long pauses, very limited vocabulary, basic grammar only, frequent breakdowns.
+- Band 5�6: Some fluency but noticeable hesitation, adequate vocabulary, mix of simple/complex sentences with errors.
+- Band 7�8: Fluent with rare hesitation, good range of vocabulary and idioms, mostly error-free complex grammar.
+- Band 9: Native-like fluency, precision, and coherence.
+
+Return ONLY a raw valid JSON object:
 {
-  "overallBand": number (0-9 in steps of 0.5),
+  "overallBand": number (0-9 in 0.5 steps),
   "breakdown": {
     "fluencyCoherence": { "score": number, "feedback": "string" },
     "lexicalResource": { "score": number, "feedback": "string" },
     "grammaticalRange": { "score": number, "feedback": "string" },
     "pronunciation": { "score": number, "feedback": "string" }
   },
-  "feedback": "string executive examiner summary",
+  "feedback": "string � honest examiner summary, mention specific weaknesses",
   "improvements": ["string tip 1", "string tip 2", "string tip 3"]
 }`;
 
@@ -111,6 +160,14 @@ ${speechText}` }
         if (parsed.breakdown) resultData.breakdown = parsed.breakdown;
         if (parsed.feedback) resultData.feedback = parsed.feedback;
         if (parsed.improvements) resultData.improvements = parsed.improvements;
+
+        // Post-check: cap inflated AI scores for short/weak answers
+        if (wordCount < 30 && resultData.overallBand > 5.5) {
+          resultData.overallBand = 5.0;
+          for (const key of Object.keys(resultData.breakdown)) {
+            resultData.breakdown[key].score = Math.min(resultData.breakdown[key].score, 5.5);
+          }
+        }
       } catch (e) {
         console.error("Groq IELTS Speaking AI evaluation error:", e.message);
       }
