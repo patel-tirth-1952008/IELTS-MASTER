@@ -51,14 +51,36 @@ async function handler(req, ctx) {
     });
   }
 
-  const user = await prisma.user.findUnique({ where: { email } });
-  if (user) {
-    // Generic message — never confirm which emails are registered.
-    return jsonError(
-      "If that email is available, we've sent a verification code to it. Check your inbox.",
-      409,
-      {},
-      { code: "EMAIL_TAKEN" }
+  const existingUser = await prisma.user.findUnique({ where: { email } });
+
+  if (existingUser) {
+    if (existingUser.emailVerified) {
+      return jsonError("An account with this email already exists. Please log in.", 400, {}, { code: "EMAIL_TAKEN" });
+    }
+
+    // User registered previously but has NOT verified their email yet.
+    // Send a fresh verification code and transition seamlessly.
+    const code = generateCode();
+    await prisma.emailVerification.deleteMany({ where: { userId: existingUser.id } });
+    await prisma.emailVerification.create({
+      data: {
+        userId: existingUser.id,
+        codeHash: hashToken(code),
+        expiresAt: new Date(Date.now() + CODE_TTL_MS),
+      },
+    });
+
+    const delivery = await sendVerificationEmail(email, code, name || existingUser.name);
+
+    return jsonOk(
+      {
+        requiresVerification: true,
+        user: publicUser(existingUser),
+        email,
+        delivery: { delivered: delivery.delivered, provider: delivery.provider },
+        message: `We emailed a fresh 6-digit verification code to ${email}.`,
+      },
+      200
     );
   }
 
