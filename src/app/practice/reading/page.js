@@ -1,5 +1,5 @@
-import AdBanner from '@/components/AdBanner';
 "use client";
+import AdBanner from '@/components/AdBanner';
 import { useTestGuard } from "@/hooks/useTestGuard";
 import { Suspense } from "react";
 import { useSearchParams } from "next/navigation";

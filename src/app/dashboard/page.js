@@ -1,5 +1,5 @@
-import AdBanner from '@/components/AdBanner';
 "use client";
+import AdBanner from '@/components/AdBanner';
 
 import { useEffect } from "react";
 import Link from "next/link";

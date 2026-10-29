@@ -1,14 +1,10 @@
 import { NextResponse } from 'next/server';
-import { connectDB } from '@/lib/mongodb';
-import Submission from '@/models/Submission';
-import { verifyToken } from '@/lib/auth';
+import { getSessionUser } from '@/lib/auth';
+import { prisma } from '@/lib/prisma';
 
 export async function GET(req, { params }) {
   try {
-    await connectDB();
-
-    // 1. Verify User Session
-    const user = await verifyToken(req);
+    const user = await getSessionUser(req);
     if (!user) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
@@ -18,18 +14,20 @@ export async function GET(req, { params }) {
       return NextResponse.json({ error: 'Submission ID is required' }, { status: 400 });
     }
 
-    // 2. Fetch Submission Record
-    const submission = await Submission.findById(id);
+    const submission = await prisma.submission.findUnique({
+      where: { id },
+    });
+
     if (!submission) {
       return NextResponse.json({ error: 'Submission not found' }, { status: 404 });
     }
 
-    // 3. IDOR Defense: Verify strict ownership or admin status
-    const submissionUserId = submission.userId ? submission.userId.toString() : '';
-    const currentUserId = user.id ? user.id.toString() : (user._id ? user._id.toString() : '');
-
-    if (submissionUserId !== currentUserId && user.role !== 'admin') {
-      return NextResponse.json({ error: 'Forbidden: You do not have permission to view this submission' }, { status: 403 });
+    // IDOR Protection: User must own the submission or be an admin
+    if (submission.userId !== user.id && user.role !== 'admin') {
+      return NextResponse.json(
+        { error: 'Forbidden: You do not have permission to view this submission' },
+        { status: 403 }
+      );
     }
 
     return NextResponse.json({ success: true, submission }, { status: 200 });
