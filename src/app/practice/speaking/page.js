@@ -1,3 +1,4 @@
+import AdBanner from '@/components/AdBanner';
 "use client";
 import { useTestGuard } from "@/hooks/useTestGuard";
 import { Suspense } from "react";
@@ -43,7 +44,8 @@ export default function PracticeSpeakingPage() {
         <Suspense fallback={<div className="skeleton h-96 rounded-2xl" />}>
           <Runner />
         </Suspense>
-      </main>
+        <div className="max-w-7xl mx-auto px-4 my-6"><AdBanner /></div>
+</main>
     </div>
   );
 }

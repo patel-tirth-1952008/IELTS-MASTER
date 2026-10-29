@@ -1,3 +1,4 @@
+import AdBanner from '@/components/AdBanner';
 "use client";
 
 import { useEffect } from "react";
@@ -60,7 +61,8 @@ export default function DashboardPage() {
             ))}
           </div>
           <div className="skeleton h-64 rounded-2xl" />
-        </main>
+          <div className="max-w-7xl mx-auto px-4 my-6"><AdBanner /></div>
+</main>
       </div>
     );
   }
