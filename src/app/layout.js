@@ -17,7 +17,7 @@ export const metadata = {
     default: 'IELTS Master - Free Online IELTS Practice Tests & AI Band Score',
     template: '%s | IELTS Master',
   },
-  description: 'Practice IELTS Reading, Listening, Writing, and Speaking for free with instant AI band scores, official mock tests, and real-time examiner feedback.',
+  description: 'Prepare for IELTS free: full reading, writing, listening and speaking practice with instant AI band scores, official mock tests, model answers, and vocabulary flashcards.',
   keywords: [
     'IELTS',
     'IELTS Master',
@@ -36,7 +36,7 @@ export const metadata = {
   },
   openGraph: {
     title: 'IELTS Master - Free Online IELTS Practice Tests & AI Band Score',
-    description: 'Prepare for IELTS with instant AI band scores, full-length mock tests, and comprehensive module practice.',
+    description: 'Prepare for IELTS free with instant AI band scores, full-length mock tests, and comprehensive module practice.',
     url: 'https://ielts-master-5fzm.onrender.com',
     siteName: 'IELTS Master',
     locale: 'en_US',
