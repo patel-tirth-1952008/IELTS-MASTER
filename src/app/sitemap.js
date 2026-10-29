@@ -1,33 +1,33 @@
-export default function sitemap() {
-  const baseUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://ielts-master-5fzm.onrender.com';
-  const routes = [
+export default async function sitemap() {
+  const baseUrl = 'https://ielts-master-5fzm.onrender.com';
+
+  const publicRoutes = [
     '',
-    '/reading',
-    '/listening',
-    '/writing',
-    '/speaking',
+    '/practice',
     '/practice/reading',
-    '/practice/listening',
     '/practice/writing',
+    '/practice/listening',
     '/practice/speaking',
-    '/dashboard',
+    '/reading',
+    '/writing',
+    '/listening',
+    '/speaking',
+    '/mock-test',
     '/grammar',
     '/vocab',
     '/leaderboard',
-    '/mock-test',
     '/about',
     '/contact',
-    '/privacy',
     '/terms',
+    '/privacy',
     '/refund',
     '/cookies',
-    '/thank-you',
   ];
 
-  return routes.map((route) => ({
+  return publicRoutes.map((route) => ({
     url: `${baseUrl}${route}`,
-    lastModified: new Date().toISOString(),
-    changeFrequency: route === '' ? 'daily' : 'weekly',
-    priority: route === '' ? 1.0 : 0.8,
+    lastModified: new Date(),
+    changeFrequency: route === '' || route.startsWith('/practice') ? 'daily' : 'weekly',
+    priority: route === '' ? 1.0 : route.startsWith('/practice') ? 0.9 : 0.7,
   }));
 }
