@@ -1,3 +1,4 @@
+import { checkRateLimit } from '@/lib/rateLimitRedis';
 import { prisma } from "@/lib/prisma";
 import { isValidEmail, normalizeEmail, generateCode, hashToken } from "@/lib/security";
 import { sendPasswordResetEmail } from "@/lib/mailer";

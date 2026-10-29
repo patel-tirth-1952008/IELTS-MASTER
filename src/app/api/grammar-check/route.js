@@ -6,6 +6,11 @@ import { methodGuard } from '@/lib/methodGuard';
 import { checkRateLimit } from '@/lib/rateLimitRedis';
 
 export async function POST(req) {
+  const bodyCheck = await req.clone().json().catch(() => ({}));
+  if (bodyCheck.text && bodyCheck.text.length > 5000) {
+    return new Response(JSON.stringify({ error: 'Text exceeds maximum length of 5000 characters.' }), { status: 400 });
+  }
+
   const methodBlock = methodGuard(req, ['POST']);
   if (methodBlock) return methodBlock;
 

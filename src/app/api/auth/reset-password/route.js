@@ -1,3 +1,4 @@
+import { checkRateLimit } from '@/lib/rateLimitRedis';
 import { prisma } from "@/lib/prisma";
 import { hashPassword, revokeAllSessions } from "@/lib/auth";
 import {

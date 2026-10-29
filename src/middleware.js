@@ -1,23 +1,25 @@
 import { NextResponse } from 'next/server';
-import { safeRedirectUrl } from '@/lib/redirectGuard';
 
 export function middleware(req) {
   const res = NextResponse.next();
   const path = req.nextUrl.pathname;
+  const token = req.cookies.get('ielts_token')?.value;
 
-  // Protect /admin routes server-side
-  if (path.startsWith('/admin') || path.startsWith('/api/admin')) {
-    const token = req.cookies.get('ielts_token');
-    if (!token) {
-      return NextResponse.redirect(new URL('/login', req.url));
-    }
+  // Protected routes requiring login
+  const protectedRoutes = ['/dashboard', '/results', '/admin'];
+  const isProtectedRoute = protectedRoutes.some(route => path === route || path.startsWith(route + '/'));
+
+  if (isProtectedRoute && !token) {
+    const loginUrl = new URL('/login', req.url);
+    loginUrl.searchParams.set('from', path);
+    return NextResponse.redirect(loginUrl);
   }
 
-  // Set security headers
+  // Security Headers
   res.headers.set('X-Content-Type-Options', 'nosniff');
   res.headers.set('X-DNS-Prefetch-Control', 'on');
   res.headers.set('Strict-Transport-Security', 'max-age=31536000; includeSubDomains; preload');
-  
+
   return res;
 }
 
