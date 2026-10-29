@@ -13,51 +13,45 @@ import CookieBanner from "@/components/CookieBanner";
 import StructuredData from "@/components/StructuredData";
 
 export const metadata = {
-  verification: {
-    google: "MGTNh3RLDusTlD2XXoud3mJmXTXN6typSTfEnOuxOXE",
-  },
-  metadataBase: new URL("https://ielts-master-5fzm.onrender.com"),
   title: {
-    default: "IELTS Master � Free Online IELTS Practice Tests with AI Evaluation",
-    template: "%s | IELTS Master",
+    default: 'IELTS Master - Free Online IELTS Practice Tests & AI Band Score',
+    template: '%s | IELTS Master',
   },
-  description: "Take free online IELTS Academic & General practice tests for Speaking, Writing, Reading, and Listening. Instant Band 9 AI scoring and detailed feedback.",
+  description: 'Practice IELTS Reading, Listening, Writing, and Speaking for free with instant AI band scores, official mock tests, and real-time examiner feedback.',
   keywords: [
-    "online free ielts",
-    "free ielts practice test",
-    "free ielts mock test",
-    "ielts speaking practice ai",
-    "ielts writing ai evaluation",
-    "ielts reading test online",
-    "ielts listening test online",
-    "ielts preparation online free"
+    'IELTS',
+    'IELTS Master',
+    'IELTS Online Practice',
+    'Free IELTS Mock Test',
+    'IELTS AI Scoring',
+    'IELTS Speaking Practice',
+    'IELTS Writing Evaluator',
+    'IELTS Reading Test',
+    'IELTS Listening Test',
+    'IELTS Band Calculator'
   ],
-  authors: [{ name: "IELTS Master Team" }],
-  creator: "IELTS Master",
-  publisher: "IELTS Master",
+  metadataBase: new URL('https://ielts-master-5fzm.onrender.com'),
+  alternates: {
+    canonical: '/',
+  },
+  openGraph: {
+    title: 'IELTS Master - Free Online IELTS Practice Tests & AI Band Score',
+    description: 'Prepare for IELTS with instant AI band scores, full-length mock tests, and comprehensive module practice.',
+    url: 'https://ielts-master-5fzm.onrender.com',
+    siteName: 'IELTS Master',
+    locale: 'en_US',
+    type: 'website',
+  },
   robots: {
     index: true,
     follow: true,
     googleBot: {
       index: true,
       follow: true,
-      "max-video-preview": -1,
-      "max-image-preview": "large",
-      "max-snippet": -1,
+      'max-video-preview': -1,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
     },
-  },
-  openGraph: {
-    type: "website",
-    locale: "en_US",
-    url: "https://ielts-master-5fzm.onrender.com",
-    siteName: "IELTS Master",
-    title: "IELTS Master � Free Online IELTS Practice Tests & AI Scoring",
-    description: "Master the IELTS exam with realistic AI-graded Speaking & Writing tests, Reading & Listening practice.",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "IELTS Master � Free Online IELTS Practice Tests",
-    description: "Realistic IELTS practice tests with instant AI band scoring.",
   },
 };
 
