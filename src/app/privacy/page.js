@@ -1,97 +1,64 @@
-import Link from "next/link";
-
-import Breadcrumbs from "@/components/Breadcrumbs";
-import { pageMetadata } from "@/lib/site";
-import { ShieldCheck, Eye, Database, Mail } from "lucide-react";
-
-export const metadata = pageMetadata({
-  title: "Privacy & Cookie Policy",
-  description:
-    "What IELTS Master stores, why we store it, and how to opt out of analytics. Plain-English privacy and cookie policy.",
-  path: "/privacy",
-});
-
-const SECTIONS = [
-  {
-    icon: Database,
-    title: "What we store",
-    points: [
-      "Your name, email and a bcrypt hash of your password — never the password itself.",
-      "Your practice results (band scores, answers, time taken) so your dashboard and progress charts work.",
-      "One essential cookie (ielts_token) that keeps you signed in. It is HTTP-only, so scripts cannot read it.",
-    ],
-  },
-  {
-    icon: Eye,
-    title: "Analytics (optional)",
-    points: [
-      "We count page views and Core Web Vitals with our own first-party code — no Google Analytics tracker, no cross-site profiling, no advertising identifiers.",
-      "Analytics only starts after you press “Accept all” on the cookie banner and stops immediately if you choose “Essential only”.",
-      "Events are stored against a random session id, not your identity.",
-    ],
-  },
-  {
-    icon: ShieldCheck,
-    title: "Security",
-    points: [
-      "Passwords hashed with bcrypt (12 rounds) and screened against known-breached password lists.",
-      "Email verification is required before an account can sign in; two-factor codes are available on every account.",
-      "Rate limiting and lockouts protect the sign-in, password-reset and AI-marking endpoints.",
-      "All traffic is served over HTTPS with a strict Content-Security-Policy.",
-    ],
-  },
-  {
-    icon: Mail,
-    title: "Your choices",
-    points: [
-      "Ask us to export or delete your account data any time by emailing hello@ieltsmaster.app.",
-      "Change your cookie choice by clearing the “ielts_consent” cookie for this site — the banner will ask again.",
-      "AI marking sends your essay or transcript to Groq for evaluation; nothing is used to train third-party models.",
-    ],
-  },
-];
+'use client';
+import Link from 'next/link';
+import { ArrowLeft, ShieldCheck } from 'lucide-react';
 
 export default function PrivacyPage() {
   return (
-    <div className="min-h-screen bg-[#FCF9F2]">
-      
-      <main id="main" className="page-wrap max-w-3xl py-10">
-        <Breadcrumbs trail={[{ label: "Privacy" }]} />
-        <h1 className="type-h1">Privacy &amp; cookies</h1>
-        <p className="type-lead mt-2">
-          Short version: we store what is needed to run your practice account, we use
-          no advertising trackers, and analytics stays switched off until you say yes.
-        </p>
-
-        <div className="mt-8 space-y-4">
-          {SECTIONS.map((s) => (
-            <section key={s.title} className="warm-card p-6">
-              <h2 className="type-h3 flex items-center gap-2">
-                <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#FEF3C7]">
-                  <s.icon size={16} strokeWidth={1.75} className="text-[#B45309]" />
-                </span>
-                {s.title}
-              </h2>
-              <ul className="mt-3 space-y-2">
-                {s.points.map((p) => (
-                  <li key={p} className="flex gap-2 text-sm leading-relaxed text-slate-600">
-                    <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#F59E0B]" />
-                    {p}
-                  </li>
-                ))}
-              </ul>
-            </section>
-          ))}
+    <div className="min-h-screen bg-[#FCF9F2] py-12 px-4 sm:px-6">
+      <div className="max-w-4xl mx-auto space-y-8 bg-white p-8 md:p-12 rounded-3xl border border-[#EBE3D5] shadow-sm">
+        <Link href="/" className="inline-flex items-center gap-2 text-sm font-bold text-amber-600 hover:text-amber-700 transition-colors">
+          <ArrowLeft size={16} /> Back to Home
+        </Link>
+        
+        <div className="border-b border-slate-100 pb-6">
+          <div className="flex items-center gap-3 text-emerald-600 mb-2">
+            <ShieldCheck size={28} />
+            <span className="font-bold uppercase tracking-wider text-xs">Privacy & Data Security</span>
+          </div>
+          <h1 className="text-3xl md:text-5xl font-extrabold text-slate-900">Privacy Policy</h1>
+          <p className="text-slate-500 text-sm mt-2">Last Updated: May 2026</p>
         </div>
 
-        <p className="mt-8 text-sm text-slate-500">
-          Questions about your data?{" "}
-          <Link href="/contact" className="font-semibold text-[#B45309] underline">
-            Contact us
-          </Link>{" "}
-          — we answer every message.
-        </p>
-      </main>
+        <div className="space-y-6 text-slate-700 leading-relaxed text-sm md:text-base">
+          <section className="space-y-3">
+            <h2 className="text-xl font-bold text-slate-900">1. Information We Collect</h2>
+            <p>
+              When you use IELTS Master, we collect information you provide directly to us when creating an account, completing practice modules, or requesting support. This includes your email address, practice test responses, and performance metrics.
+            </p>
+          </section>
+
+          <section className="space-y-3">
+            <h2 className="text-xl font-bold text-slate-900">2. Google AdSense & Third-Party Advertising</h2>
+            <p>
+              This website uses <strong>Google AdSense</strong> (Publisher ID: <code>ca-pub-1383528877741193</code>), a third-party advertising service provided by Google LLC. Google uses cookies to serve ads based on user visits to this site and other websites on the internet.
+            </p>
+            <ul className="list-disc pl-6 space-y-2">
+              <li>Third-party vendors, including Google, use cookies to serve ads based on a user's prior visits to our website or other websites.</li>
+              <li>Google's use of advertising cookies enables it and its partners to serve ads to users based on their visit to our sites and/or other sites on the Internet.</li>
+              <li>Users may opt out of personalized advertising by visiting <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener noreferrer" className="text-amber-600 underline">Google Ads Settings</a>.</li>
+            </ul>
+          </section>
+
+          <section className="space-y-3">
+            <h2 className="text-xl font-bold text-slate-900">3. Cookies & Tracking Technologies</h2>
+            <p>
+              We use cookies and similar web technologies to keep you authenticated, remember your progress, and analyze web traffic using Google Analytics (ID: G-EBVQCSVX20). You can instruct your browser to refuse all cookies or to indicate when a cookie is being sent.
+            </p>
+          </section>
+
+          <section className="space-y-3">
+            <h2 className="text-xl font-bold text-slate-900">4. How We Protect Your Data</h2>
+            <p>
+              We implement industry-standard security safeguards including encrypted data transmission (HTTPS/TLS) and secure database storage to prevent unauthorized access or disclosure of your personal information.
+            </p>
+          </section>
+        </div>
+
+        <div className="pt-6 border-t border-slate-100 flex justify-between items-center text-sm">
+          <Link href="/" className="text-amber-600 hover:text-amber-700 font-bold">Back to Home</Link>
+          <Link href="/terms" className="text-slate-500 hover:text-slate-800 font-semibold">Terms of Service</Link>
+        </div>
+      </div>
     </div>
   );
 }
