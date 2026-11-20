@@ -1,7 +1,7 @@
 // Single source of truth for site metadata (used by pages, sitemap, JSON-LD).
 const RAW_URL =
   process.env.NEXT_PUBLIC_SITE_URL ||
-  (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : "http://localhost:3000");
+  (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : "https://ielts-master-5fzm.onrender.com");
 
 export const SITE = {
   name: "IELTS Master",
@@ -25,7 +25,7 @@ export const SITE = {
   locale: "en_IN",
   twitter: "@ieltsmaster",
   themeColor: "#F59E0B",
-  contactEmail: "hello@ieltsmaster.app",
+  contactEmail: "support@ielts-master.com",
 };
 
 /** Canonical + social metadata for one page. */

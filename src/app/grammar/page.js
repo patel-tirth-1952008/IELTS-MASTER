@@ -152,6 +152,52 @@ export default function GrammarPage() {
             </div>
           </section>
         </div>
+      
+          {/* Comprehensive Grammar Guide for Band 7+ */}
+          <section className="mt-10 space-y-6 rounded-3xl border border-[#EBE3D5] bg-white p-8 shadow-sm">
+            <div className="space-y-2">
+              <span className="text-xs font-bold uppercase tracking-wider text-amber-600 bg-amber-50 px-3 py-1 rounded-full border border-amber-200">
+                Grammar Reference
+              </span>
+              <h2 className="text-2xl md:text-3xl font-extrabold text-slate-900">
+                Band 7+ Grammar Blueprint for IELTS Writing & Speaking
+              </h2>
+              <p className="text-slate-600 leading-relaxed text-sm">
+                To achieve Band 7.0 or higher in Grammatical Range and Accuracy, candidates must demonstrate a flexible variety of complex sentence structures with frequent error-free sentences.
+              </p>
+            </div>
+
+            <div className="grid gap-4 md:grid-cols-2 pt-2">
+              <div className="p-5 rounded-2xl bg-[#FAF6EE] border border-[#EBE3D5] space-y-2">
+                <p className="font-bold text-slate-900 text-sm">1. Mixed Conditionals</p>
+                <p className="text-xs text-slate-600 leading-relaxed">
+                  Used to link past actions with present consequences. Example: <em>"If governments had invested in public transit a decade ago, urban congestion would not be so severe today."</em>
+                </p>
+              </div>
+
+              <div className="p-5 rounded-2xl bg-[#FAF6EE] border border-[#EBE3D5] space-y-2">
+                <p className="font-bold text-slate-900 text-sm">2. Passive Academic Voice</p>
+                <p className="text-xs text-slate-600 leading-relaxed">
+                  Essential for Task 1 reports and objective Task 2 arguments. Example: <em>"Substantial funds were allocated to renewable energy initiatives throughout the five-year trial period."</em>
+                </p>
+              </div>
+
+              <div className="p-5 rounded-2xl bg-[#FAF6EE] border border-[#EBE3D5] space-y-2">
+                <p className="font-bold text-slate-900 text-sm">3. Inversion for Emphasis</p>
+                <p className="text-xs text-slate-600 leading-relaxed">
+                  Showcases advanced grammatical control. Example: <em>"Not only does higher education expand career prospects, but it also fosters critical thinking skills."</em>
+                </p>
+              </div>
+
+              <div className="p-5 rounded-2xl bg-[#FAF6EE] border border-[#EBE3D5] space-y-2">
+                <p className="font-bold text-slate-900 text-sm">4. Relative Clauses with Prepositions</p>
+                <p className="text-xs text-slate-600 leading-relaxed">
+                  Provides seamless sentence integration. Example: <em>"Telecommuting introduces flexible schedules, through which employees can achieve greater work-life balance."</em>
+                </p>
+              </div>
+            </div>
+          </section>
+
       </main>
     </div>
   );

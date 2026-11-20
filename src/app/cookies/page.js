@@ -1,51 +1,62 @@
-import Link from "next/link";
+'use client';
+import Link from 'next/link';
+import { ArrowLeft, Cookie, ShieldCheck } from 'lucide-react';
 
-export const metadata = {
-  title: "Cookie Policy | IELTS Master",
-  description: "Learn how IELTS Master uses cookies and manages user data privacy.",
-  alternates: { canonical: "/cookies" }
-};
-
-export default function CookiePolicyPage() {
+export default function CookiesPage() {
   return (
-    <main className="min-h-screen bg-slate-950 text-slate-100 py-16 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-4xl mx-auto space-y-8">
-        <div>
-          <Link href="/" className="text-amber-400 hover:text-amber-300 text-sm font-medium">
-            ← Back to Home
-          </Link>
-          <h1 className="type-hero text-amber-400 font-bold mt-4 mb-2">Cookie Policy</h1>
-          <p className="type-meta text-slate-400">Last updated: September 19, 2026</p>
+    <div className="min-h-screen bg-[#FCF9F2] py-12 px-4 sm:px-6 text-slate-800">
+      <div className="max-w-4xl mx-auto space-y-8 bg-white p-8 md:p-12 rounded-3xl border border-[#EBE3D5] shadow-sm">
+        <Link href="/" className="inline-flex items-center gap-2 text-sm font-bold text-amber-600 hover:text-amber-700">
+          <ArrowLeft size={16} /> Back to Home
+        </Link>
+        
+        <div className="border-b border-slate-100 pb-6">
+          <div className="flex items-center gap-3 text-amber-600 mb-2">
+            <Cookie size={28} />
+            <span className="font-bold uppercase tracking-wider text-xs">Compliance & Tracking</span>
+          </div>
+          <h1 className="text-3xl md:text-5xl font-extrabold text-slate-900">Cookie Policy</h1>
+          <p className="text-slate-500 text-sm mt-2">Effective Date: May 2026</p>
         </div>
 
-        <section className="space-y-4 bg-slate-900/60 p-6 rounded-2xl border border-slate-800">
-          <h2 className="type-h2 text-white">1. What Are Cookies?</h2>
-          <p className="type-body text-slate-300">
-            Cookies are small text files stored on your device when visiting websites. They help keep you logged in, save preferences, and maintain session state securely.
-          </p>
-        </section>
+        <div className="space-y-6 text-slate-700 leading-relaxed text-sm md:text-base">
+          <section className="space-y-3">
+            <h2 className="text-xl font-bold text-slate-900">1. What Are Cookies?</h2>
+            <p>
+              Cookies are small text files placed on your device by websites you visit. They are widely used to make websites work efficiently, provide personalized features, and deliver analytical and advertising information to site owners.
+            </p>
+          </section>
 
-        <section className="space-y-4 bg-slate-900/60 p-6 rounded-2xl border border-slate-800">
-          <h2 className="type-h2 text-white">2. Cookies We Use</h2>
-          <div className="space-y-3">
-            <div className="p-4 bg-slate-950/60 rounded-xl border border-slate-800">
-              <span className="font-semibold text-amber-400">token (Essential)</span>
-              <p className="type-meta text-slate-400 mt-1">HTTP-Only SameSite=Lax cookie used strictly to keep your account session authenticated securely.</p>
-            </div>
-            <div className="p-4 bg-slate-950/60 rounded-xl border border-slate-800">
-              <span className="font-semibold text-amber-400">ielts_consent (Preference)</span>
-              <p className="type-meta text-slate-400 mt-1">Saves your cookie banner preference (Accepted / Essential Only).</p>
-            </div>
-          </div>
-        </section>
+          <section className="space-y-3">
+            <h2 className="text-xl font-bold text-slate-900">2. Google AdSense & Advertising Cookies</h2>
+            <p>
+              IELTS Master uses <strong>Google AdSense</strong> (Publisher ID: <code>pub-1383528877741193</code>). Google and its third-party advertising partners use cookies to serve relevant advertisements based on your visits to this website and other websites across the web.
+            </p>
+            <p>
+              You can opt out of personalized Google advertising at any time by visiting <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener noreferrer" className="text-amber-600 underline">Google Ads Settings</a>.
+            </p>
+          </section>
 
-        <section className="space-y-4 bg-slate-900/60 p-6 rounded-2xl border border-slate-800">
-          <h2 className="type-h2 text-white">3. Managing Your Preferences</h2>
-          <p className="type-body text-slate-300">
-            We do not sell user data to third-party ad networks. You can clear or reject cookies through your browser settings at any time.
-          </p>
-        </section>
+          <section className="space-y-3">
+            <h2 className="text-xl font-bold text-slate-900">3. Analytics & Performance Cookies</h2>
+            <p>
+              We use Google Analytics (Property ID: <code>G-EBVQCSVX20</code>) to understand how visitors interact with our test modules, which pages are most popular, and how navigation can be improved. These cookies collect aggregated, anonymized data.
+            </p>
+          </section>
+
+          <section className="space-y-3">
+            <h2 className="text-xl font-bold text-slate-900">4. How to Manage Cookies</h2>
+            <p>
+              You can control and manage cookies through your web browser settings. Please note that disabling essential cookies may impact your ability to log in or save practice test progress.
+            </p>
+          </section>
+        </div>
+
+        <div className="pt-6 border-t border-slate-100 flex justify-between items-center text-sm">
+          <Link href="/" className="text-amber-600 hover:text-amber-700 font-bold">Back to Home</Link>
+          <Link href="/privacy" className="text-slate-500 hover:text-slate-800 font-semibold">Privacy Policy</Link>
+        </div>
       </div>
-    </main>
+    </div>
   );
 }

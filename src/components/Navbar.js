@@ -104,7 +104,7 @@ export default function Navbar() {
                 ) : (
                   <LogOut size={16} strokeWidth={1.75} />
                 )}
-                {signingOut ? "Signing out�" : "Sign Out"}
+                {signingOut ? "Signing out..." : "Sign Out"}
               </button>
             </>
           ) : (
@@ -155,7 +155,7 @@ export default function Navbar() {
                     onClick={handleLogout}
                     className="btn-primary flex-1 text-sm hover:cursor-pointer"
                   >
-                    {signingOut ? "Signing out�" : "Sign Out"}
+                    {signingOut ? "Signing out..." : "Sign Out"}
                   </button>
                 </>
               ) : (
