@@ -8,6 +8,7 @@ export async function GET() {
     '/terms',
     '/cookies',
     '/refund',
+    '/practice',
     '/listening',
     '/reading',
     '/writing',

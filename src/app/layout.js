@@ -1,11 +1,12 @@
 'use client';
-
 import './globals.css';
 import { Inter } from 'next/font/google';
 import Script from 'next/script';
 import { Suspense } from 'react';
 import NavigationLoader from '@/components/NavigationLoader';
 import { UserProvider } from '@/components/UserProvider';
+import Navbar from '@/components/Navbar';
+import Footer from '@/components/Footer';
 
 const inter = Inter({ subsets: ['latin'] });
 
@@ -41,8 +42,12 @@ export default function RootLayout({ children }) {
           <Suspense fallback={null}>
             <NavigationLoader />
           </Suspense>
-          <div className="page-transition-fade">
-            {children}
+          <div className="flex min-h-screen flex-col bg-[#FCF9F2]">
+            <Navbar />
+            <div className="page-transition-fade flex-1">
+              {children}
+            </div>
+            <Footer />
           </div>
         </UserProvider>
       </body>

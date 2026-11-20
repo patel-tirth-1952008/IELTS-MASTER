@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import Link from 'next/link';
 import AdBanner from '@/components/AdBanner';
@@ -247,21 +247,8 @@ export default function Home() {
       </section>
 
       {/* Footer Navigation */}
-      <footer className="border-t border-[#EBE3D5] bg-white py-10 mt-16">
-        <div className="max-w-7xl mx-auto px-4 flex flex-col md:flex-row justify-between items-center gap-6">
-          <div className="space-y-1 text-center md:text-left">
-            <p className="font-black text-slate-900 text-lg">IELTS Master</p>
-            <p className="text-xs text-slate-500">&copy; 2026 IELTS Master. All rights reserved.</p>
-          </div>
-          <div className="flex flex-wrap items-center gap-6 text-sm font-semibold text-slate-600">
-            <Link href="/practice" className="hover:text-amber-600">Practice Hub</Link>
-            <Link href="/about" className="hover:text-amber-600">About Us</Link>
-            <Link href="/privacy" className="hover:text-amber-600">Privacy Policy</Link>
-            <Link href="/terms" className="hover:text-amber-600">Terms of Service</Link>
-            <Link href="/contact" className="hover:text-amber-600">Contact</Link>
-          </div>
-        </div>
-      </footer>
+      
     </div>
   );
 }
+
