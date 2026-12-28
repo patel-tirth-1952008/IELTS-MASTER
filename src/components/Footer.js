@@ -65,10 +65,13 @@ export default function Footer() {
                 <Link href="/grammar" className="transition hover:text-amber-700">Grammar Lab</Link>
               </li>
               <li>
-                <Link href="/guides/writing-task-2" className="transition hover:text-amber-700">Writing Band 9 Guide</Link>
+                <Link href="/guides" className="transition hover:text-amber-700">All IELTS Guides</Link>
               </li>
               <li>
-                <Link href="/guides/speaking-cue-cards" className="transition hover:text-amber-700">Speaking Master Guide</Link>
+                <Link href="/guides/band-score-chart" className="transition hover:text-amber-700">Band Score Chart</Link>
+              </li>
+              <li>
+                <Link href="/guides/writing-task-2" className="transition hover:text-amber-700">Writing Band 9 Guide</Link>
               </li>
               <li>
                 <Link href="/dashboard" className="transition hover:text-amber-700">Your Progress Dashboard</Link>

@@ -17,6 +17,7 @@ const NAV_ITEMS = [
   { href: "/dashboard", label: "Dashboard" },
   { href: "/leaderboard", label: "Leaderboard" },
   { href: "/grammar", label: "Grammar" },
+  { href: "/guides", label: "Guides" },
 ];
 
 function isActive(pathname, href) {
