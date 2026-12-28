@@ -37,17 +37,19 @@ the last steps need your logins.
 
 ## 🔴 What YOU must do (needs your Google logins)
 
-### 1. Set your real domain (5 min, do this first)
-On Render → your service → **Environment**, add:
-```
-NEXT_PUBLIC_SITE_URL = https://your-real-domain.com
-```
-Use your custom domain if you have one; otherwise `https://ielts-master-5fzm.onrender.com`.
-This makes canonicals, the sitemap, OG images and email links all point at the right place.
-Redeploy after saving.
+### 0. Your canonical URL is now fixed in code
+Your real site is **`https://ielts-master-5fzm.onrender.com`**. Canonicals, sitemap, robots,
+OG tags and email links are hard-pinned to it in `src/lib/site.js`, so Google always indexes
+the live build (your Render `NEXT_PUBLIC_SITE_URL` env var pointed at a *different, older*
+deployment — it is intentionally ignored now).
 
-> A **custom domain** (not `*.onrender.com`) noticeably helps AdSense approval and trust.
-> A `.com` is ~₹900/year. Worth it before applying.
+- **Submit THIS URL** everywhere below: `https://ielts-master-5fzm.onrender.com`.
+- **Delete / suspend the old service** `ielts-master.onrender.com` in your Render dashboard.
+  It serves a stale copy with no SEO and competes with your real site for search. (Only you can
+  do this — it's in your Render account.)
+- **Custom domain later?** A `.com` (not `*.onrender.com`) helps AdSense approval and trust.
+  When you have one, either set `NEXT_PUBLIC_CANONICAL_URL=https://your-domain.com` on Render,
+  or change the `CANONICAL_URL` constant in `src/lib/site.js`.
 
 ### 2. Google Search Console (indexing)
 1. Go to **search.google.com/search-console** → add your property (URL prefix = your domain).
