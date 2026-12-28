@@ -1,7 +1,7 @@
 const readingTest16 = {
   id: "reading-test-16",
   type: "reading",
-  title: "Academic Reading — Practice Test 16",
+  title: "Academic Reading – Practice Test 16",
   description: "3 passages · 40 questions · 60 minutes. Full-length IELTS Academic Reading simulation.",
   durationMin: 60,
   questions: 40,
@@ -9,7 +9,7 @@ const readingTest16 = {
   passages: [
     {
       id: "passage-1",
-      title: "Passage 1 — The Domestication of the Horse",
+      title: "Passage 1: The Domestication of the Horse",
       content: `Paragraph A
 The domestication of the horse marked one of the most transformative inflection points in human history. Prior to human intervention, wild horses (Equus caballus) roamed the Eurasian steppes primarily as prey animals for hunter-gatherer communities. However, archaeological evidence suggests that around 3500 BCE, nomadic pastoralists belonging to the Botai culture in modern-day northern Kazakhstan began managing horses not just for meat and milk, but also for riding and draft work. Bit wear found on equine premolars from Botai archaeological sites provides the earliest physical proof of harness usage.
 
@@ -20,7 +20,7 @@ Paragraph C
 Physiological adaptations in domestic horses were selectively cultivated through early breeding practices. Ancient horse breeders favored animals with increased endurance, reduced flight responses, and stronger vertebral columns capable of supporting riders. DNA sequencing of ancient horse genomes indicates that early domestic lines rapidly replaced wild lineages across Western Europe and Central Asia. By the Bronze Age, equestrian capabilities had diffused into the Mesopotamian, Egyptian, and Chinese civilizations, altering their respective administrative and logistical frameworks.
 
 Paragraph D
-In addition to military applications, horses reshaped agrarian economics. Equine draft power allowed farmers to plow heavier clay soils that ox teams struggled to turn efficiently. Coupled with the invention of the rigid horse collar in China around the 5th century CE—which shifted the load burden from the horse's neck to its shoulders—agricultural productivity surged. This technological leap enabled surplus food production, fueling urban growth and specialization of labor across medieval societies.`,
+In addition to military applications, horses reshaped agrarian economics. Equine draft power allowed farmers to plow heavier clay soils that ox teams struggled to turn efficiently. Coupled with the invention of the rigid horse collar in China around the 5th century CE – which shifted the load burden from the horse's neck to its shoulders – agricultural productivity surged. This technological leap enabled surplus food production, fueling urban growth and specialization of labor across medieval societies.`,
       questions: [
         { id: "r16q1", type: "truefalse", text: "The Botai culture initially hunted horses exclusively for their hides.", answer: "FALSE", explanation: "Paragraph A states they managed horses for meat, milk, riding, and draft work." },
         { id: "r16q2", type: "truefalse", text: "Bit wear on teeth serves as physical evidence of early horse harnessing.", answer: "TRUE", explanation: "Paragraph A notes bit wear on equine premolars provides physical proof." },
@@ -39,12 +39,12 @@ In addition to military applications, horses reshaped agrarian economics. Equine
     },
     {
       id: "passage-2",
-      title: "Passage 2 — Biomimicry: Nature's Solutions",
+      title: "Passage 2: Biomimicry: Nature's Solutions",
       content: `Paragraph A
-Biomimicry—the practice of emulating designs, processes, and systems found in nature to solve complex human challenges—has transitioned from an eccentric subfield of biology into a major engine of engineering innovation. By examining 3.8 billion years of evolutionary refinement, material scientists and architectural engineers are unlocking solutions to structural efficiency, energy conservation, and hydrophobic surface coatings. Nature acts as an optimal research laboratory where inefficient designs have long been eliminated by natural selection.
+Biomimicry – the practice of emulating designs, processes, and systems found in nature to solve complex human challenges – has transitioned from an eccentric subfield of biology into a major engine of engineering innovation. By examining 3.8 billion years of evolutionary refinement, material scientists and architectural engineers are unlocking solutions to structural efficiency, energy conservation, and hydrophobic surface coatings. Nature acts as an optimal research laboratory where inefficient designs have long been eliminated by natural selection.
 
 Paragraph B
-A classic application of biomimicry is the lotus effect. The leaves of the lotus plant (Nelumbo nucifera) remain pristine despite growing in muddy waters. Microscopic analysis reveals that the leaf surface is covered in tiny micro-papyri coated with hydrophobic wax crystals. Water droplets resting on the surface cannot spread out; instead, they roll off, picking up dirt particles along the way. Engineers have replicated this micro-topography to create self-cleaning paints, stain-resistant fabrics, and anti-icing coatings for aircraft wings.
+A classic application of biomimicry is the lotus effect. The leaves of the lotus plant (Nelumbo nucifera) remain pristine despite growing in muddy waters. Microscopic analysis reveals that the leaf surface is covered in tiny micro-papillae coated with hydrophobic wax crystals. Water droplets resting on the surface cannot spread out; instead, they roll off, picking up dirt particles along the way. Engineers have replicated this micro-topography to create self-cleaning paints, stain-resistant fabrics, and anti-icing coatings for aircraft wings.
 
 Paragraph C
 Another notable breakthrough stems from the study of humpback whale flippers. Despite their immense size, humpback whales exhibit remarkable aquatic agility. Marine biologists discovered that the leading edge of their flippers is lined with non-smooth bumps called tubercles. These tubercles disrupt laminar fluid flow, reducing drag and increasing lift at steep attack angles. Aerodynamic engineers modeled wind turbine blades on this structure, achieving a 32% reduction in drag and a 6% increase in electrical power generation under variable wind conditions.
@@ -53,7 +53,7 @@ Paragraph D
 Furthermore, architectural design has benefited from termitarium structures. The Eastgate Centre in Harare, Zimbabwe, designed by architect Mick Pearce, utilizes a passive climate control system inspired by mound-building African termites. Termite mounds maintain internal temperatures within a narrow range despite extreme external temperature fluctuations. The Eastgate building uses a network of thermal masses, chimneys, and underground ducts to draw cool air during the night and release warm air during the day, consuming 90% less energy than conventional air-conditioned buildings.`,
       questions: [
         { id: "r16q14", type: "mcq", text: "What is the primary foundation of biomimicry described in Paragraph A?", options: ["Human synthetic manufacturing techniques", "Millions of years of evolutionary adaptation", "Computer-generated artificial intelligence simulations", "Ancient Roman architectural principles"], answer: "Millions of years of evolutionary adaptation", explanation: "Paragraph A states biomimicry examines 3.8 billion years of evolutionary refinement." },
-        { id: "r16q15", type: "mcq", text: "How do lotus leaves remain clean in muddy environments?", options: ["They secrete chemical disinfectants continuously.", "Their micro-topography prevents water from spreading, letting rolling drops clean dirt.", "Microscopic hairs absorb all moisture instantly.", "They shed their outer layer of skin daily."], answer: "Their micro-topography prevents water from spreading, letting rolling drops clean dirt.", explanation: "Paragraph B explains micro-papyri with wax cause water droplets to roll off." },
+        { id: "r16q15", type: "mcq", text: "How do lotus leaves remain clean in muddy environments?", options: ["They secrete chemical disinfectants continuously.", "Their micro-topography prevents water from spreading, letting rolling drops clean dirt.", "Microscopic hairs absorb all moisture instantly.", "They shed their outer layer of skin daily."], answer: "Their micro-topography prevents water from spreading, letting rolling drops clean dirt.", explanation: "Paragraph B explains micro-papillae with wax cause water droplets to roll off." },
         { id: "r16q16", type: "mcq", text: "What physical feature on humpback whale flippers improves hydrodynamic efficiency?", options: ["Smooth slick skin", "Flexible cartilage edges", "Tubercles along the leading edge", "Microscopic scales that retain air bubbles"], answer: "Tubercles along the leading edge", explanation: "Paragraph C describes non-smooth bumps called tubercles on the flipper's leading edge." },
         { id: "r16q17", type: "mcq", text: "Which outcome was achieved by applying humpback structures to wind turbine blades?", options: ["50% increase in rotor speed", "Complete elimination of noise", "32% drag reduction and 6% electrical output increase", "Double the lifespan of generator bearings"], answer: "32% drag reduction and 6% electrical output increase", explanation: "Paragraph C explicitly cites a 32% reduction in drag and a 6% increase in power." },
         { id: "r16q18", type: "mcq", text: "Which natural structure is associated with self-cleaning paint?", options: ["Lotus leaf", "Humpback whale flipper", "Termite mound"], answer: "Lotus leaf", explanation: "Paragraph B describes lotus-inspired self-cleaning paints." },
@@ -62,19 +62,19 @@ Furthermore, architectural design has benefited from termitarium structures. The
         { id: "r16q21", type: "truefalse", text: "The Eastgate Centre relies entirely on active HVAC systems during summer months.", answer: "FALSE", explanation: "Paragraph D notes it uses passive climate control and consumes 90% less energy." },
         { id: "r16q22", type: "truefalse", text: "Mick Pearce studied termite species across three different continents.", answer: "NOT GIVEN", explanation: "The passage does not state how many continents Mick Pearce studied." },
         { id: "r16q23", type: "truefalse", text: "Natural selection eliminates biologically inefficient traits over long periods.", answer: "TRUE", explanation: "Paragraph A states inefficient designs are eliminated by natural selection." },
-        { id: "r16q24", type: "shortanswer", text: "What microscopic structures on lotus leaves are coated in hydrophobic wax?", answer: "micro-papyri", explanation: "Paragraph B mentions micro-papyri coated with hydrophobic wax." },
+        { id: "r16q24", type: "shortanswer", text: "What microscopic structures on lotus leaves are coated in hydrophobic wax?", answer: "micro-papillae", explanation: "Paragraph B mentions micro-papillae coated with hydrophobic wax." },
         { id: "r16q25", type: "shortanswer", text: "What architect designed the Eastgate Centre in Zimbabwe?", answer: ["Mick Pearce", "Pearce"], explanation: "Paragraph D names architect Mick Pearce." },
         { id: "r16q26", type: "shortanswer", text: "What percentage of energy savings does the Eastgate building achieve compared to conventional buildings?", answer: ["90%", "90 percent"], explanation: "Paragraph D specifies consuming 90% less energy." }
       ]
     },
     {
       id: "passage-3",
-      title: "Passage 3 — The Cognitive Science of Multilingualism",
+      title: "Passage 3: The Cognitive Science of Multilingualism",
       content: `Paragraph A
 For much of the 20th century, linguistic experts and educators viewed childhood bilingualism with skepticism. Standard pedagogical opinion posited that managing two linguistic systems concurrently caused cognitive confusion, delayed vocabulary acquisition, and hindered overall academic attainment. Modern neuroimaging and cognitive science have thoroughly dismantled this deficit model. Contemporary research demonstrates that the bilingual brain develops enhanced executive control mechanisms, superior cognitive flexibility, and resilience against age-related neurodegenerative decline.
 
 Paragraph B
-The core cognitive mechanism governing multilingual speech processing is constant parallel activation. When a bilingual individual speaks or listens, both language systems remain active in the brain simultaneously. For instance, when a bilingual Spanish-English speaker hears the word "apple", words starting with similar phonemes in Spanish (such as "apoyo") are also transiently activated. Consequently, the brain must continuously employ executive control functions—specifically inhibitory control and task-switching—to suppress non-target linguistic candidates and select the desired lexical item.
+The core cognitive mechanism governing multilingual speech processing is constant parallel activation. When a bilingual individual speaks or listens, both language systems remain active in the brain simultaneously. For instance, when a bilingual Spanish-English speaker hears the word "apple", words starting with similar phonemes in Spanish (such as "apoyo") are also transiently activated. Consequently, the brain must continuously employ executive control functions – specifically inhibitory control and task-switching – to suppress non-target linguistic candidates and select the desired lexical item.
 
 Paragraph C
 This perpetual mental workout strengthens neural architecture in executive control centers, particularly the dorsolateral prefrontal cortex (DLPFC) and the anterior cingulate cortex (ACC). MRI studies show increased gray matter density and enhanced white matter structural integrity in bilinguals relative to monolingual peers. This structural adaptation translates into heightened executive performance on non-verbal cognitive tasks, such as the Stroop Test and the Simon Task, where subjects must filter out irrelevant visual distractions and switch rules dynamically.

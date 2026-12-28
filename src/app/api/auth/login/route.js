@@ -1,84 +1,51 @@
-import { NextResponse } from "next/server";
-import bcrypt from "bcryptjs";
 import { prisma } from "@/lib/prisma";
-import { signToken } from "@/lib/jwt";
-import { checkRateLimit } from "@/lib/rateLimitRedis";
-import { AUTH_GENERIC_ERROR, responseJitter } from "@/lib/antiEnum";
-import { methodGuard } from "@/lib/methodGuard";
-import { checkAccountLock, recordFailedLogin, clearAccountLock } from "@/lib/accountLock";
+import { verifyPassword, issueSession, publicUser } from "@/lib/auth";
+import { normalizeEmail } from "@/lib/security";
+import { createCode } from "@/lib/codes";
+import { mailConfigured, sendVerificationEmail, sendTwoFactorEmail } from "@/lib/mailer";
+import { withApiGuard, jsonError, jsonOk } from "@/lib/apiGuard";
+import { beginAttempt, LOCKED } from "@/lib/loginGuard";
+import { runMaintenance } from "@/lib/maintenance";
 
-export async function POST(req) {
-  const methodBlock = methodGuard(req, ["POST"]);
-  if (methodBlock) return methodBlock;
+async function handler(req, { body, ip }) {
+  const email = normalizeEmail(body.email);
+  const password = String(body.password ?? "");
+  if (!email || !password) return jsonError("Enter your email and password.", 400);
 
-  await responseJitter();
+  const attempt = await beginAttempt(email, ip, "password");
+  if (!attempt) return jsonError(LOCKED, 429);
+  const user = await prisma.user.findUnique({ where: { email } });
+  const valid = await verifyPassword(password, user?.password);
+  if (!user || !valid || user.deletedAt) return jsonError("That email and password do not match.", 401);
+  await attempt.succeed(user.id);
 
-  const ip = req.headers.get("x-forwarded-for") || "127.0.0.1";
-  const rateCheck = await checkRateLimit(ip, 5, 60);
-  if (!rateCheck.allowed) {
-    return NextResponse.json({ error: "Too many login attempts. Please try again in a minute." }, { status: 429 });
+  // Without a working mail provider nobody could ever receive a code, so these
+  // steps only apply when the site can actually send one.
+  if (user.twoFactorEnabled && !mailConfigured()) {
+    return jsonError("We cannot send your sign-in code right now. Please try again later.", 503);
   }
-
-  try {
-    const body = await req.json();
-    const { email, password } = body || {};
-
-    if (!email || !password) {
-      return NextResponse.json(AUTH_GENERIC_ERROR, { status: 401 });
-    }
-
-    const normalizedEmail = email.toLowerCase().trim();
-    const lockStatus = await checkAccountLock(normalizedEmail);
-    if (lockStatus.isLocked) {
-      return NextResponse.json(AUTH_GENERIC_ERROR, { status: 401 });
-    }
-
-    const user = await prisma.user.findUnique({
-      where: { email: normalizedEmail },
-    });
-
-    const storedHash = user?.password || user?.passwordHash;
-
-    if (!user || !storedHash || user.deletedAt) {
-      await recordFailedLogin(normalizedEmail);
-      return NextResponse.json(AUTH_GENERIC_ERROR, { status: 401 });
-    }
-
-    const passwordValid = await bcrypt.compare(password, storedHash);
-    if (!passwordValid) {
-      await recordFailedLogin(normalizedEmail);
-      return NextResponse.json(AUTH_GENERIC_ERROR, { status: 401 });
-    }
-
-    await clearAccountLock(normalizedEmail);
-
-    const token = await signToken({
-      userId: user.id,
-      email: user.email,
-      role: user.role || "USER",
-      tokenVersion: user.tokenVersion || 0,
-    });
-
-    const response = NextResponse.json({
-      user: {
-        id: user.id,
+  if (mailConfigured()) {
+    if (!user.emailVerified) {
+      const made = await createCode("verify", user.id);
+      if (made) await sendVerificationEmail(user.email, made.code);
+      return jsonError(made ? "Please confirm your email first. We sent you a new code." : "Please confirm your email with the latest code we sent.", 403, {
+        code: "EMAIL_NOT_VERIFIED",
         email: user.email,
-        name: user.name,
-        role: user.role || "USER",
-      },
-    });
-
-    response.cookies.set("ielts_token", token, {
-      httpOnly: true,
-      secure: process.env.NODE_ENV === "production",
-      sameSite: "lax",
-      path: "/",
-      maxAge: 60 * 60 * 24 * 7,
-    });
-
-    return response;
-  } catch (err) {
-    console.error("Login error:", err);
-    return NextResponse.json(AUTH_GENERIC_ERROR, { status: 401 });
+      });
+    }
+    if (user.twoFactorEnabled) {
+      const made = await createCode("twoFactor", user.id, { type: "2fa", ip });
+      if (!made) return jsonError("Too many sign-in codes for this account. Please try again in an hour.", 429);
+      const { delivered } = await sendTwoFactorEmail(user.email, made.code);
+      if (!delivered) return jsonError("We could not send your sign-in code. Please try again shortly.", 503);
+      return jsonOk({ requires2FA: true, challengeId: made.id, message: "Enter the 6-digit code we emailed you." });
+    }
   }
+
+  await prisma.user.update({ where: { id: user.id }, data: { lastLoginAt: new Date(), lastLoginIp: ip } });
+  await issueSession(user);
+  runMaintenance();
+  return jsonOk({ user: publicUser(user) });
 }
+
+export const POST = withApiGuard(handler, { name: "login" });

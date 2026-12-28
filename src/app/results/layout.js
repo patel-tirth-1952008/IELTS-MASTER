@@ -1,8 +1,8 @@
 import { pageMetadata } from "@/lib/site";
 
 export const metadata = pageMetadata({
-  title: "Your Results",
-  description: "Your latest IELTS practice results and AI band feedback.",
+  title: "Your Result",
+  description: "The result of one practice test.",
   path: "/results",
   noindex: true,
 });

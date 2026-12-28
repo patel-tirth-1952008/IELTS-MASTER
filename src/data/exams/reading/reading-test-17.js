@@ -1,7 +1,7 @@
 const readingTest17 = {
   id: "reading-test-17",
   type: "reading",
-  title: "Academic Reading — Practice Test 17",
+  title: "Academic Reading – Practice Test 17",
   description: "3 passages · 40 questions · 60 minutes. Full-length IELTS Academic Reading simulation.",
   durationMin: 60,
   questions: 40,
@@ -9,7 +9,7 @@ const readingTest17 = {
   passages: [
     {
       id: "passage-1",
-      title: "Passage 1 — The Science and History of Silk",
+      title: "Passage 1: The Science and History of Silk",
       content: `Paragraph A
 Silk cultivation, known scientifically as sericulture, possesses an origin story deeply intertwined with ancient Chinese heritage. According to legendary tradition, Empress Leizu (wife of the Yellow Emperor) discovered silk around 2700 BCE when a silkworm cocoon fell from a mulberry tree into her hot tea cup. The heat unravelled the delicate protein filament, revealing a soft, resilient fiber of extraordinary strength and luster. For millennia, the Chinese imperial court jealously guarded the secret of sericulture, enforcing capital punishment for anyone caught smuggling silkworms out of the realm.
 
@@ -39,9 +39,9 @@ The Silk Road facilitated unprecedented transcontinental commerce. Silk function
     },
     {
       id: "passage-2",
-      title: "Passage 2 — Deep-Sea Ecosystems & Vents",
+      title: "Passage 2: Deep-Sea Ecosystems & Vents",
       content: `Paragraph A
-Until the late 1970s, marine biologists assumed deep-sea abyssal zones were biological deserts devoid of dense macrofauna due to total sunlight absence and crushing hydrostatic pressure. This scientific dogma was shattered in 1977 during an expedition by the submersible Alvin along the Galapagos Rift. Oceanographers discovered hydrothermal vents—geothermal fissures emitting superheated, mineral-rich fluids—surrounded by thriving biological communities of giant tube worms, blind crabs, and dense mussel beds.
+Until the late 1970s, marine biologists assumed deep-sea abyssal zones were biological deserts devoid of dense macrofauna due to total sunlight absence and crushing hydrostatic pressure. This scientific dogma was shattered in 1977 during an expedition by the submersible Alvin along the Galapagos Rift. Oceanographers discovered hydrothermal vents – geothermal fissures emitting superheated, mineral-rich fluids – surrounded by thriving biological communities of giant tube worms, blind crabs, and dense mussel beds.
 
 Paragraph B
 Unlike terrestrial and shallow ocean ecosystems reliant on solar radiation and photosynthesis, hydrothermal vent communities thrive via chemosynthesis. The foundational primary producers are chemolithoautotrophic bacteria that utilize chemical energy stored in hydrogen sulfide (H₂S) emitted from vents. These bacteria convert inorganic carbon dioxide into organic carbohydrates without daylight.
@@ -59,7 +59,7 @@ Hydrothermal vent ecosystems are extremely dynamic and hazardous environments. V
         { id: "r17q18", type: "mcq", text: "Which structure possesses a specialized organ called a trophosome?", options: ["Giant tube worm", "Black smoker", "Chemosynthetic bacteria"], answer: "Giant tube worm", explanation: "Paragraph C describes Riftia pachyptila harboring bacteria in the trophosome." },
         { id: "r17q19", type: "mcq", text: "What are mineral chimneys formed by superheated geothermal fluids called?", options: ["Black smokers", "Trophosomes", "Riftia plumes"], answer: "Black smokers", explanation: "Paragraph D describes black smokers erupting fluids that precipitate into sulfide chimneys." },
         { id: "r17q20", type: "truefalse", text: "Hydrothermal fluids from black smokers can exceed 400°C.", answer: "TRUE", explanation: "Paragraph D states vent fluids erupt exceeding 400°C." },
-        { id: "r17q21", type: "truefalse", text: "Submersible Alvin was destroyed during the 1977 Galapagos expedition.", answer: "FALSE", explanation: "The text notes Alvin was used to discover hydrothermal vents; it was not destroyed." },
+        { id: "r17q21", type: "truefalse", text: "Submersible Alvin was destroyed during the 1977 Galapagos expedition.", answer: "NOT GIVEN", explanation: "The passage says Alvin found the vents. It does not say what happened to the submersible afterwards." },
         { id: "r17q22", type: "truefalse", text: "Vent extremophile research helps astrobiologists evaluate potential life on icy moons.", answer: "TRUE", explanation: "Paragraph D explicitly mentions insights into life on moons like Europa." },
         { id: "r17q23", type: "shortanswer", text: "What chemical compound in vent fluid fuels primary chemosynthesis?", answer: ["hydrogen sulfide", "H2S"], explanation: "Paragraph B highlights hydrogen sulfide." },
         { id: "r17q24", type: "shortanswer", text: "What specialized protein molecule carries gases to bacteria in tube worms?", answer: "hemoglobin", explanation: "Paragraph C notes transport via unique hemoglobin molecules." },
@@ -69,18 +69,18 @@ Hydrothermal vent ecosystems are extremely dynamic and hazardous environments. V
     },
     {
       id: "passage-3",
-      title: "Passage 3 — Urban Microclimates & Heat Islands",
+      title: "Passage 3: Urban Microclimates & Heat Islands",
       content: `Paragraph A
-Metropolitan regions systematically experience elevated ambient temperatures compared to surrounding rural hinterlands—a phenomenon known as the Urban Heat Island (UHI) effect. UHIs are generated by structural replacing of natural vegetation with impermeable, dense built materials such as concrete, asphalt, and brick. These artificial surfaces possess high thermal mass and low albedo (solar reflectivity), absorbing vast amounts of shortwave solar radiation during daytime and re-radiating longwave thermal energy at night.
+Metropolitan regions systematically experience elevated ambient temperatures compared to surrounding rural hinterlands – a phenomenon known as the Urban Heat Island (UHI) effect. UHIs are generated by structural replacing of natural vegetation with impermeable, dense built materials such as concrete, asphalt, and brick. These artificial surfaces possess high thermal mass and low albedo (solar reflectivity), absorbing vast amounts of shortwave solar radiation during daytime and re-radiating longwave thermal energy at night.
 
 Paragraph B
-Anthropogenic heat emissions further compound UHI severity. Vehicle exhausts, industrial machinery, and HVAC (heating, ventilation, and air conditioning) heat rejection discharge substantial waste energy directly into urban canopy layers. In densely populated centers with narrow "urban canyons"—deep streets flanked by tall skyscrapers—trapped solar radiation fails to escape into the upper atmosphere, exacerbating nocturnal warming and diminishing natural wind ventilation.
+Anthropogenic heat emissions further compound UHI severity. Vehicle exhausts, industrial machinery, and HVAC (heating, ventilation, and air conditioning) heat rejection discharge substantial waste energy directly into urban canopy layers. In densely populated centers with narrow "urban canyons" – deep streets flanked by tall skyscrapers – trapped solar radiation fails to escape into the upper atmosphere, exacerbating nocturnal warming and diminishing natural wind ventilation.
 
 Paragraph C
 The ecological and public health consequences of unchecked urban heat islands are severe. Elevated urban temperatures accelerate smog formation by increasing ground-level ozone kinetics, deteriorating air quality. During heatwaves, UHIs significantly raise heat-related mortality among vulnerable demographics, particularly the elderly. Furthermore, heightened peak electricity demand for cooling infrastructure places immense strain on regional energy grids, increasing fossil fuel consumption and carbon emissions.
 
 Paragraph D
-Urban planners and environmental engineers are implementing multifaceted mitigation strategies. Increasing urban albedo via cool roofs—reflective elastomeric coatings or white membranes—can reflect up to 80% of incoming sunlight. Concurrently, green infrastructure, including extensive urban forestry, permeable pavements, and vegetated rooftops, provides evapotranspirative cooling. Studies indicate that urban trees can lower localized ambient air temperatures by 2°C to 5°C while absorbing stormwater runoff and sequestering carbon.`,
+Urban planners and environmental engineers are implementing multifaceted mitigation strategies. Increasing urban albedo via cool roofs – reflective elastomeric coatings or white membranes – can reflect up to 80% of incoming sunlight. Concurrently, green infrastructure, including extensive urban forestry, permeable pavements, and vegetated rooftops, provides evapotranspirative cooling. Studies indicate that urban trees can lower localized ambient air temperatures by 2°C to 5°C while absorbing stormwater runoff and sequestering carbon.`,
       questions: [
         { id: "r17q27", type: "truefalse", text: "Urban Heat Islands cause cities to be warmer than surrounding rural areas.", answer: "TRUE", explanation: "Paragraph A states metropolitan areas systematically experience elevated temperatures." },
         { id: "r17q28", type: "truefalse", text: "Asphalt surfaces have a very high albedo that reflects solar radiation back into space.", answer: "FALSE", explanation: "Paragraph A states built materials like asphalt have low albedo and absorb solar radiation." },

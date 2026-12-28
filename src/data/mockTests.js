@@ -1,8 +1,7 @@
 export const MOCK_TESTS = [
   {
     id: "mock-test-1",
-    title: "Official IELTS Mock Test 1",
-    description: "Complete full-length Academic Exam Simulation (Maps, Multiple Choice & Essay).",
+    title: "Mini Mock Test 1",
     listeningId: "mock-1-listening",
     readingId: "mock-1-reading",
     writingId: "mock-1-writing",
@@ -10,8 +9,7 @@ export const MOCK_TESTS = [
   },
   {
     id: "mock-test-2",
-    title: "Official IELTS Mock Test 2",
-    description: "Full Academic Simulation focusing on Environment, Technology & Education.",
+    title: "Mini Mock Test 2",
     listeningId: "mock-2-listening",
     readingId: "mock-2-reading",
     writingId: "mock-2-writing",
@@ -19,8 +17,7 @@ export const MOCK_TESTS = [
   },
   {
     id: "mock-test-3",
-    title: "Official IELTS Mock Test 3",
-    description: "Full Academic Simulation focusing on Health, Global Business & Society.",
+    title: "Mini Mock Test 3",
     listeningId: "mock-3-listening",
     readingId: "mock-3-reading",
     writingId: "mock-3-writing",
@@ -28,8 +25,7 @@ export const MOCK_TESTS = [
   },
   {
     id: "mock-test-4",
-    title: "Official IELTS Mock Test 4",
-    description: "Full Academic Simulation focusing on Urban Planning, History of Tea & Science.",
+    title: "Mini Mock Test 4",
     listeningId: "mock-4-listening",
     readingId: "mock-4-reading",
     writingId: "mock-4-writing",
@@ -37,8 +33,7 @@ export const MOCK_TESTS = [
   },
   {
     id: "mock-test-5",
-    title: "Official IELTS Mock Test 5",
-    description: "Full Academic Simulation focusing on Marine Biology, Advertising & Climate Change.",
+    title: "Mini Mock Test 5",
     listeningId: "mock-5-listening",
     readingId: "mock-5-reading",
     writingId: "mock-5-writing",
@@ -46,8 +41,7 @@ export const MOCK_TESTS = [
   },
   {
     id: "mock-test-6",
-    title: "Official IELTS Mock Test 6",
-    description: "Full Academic Simulation focusing on Space Debris, Megacities & Evolution.",
+    title: "Mini Mock Test 6",
     listeningId: "mock-6-listening",
     readingId: "mock-6-reading",
     writingId: "mock-6-writing",
@@ -55,8 +49,7 @@ export const MOCK_TESTS = [
   },
   {
     id: "mock-test-7",
-    title: "Official IELTS Mock Test 7",
-    description: "Full Academic Simulation focusing on AI, Deep Sea & Ancient Architecture.",
+    title: "Mini Mock Test 7",
     listeningId: "mock-7-listening",
     readingId: "mock-7-reading",
     writingId: "mock-7-writing",
@@ -64,8 +57,7 @@ export const MOCK_TESTS = [
   },
   {
     id: "mock-test-8",
-    title: "Official IELTS Mock Test 8",
-    description: "Full Academic Simulation focusing on Robotics, Cinema History & Automation.",
+    title: "Mini Mock Test 8",
     listeningId: "mock-8-listening",
     readingId: "mock-8-reading",
     writingId: "mock-8-writing",
@@ -73,8 +65,7 @@ export const MOCK_TESTS = [
   },
   {
     id: "mock-test-9",
-    title: "Official IELTS Mock Test 9",
-    description: "Full Academic Simulation focusing on Psychology, Smart Cities & Agriculture.",
+    title: "Mini Mock Test 9",
     listeningId: "mock-9-listening",
     readingId: "mock-9-reading",
     writingId: "mock-9-writing",
@@ -82,14 +73,10 @@ export const MOCK_TESTS = [
   },
   {
     id: "mock-test-10",
-    title: "Official IELTS Mock Test 10",
-    description: "Full Academic Simulation focusing on Microplastics, Renaissance Art & Quantum Computing.",
+    title: "Mini Mock Test 10",
     listeningId: "mock-10-listening",
     readingId: "mock-10-reading",
     writingId: "mock-10-writing",
     speakingId: "mock-10-speaking",
   }
 ];
-
-export const fullMockTests = MOCK_TESTS;
-export default MOCK_TESTS;

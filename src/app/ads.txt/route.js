@@ -1,8 +1,8 @@
-export async function GET() {
-  return new Response('google.com, pub-1383528877741193, DIRECT, f08c47fec0942fa0\n', {
-    headers: {
-      'Content-Type': 'text/plain; charset=utf-8',
-      'Cache-Control': 'public, max-age=86400, stale-while-revalidate=43200',
-    },
+import { ADSENSE_PUB } from "@/lib/ads";
+
+export const dynamic = "force-static";
+
+export const GET = () =>
+  new Response(`google.com, ${ADSENSE_PUB}, DIRECT, f08c47fec0942fa0\n`, {
+    headers: { "Content-Type": "text/plain; charset=utf-8" },
   });
-}

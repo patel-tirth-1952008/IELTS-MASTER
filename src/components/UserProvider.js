@@ -3,95 +3,37 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import { apiGet, apiPost } from "@/lib/client/api";
 
+const GUEST = { authenticated: false, user: null, stats: null, recent: [] };
 const UserContext = createContext(null);
 
-let cached = null;
-let inflight = null;
-
-async function loadSession({ force = false } = {}) {
-  if (!force && cached) return cached;
-  if (!force && inflight) return inflight;
-  inflight = apiGet("/api/stats")
-    .then((data) => {
-      cached = data;
-      return data;
-    })
-    .catch(() => ({
-      authenticated: false,
-      user: null,
-      stats: null,
-      recent: [],
-      offline: true,
-    }))
-    .finally(() => {
-      inflight = null;
-    });
-  return inflight;
-}
-
+/** Who is signed in, their averages and last tests. One request per visit. */
 export function UserProvider({ children }) {
-  const [state, setState] = useState(() => cached ?? { authenticated: null });
-  const [ready, setReady] = useState(Boolean(cached));
-
-  useEffect(() => {
-    let alive = true;
-    loadSession().then((data) => {
-      if (!alive) return;
-      setState(data);
-      setReady(true);
-    });
-    return () => {
-      alive = false;
-    };
-  }, []);
+  const [state, setState] = useState({ ...GUEST, ready: false, offline: false });
 
   const refresh = useCallback(async () => {
-    const data = await loadSession({ force: true });
-    setState(data);
-    setReady(true);
-    return data;
-  }, []);
-
-  const applyStats = useCallback((stats) => {
-    if (!stats) return;
-    setState((prev) => {
-      const next = { ...prev, stats, authenticated: true };
-      cached = next;
-      return next;
-    });
-  }, []);
-
-  const signOut = useCallback(async () => {
     try {
-      await apiPost("/api/auth/logout", {});
-    } catch (e) {
-      /* clear locally regardless */
+      const data = await apiGet("/api/stats");
+      setState({ ...GUEST, ...data, ready: true, offline: false });
+    } catch {
+      setState((s) => ({ ...s, ready: true, offline: true }));
     }
-    cached = { authenticated: false, user: null, stats: null, recent: [] };
-    setState({ authenticated: false, user: null, stats: null, recent: [] });
-    setReady(true);
   }, []);
 
-  const value = useMemo(
-    () => ({
-      ready,
-      authenticated: state.authenticated,
-      user: state.user ?? null,
-      stats: state.stats ?? null,
-      recent: state.recent ?? [],
-      degraded: Boolean(state.degraded),
-      refresh,
-      applyStats,
-      signOut,
-      setUser: (user) => {
-        const updated = { ...state, user, authenticated: Boolean(user) };
-        cached = updated;
-        setState(updated);
-      },
-    }),
-    [ready, state, refresh, applyStats, signOut]
-  );
+  useEffect(() => {
+    refresh();
+  }, [refresh]);
 
+  const setUser = useCallback((user) => setState((s) => ({ ...s, user, authenticated: Boolean(user), ready: true, offline: false })), []);
+  const applyStats = useCallback((stats) => {
+    setState((s) => ({ ...s, stats }));
+    refresh();
+  }, [refresh]);
+  const signOut = useCallback(async (all = false) => {
+    await apiPost("/api/auth/logout", { all });
+    window.location.assign("/"); // a fresh page, so nothing personal stays on screen
+  }, []);
+
+  const value = useMemo(() => ({ ...state, refresh, setUser, applyStats, signOut }), [state, refresh, setUser, applyStats, signOut]);
   return <UserContext.Provider value={value}>{children}</UserContext.Provider>;
 }
 
@@ -100,5 +42,3 @@ export function useUser() {
   if (!ctx) throw new Error("useUser must be used inside <UserProvider>");
   return ctx;
 }
-
-export default UserProvider;

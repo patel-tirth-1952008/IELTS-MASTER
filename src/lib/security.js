@@ -1,7 +1,6 @@
-import { createHash, randomBytes, randomInt, timingSafeEqual } from "crypto";
-import { getClientIp } from "@/lib/rateLimit";
+import { createHash, randomInt, timingSafeEqual } from "crypto";
 
-// Input sanitization, password policy, token hashing, account lockout.
+// Input clean-up, password policy and one-time code hashing.
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
@@ -10,23 +9,20 @@ export function isValidEmail(email) {
 }
 
 export function normalizeEmail(email) {
-  return String(email ?? "").trim().toLowerCase();
+  return sanitizeText(email, 254).toLowerCase();
 }
 
-// Escape HTML special chars to prevent stored/reflected XSS.
+// React escapes on output, so stored text only needs trimming, a length cap
+// and control characters removed (escaping here showed O'Brien as O&#x27;Brien).
 export function sanitizeText(input, maxLen = 2000) {
-  if (input === null || input === undefined) return "";
-  return String(input)
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&#x27;")
+  return String(input ?? "")
+    .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, "")
+    .trim()
     .slice(0, maxLen);
 }
 
 export function sanitizeName(name) {
-  return sanitizeText(name, 80).trim();
+  return sanitizeText(name, 80);
 }
 
 // ── Password policy ────────────────────────────────────────
@@ -114,10 +110,6 @@ export function generateCode() {
   return String(randomInt(0, 1_000_000)).padStart(6, "0");
 }
 
-export function generateToken(bytes = 32) {
-  return randomBytes(bytes).toString("hex");
-}
-
 export function hashToken(value) {
   return createHash("sha256").update(String(value)).digest("hex");
 }
@@ -128,45 +120,3 @@ export function safeEqual(a, b) {
   if (x.length !== y.length) return false;
   return timingSafeEqual(x, y);
 }
-
-// ── Account lockout (in-memory) ─────────────────────────────
-// Fast first line of defence; the DB-backed counter in the login route
-// is the durable one (survives cold starts and works multi-instance).
-const MAX_ATTEMPTS = 5;
-const LOCK_MS = 15 * 60 * 1000;
-
-const attempts = new Map(); // email -> { count, lockedUntil }
-
-export function checkAccountLockout(email) {
-  const key = normalizeEmail(email);
-  const rec = attempts.get(key);
-  if (!rec) return { locked: false, remainingAttempts: MAX_ATTEMPTS };
-  if (rec.lockedUntil && Date.now() < rec.lockedUntil) {
-    const retryInMin = Math.ceil((rec.lockedUntil - Date.now()) / 60000);
-    return { locked: true, retryInMin };
-  }
-  if (rec.lockedUntil && Date.now() >= rec.lockedUntil) {
-    attempts.delete(key);
-    return { locked: false, remainingAttempts: MAX_ATTEMPTS };
-  }
-  return { locked: false, remainingAttempts: Math.max(0, MAX_ATTEMPTS - rec.count) };
-}
-
-export function recordFailedLogin(email) {
-  const key = normalizeEmail(email);
-  const rec = attempts.get(key) ?? { count: 0, lockedUntil: null };
-  rec.count += 1;
-  if (rec.count >= MAX_ATTEMPTS) {
-    rec.lockedUntil = Date.now() + LOCK_MS;
-  }
-  attempts.set(key, rec);
-  return checkAccountLockout(key);
-}
-
-export function resetFailedLogin(email) {
-  attempts.delete(normalizeEmail(email));
-}
-
-export const LOCKOUT_LIMITS = { MAX_ATTEMPTS, LOCK_MS };
-
-export { getClientIp };

@@ -1,7 +1,7 @@
 const readingTest18 = {
   id: "reading-test-18",
   type: "reading",
-  title: "Academic Reading — Practice Test 18",
+  title: "Academic Reading – Practice Test 18",
   description: "3 passages · 40 questions · 60 minutes. Full-length IELTS Academic Reading simulation.",
   durationMin: 60,
   questions: 40,
@@ -9,12 +9,12 @@ const readingTest18 = {
   passages: [
     {
       id: "passage-1",
-      title: "Passage 1 — Preservation of Ancient Manuscripts",
+      title: "Passage 1: Preservation of Ancient Manuscripts",
       content: `Paragraph A
-Ancient historical texts preserved on organic substrates—such as papyrus, vellum (animal skin parchment), and early rag paper—present formidable conservation challenges. Throughout history, countless literary and historical treasures have degraded due to environmental stressors, including humidity fluctuations, microbial infestation, acid hydrolysis, and light-induced oxidation. Conservators in modern research libraries must balance preservation interventions with manuscript integrity, seeking non-destructive methods to stabilize fragile historical documents.
+Ancient historical texts preserved on organic substrates – such as papyrus, vellum (animal skin parchment), and early rag paper – present formidable conservation challenges. Throughout history, countless literary and historical treasures have degraded due to environmental stressors, including humidity fluctuations, microbial infestation, acid hydrolysis, and light-induced oxidation. Conservators in modern research libraries must balance preservation interventions with manuscript integrity, seeking non-destructive methods to stabilize fragile historical documents.
 
 Paragraph B
-Papyrus, manufactured from the pith of the Cyperus papyrus sedge plant in ancient Egypt, is vulnerable to moisture-induced rot and mechanical brittleness in dry climates. Vellum, while structurally robust, is extremely hygroscopic; changes in relative humidity cause collagen fibers to expand and contract unevenly, warping pages and flaking illuminated ink. Furthermore, iron gall ink—widely used from the Middle Ages through the 19th century—contains ferrous sulfate and tannic acid. Over time, free iron ions catalyze oxidative destruction of cellulose or collagen, causing the ink to burn holes directly through parchment pages.
+Papyrus, manufactured from the pith of the Cyperus papyrus sedge plant in ancient Egypt, is vulnerable to moisture-induced rot and mechanical brittleness in dry climates. Vellum, while structurally robust, is extremely hygroscopic; changes in relative humidity cause collagen fibers to expand and contract unevenly, warping pages and flaking illuminated ink. Furthermore, iron gall ink – widely used from the Middle Ages through the 19th century – contains ferrous sulfate and tannic acid. Over time, free iron ions catalyze oxidative destruction of cellulose or collagen, causing the ink to burn holes directly through parchment pages.
 
 Paragraph C
 Modern manuscript conservation relies on non-invasive imaging technologies. Multispectral Imaging (MSI) captures photographs of documents across ultraviolet, visible, and infrared wavelengths. This technique renders faded or erased text visible without chemical treatment. In 2005, MSI revealed erased works by Archimedes hidden beneath medieval religious text in the famous Archimedes Palimpsest. Similarly, X-ray fluorescence (XRF) spectroscopy allows scientists to map trace metallic elements in historic inks, identifying chemical compositions without taking physical samples.
@@ -39,7 +39,7 @@ Environmental control remains the baseline defense for archival storage. State-o
     },
     {
       id: "passage-2",
-      title: "Passage 2 — Tidal Power & Marine Energy",
+      title: "Passage 2: Tidal Power & Marine Energy",
       content: `Paragraph A
 As global energy frameworks transition away from fossil fuels, marine hydrokinetic energy has emerged as a promising predictable renewable power source. Unlike solar and wind generation, which suffer from meteorological intermittency, tidal power is driven by celestial gravitational interactions between Earth, the Moon, and the Sun. Coastal tidal regimes follow precise astronomical cycles, allowing utility grid operators to predict generation capacity years in advance.
 
@@ -47,7 +47,7 @@ Paragraph B
 Tidal energy conversion primarily utilizes two distinct technological approaches: tidal stream generators and tidal barrages. Tidal stream turbines function similarly to underwater wind turbines, capturing kinetic energy from fast-flowing tidal currents in coastal channels or straits. Conversely, tidal barrages are dam-like structures built across estuaries. They impound water during high tide and release it through low-head hydro turbines during low tide, generating potential energy differential power.
 
 Paragraph C
-Despite high energy density, commercial deployment of tidal power encounters major engineering challenges. Marine environments present severe corrosive conditions; salt water degrades mechanical components, while biofouling—the accumulation of barnacles and algae on turbine blades—reduces hydrofoil efficiency. Consequently, engineers utilize specialized titanium alloys, anti-fouling copper coatings, and advanced composite materials to extend submerged equipment lifespans.
+Despite high energy density, commercial deployment of tidal power encounters major engineering challenges. Marine environments present severe corrosive conditions; salt water degrades mechanical components, while biofouling – the accumulation of barnacles and algae on turbine blades – reduces hydrofoil efficiency. Consequently, engineers utilize specialized titanium alloys, anti-fouling copper coatings, and advanced composite materials to extend submerged equipment lifespans.
 
 Paragraph D
 Environmental considerations also influence tidal installation design. Tidal barrages alter estuarine hydrology, modifying sediment transport dynamics and potentially disturbing mudflat ecosystems critical for migratory shorebirds. In contrast, free-stream tidal turbines possess lower ecological footprints, though researchers continue monitoring potential acoustic interference with marine mammal echolocation and risk of blade strikes to fish populations.`,
@@ -69,18 +69,18 @@ Environmental considerations also influence tidal installation design. Tidal bar
     },
     {
       id: "passage-3",
-      title: "Passage 3 — Behavioral Economics & Decisions",
+      title: "Passage 3: Behavioral Economics & Decisions",
       content: `Paragraph A
-Classical economic theory operates on the foundational assumption of Homo economicus—an idealized human actor who evaluates choices with perfect rationality, maximizing personal utility based on exhaustive probability calculations. However, starting in the 1970s, cognitive psychologists Daniel Kahneman and Amos Tversky systematically exposed the limits of this model. Through empirical experiments, they demonstrated that human judgment relies heavily on cognitive heuristics: mental shortcuts that simplify complex decision-making, often producing predictable systematic errors known as cognitive biases.
+Classical economic theory operates on the foundational assumption of Homo economicus – an idealized human actor who evaluates choices with perfect rationality, maximizing personal utility based on exhaustive probability calculations. However, starting in the 1970s, cognitive psychologists Daniel Kahneman and Amos Tversky systematically exposed the limits of this model. Through empirical experiments, they demonstrated that human judgment relies heavily on cognitive heuristics: mental shortcuts that simplify complex decision-making, often producing predictable systematic errors known as cognitive biases.
 
 Paragraph B
 One foundational concept in behavioral economics is Prospect Theory, which describes how individuals make choices involving risk. Kahneman and Tversky revealed an asymmetric evaluation of gains and losses: people suffer more psychological pain from losing a given sum of money than they experience pleasure from gaining an identical amount. This phenomenon, termed loss aversion, explains why investors hold depreciating stocks too long to avoid realizing losses or why consumers irrationally overvalue items they already own (the endowment effect).
 
 Paragraph C
-Another influential heuristic is the Availability Heuristic, wherein individuals estimate the likelihood of an event based on how readily examples come to mind. Events that receive high media exposure—such as plane crashes or shark attacks—are perceived as far more probable than statistically frequent but less vivid dangers like cardiovascular disease. Similarly, the Anchoring Effect demonstrates that initial numerical reference points disproportionately sway subsequent estimations, even when the anchor value is completely arbitrary.
+Another influential heuristic is the Availability Heuristic, wherein individuals estimate the likelihood of an event based on how readily examples come to mind. Events that receive high media exposure – such as plane crashes or shark attacks – are perceived as far more probable than statistically frequent but less vivid dangers like cardiovascular disease. Similarly, the Anchoring Effect demonstrates that initial numerical reference points disproportionately sway subsequent estimations, even when the anchor value is completely arbitrary.
 
 Paragraph D
-Understanding behavioral heuristics has transformed public policy through "nudge theory", popularized by Richard Thaler and Cass Sunstein. Nudge theory advocates designing choice architecture—the framework in which decisions are presented—to gently guide people toward beneficial choices without restricting freedom of choice. For instance, changing default choices for organ donation or employee retirement savings from opt-in to opt-out dramatically increases participation rates, harnessing human inertia to achieve optimal social outcomes.`,
+Understanding behavioral heuristics has transformed public policy through "nudge theory", popularized by Richard Thaler and Cass Sunstein. Nudge theory advocates designing choice architecture – the framework in which decisions are presented – to gently guide people toward beneficial choices without restricting freedom of choice. For instance, changing default choices for organ donation or employee retirement savings from opt-in to opt-out dramatically increases participation rates, harnessing human inertia to achieve optimal social outcomes.`,
       questions: [
         { id: "r18q27", type: "truefalse", text: "Classical economics assumes human beings make decisions with perfect rationality.", answer: "TRUE", explanation: "Paragraph A notes classical theory assumes Homo economicus evaluates choices with perfect rationality." },
         { id: "r18q28", type: "truefalse", text: "Kahneman and Tversky argued that cognitive heuristics always produce accurate mathematical outcomes.", answer: "FALSE", explanation: "Paragraph A states heuristics often produce systematic errors known as cognitive biases." },

@@ -1,15 +1,4 @@
-// ── Client-side fetch helpers ───────────────────────────────
-// Every browser call to our API goes through apiFetch so that:
-//   • the double-submit CSRF header is attached automatically
-//   • JSON parsing + error normalisation happens in one place
-//   • credentials are always included (HTTP-only session cookie)
-
-export function readCookie(name) {
-  if (typeof document === "undefined") return null;
-  const match = document.cookie.match(new RegExp(`(?:^|; )${name}=([^;]*)`));
-  return match ? decodeURIComponent(match[1]) : null;
-}
-
+// Browser calls to our own API: JSON in, JSON out, one kind of error.
 export class ApiError extends Error {
   constructor(message, status, data) {
     super(message);
@@ -20,44 +9,30 @@ export class ApiError extends Error {
   }
 }
 
-/**
- * fetch() wrapper for /api/* routes.
- * @returns {Promise<any>} parsed JSON body (throws ApiError on failure)
- */
-export async function apiFetch(path, { method = "GET", body, headers = {}, signal, ...rest } = {}) {
-  const csrf = readCookie("ielts_csrf");
-  const res = await fetch(path, {
-    method,
-    credentials: "same-origin",
-    cache: "no-store",
-    signal,
-    headers: {
-      ...(body !== undefined ? { "Content-Type": "application/json" } : {}),
-      ...(csrf ? { "x-csrf-token": csrf } : {}),
-      ...headers,
-    },
-    body: body !== undefined ? JSON.stringify(body) : undefined,
-    ...rest,
-  });
+const TIMEOUT_MS = 65_000; // a sleeping server can need most of a minute
 
-  let data = null;
-  const text = await res.text();
-  if (text) {
-    try {
-      data = JSON.parse(text);
-    } catch {
-      data = { success: false, error: "Unexpected server response." };
-    }
+async function apiFetch(path, method, body) {
+  let res;
+  try {
+    res = await fetch(path, {
+      method,
+      credentials: "same-origin",
+      cache: "no-store",
+      signal: AbortSignal.timeout ? AbortSignal.timeout(TIMEOUT_MS) : undefined,
+      headers: body === undefined ? {} : { "Content-Type": "application/json" },
+      body: body === undefined ? undefined : JSON.stringify(body),
+    });
+  } catch {
+    throw new ApiError("We could not reach the server. Check your connection and try again.", 0);
   }
-
-  if (!res.ok || data?.success === false) {
-    throw new ApiError(data?.error ?? `Request failed (${res.status}).`, res.status, data);
+  const data = await res.json().catch(() => null);
+  if (!res.ok || !data || data.success === false) {
+    throw new ApiError(data?.error ?? "Something went wrong. Please try again.", res.status, data);
   }
   return data;
 }
 
-export const apiGet = (path, opts) => apiFetch(path, { ...opts, method: "GET" });
-export const apiPost = (path, body, opts) => apiFetch(path, { ...opts, method: "POST", body });
-
-
-export const apiDelete = (path, opts) => apiFetch(path, { ...opts, method: "DELETE" });
+export const apiGet = (path) => apiFetch(path, "GET");
+export const apiPost = (path, body = {}) => apiFetch(path, "POST", body);
+export const apiPatch = (path, body) => apiFetch(path, "PATCH", body);
+export const apiDelete = (path, body = {}) => apiFetch(path, "DELETE", body);

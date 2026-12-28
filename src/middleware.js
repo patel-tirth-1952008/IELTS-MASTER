@@ -1,30 +1,12 @@
-import { NextResponse } from 'next/server';
+import { NextResponse } from "next/server";
 
+// Sends signed-out visitors to sign-in early. This is a convenience, not the
+// lock: every account API checks the session against the database itself.
 export function middleware(req) {
-  const res = NextResponse.next();
-  const path = req.nextUrl.pathname;
-  const token = req.cookies.get('ielts_token')?.value;
-
-  // Protected routes requiring login
-  const protectedRoutes = ['/dashboard', '/results', '/admin'];
-  const isProtectedRoute = protectedRoutes.some(route => path === route || path.startsWith(route + '/'));
-
-  if (isProtectedRoute && !token) {
-    const loginUrl = new URL('/login', req.url);
-    loginUrl.searchParams.set('from', path);
-    return NextResponse.redirect(loginUrl);
-  }
-
-  // Security Headers
-  res.headers.set('X-Content-Type-Options', 'nosniff');
-  res.headers.set('X-DNS-Prefetch-Control', 'on');
-  res.headers.set('Strict-Transport-Security', 'max-age=31536000; includeSubDomains; preload');
-
-  return res;
+  if (req.cookies.has("ielts_token")) return NextResponse.next();
+  const url = new URL("/login", req.url);
+  url.searchParams.set("from", req.nextUrl.pathname + req.nextUrl.search);
+  return NextResponse.redirect(url);
 }
 
-export const config = {
-  matcher: [
-    '/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)',
-  ],
-};
+export const config = { matcher: ["/dashboard/:path*", "/results/:path*", "/account/:path*"] };

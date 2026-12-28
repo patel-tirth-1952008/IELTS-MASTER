@@ -1,75 +1,46 @@
-import crypto from 'crypto';
+import crypto from "crypto";
 
-const JWT_SECRET = process.env.JWT_SECRET || 'default_jwt_secret_must_be_at_least_32_characters_long_for_security';
+// Values that have been published in this repository can never be used as a key.
+const PUBLISHED = new Set([
+  "default_jwt_secret_must_be_at_least_32_characters_long_for_security",
+  "change-me-to-a-random-string-at-least-32-chars-long",
+]);
+let fallback = null;
 
-function base64UrlEncode(str) {
-  return Buffer.from(str)
-    .toString('base64')
-    .replace(/=/g, '')
-    .replace(/\+/g, '-')
-    .replace(/\//g, '_');
-}
-
-function base64UrlDecode(str) {
-  let base64 = str.replace(/-/g, '+').replace(/_/g, '/');
-  while (base64.length % 4) {
-    base64 += '=';
+function secret() {
+  const s =
+    process.env.JWT_SECRET || process.env.AUTH_SECRET || process.env.NEXTAUTH_SECRET || "";
+  if (s.length >= 32 && !PUBLISHED.has(s)) return s;
+  // No usable secret: sign with a random key that exists only in this process.
+  // Nobody can forge a session; the cost is that restarts sign everyone out.
+  if (!fallback) {
+    fallback = crypto.randomBytes(48).toString("hex");
+    console.error("[jwt] JWT_SECRET is missing or shorter than 32 characters. Set it; sessions will not survive a restart.");
   }
-  return Buffer.from(base64, 'base64').toString('utf8');
+  return fallback;
 }
 
-export function signToken(payload, expiresInSeconds = 604800) {
-  const header = { alg: 'HS256', typ: 'JWT' };
+const sign = (data) => crypto.createHmac("sha256", secret()).update(data).digest("base64url");
+
+export function signToken(payload, expiresInSeconds = 60 * 60 * 24 * 7) {
   const now = Math.floor(Date.now() / 1000);
-  const expPayload = { ...payload, iat: now, exp: now + expiresInSeconds };
-
-  const encodedHeader = base64UrlEncode(JSON.stringify(header));
-  const encodedPayload = base64UrlEncode(JSON.stringify(expPayload));
-  const dataToSign = encodedHeader + '.' + encodedPayload;
-
-  const signature = crypto
-    .createHmac('sha256', JWT_SECRET)
-    .update(dataToSign)
-    .digest('base64')
-    .replace(/=/g, '')
-    .replace(/\+/g, '-')
-    .replace(/\//g, '_');
-
-  return dataToSign + '.' + signature;
+  const enc = (o) => Buffer.from(JSON.stringify(o)).toString("base64url");
+  const data = `${enc({ alg: "HS256", typ: "JWT" })}.${enc({ ...payload, iat: now, exp: now + expiresInSeconds })}`;
+  return `${data}.${sign(data)}`;
 }
 
 export function verifyToken(token) {
-  if (!token || typeof token !== 'string') return null;
-  const parts = token.split('.');
+  if (!token || typeof token !== "string") return null;
+  const parts = token.split(".");
   if (parts.length !== 3) return null;
-
-  const [encodedHeader, encodedPayload, signature] = parts;
-  const dataToSign = encodedHeader + '.' + encodedPayload;
-
-  const expectedSignature = crypto
-    .createHmac('sha256', JWT_SECRET)
-    .update(dataToSign)
-    .digest('base64')
-    .replace(/=/g, '')
-    .replace(/\+/g, '-')
-    .replace(/\//g, '_');
-
-  const sigBuf = Buffer.from(signature);
-  const expBuf = Buffer.from(expectedSignature);
-
-  if (sigBuf.length !== expBuf.length || !crypto.timingSafeEqual(sigBuf, expBuf)) {
-    return null;
-  }
-
+  const given = Buffer.from(parts[2]);
+  const expected = Buffer.from(sign(`${parts[0]}.${parts[1]}`));
+  if (given.length !== expected.length || !crypto.timingSafeEqual(given, expected)) return null;
   try {
-    const payload = JSON.parse(base64UrlDecode(encodedPayload));
-    const now = Math.floor(Date.now() / 1000);
-    if (payload.exp && payload.exp < now) return null;
+    const payload = JSON.parse(Buffer.from(parts[1], "base64url").toString("utf8"));
+    if (!payload.exp || payload.exp < Math.floor(Date.now() / 1000)) return null;
     return payload;
-  } catch (err) {
+  } catch {
     return null;
   }
 }
-
-export const signJwt = signToken;
-export const verifyJwt = verifyToken;

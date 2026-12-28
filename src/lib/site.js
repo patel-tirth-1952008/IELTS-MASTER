@@ -1,140 +1,74 @@
-// Single source of truth for site metadata (used by pages, sitemap, JSON-LD,
-// robots, canonicals, OG images and email links).
+// Site identity and page metadata in one place.
 //
-// This is HARD-PINNED to the deployment that actually serves this build, so
-// every canonical / sitemap / OG URL self-references the live site. We do NOT
-// read NEXT_PUBLIC_SITE_URL here on purpose: that env var on the host points at
-// an older, separate deployment, which would tell Google to index the wrong
-// (stale) site. To move to a custom domain later, change this ONE value.
-const CANONICAL_URL = "https://ielts-master-5fzm.onrender.com";
-const RAW_URL = process.env.NEXT_PUBLIC_CANONICAL_URL || CANONICAL_URL;
+// The URL is fixed in code on purpose: NEXT_PUBLIC_SITE_URL on the host points
+// at an older deployment, which would send Google to the wrong site. When you
+// buy a domain, set NEXT_PUBLIC_CANONICAL_URL or change this one line.
+const URL_FALLBACK = "https://ielts-master-5fzm.onrender.com";
 
 export const SITE = {
   name: "IELTS Master",
-  shortName: "IELTS Master",
-  url: RAW_URL.replace(/\/$/, ""),
-  tagline: "Free AI-Powered IELTS Preparation",
+  url: (process.env.NEXT_PUBLIC_CANONICAL_URL || URL_FALLBACK).replace(/\/$/, ""),
+  tagline: "Free IELTS Practice Tests with Answers",
   description:
-    "Practise IELTS reading, writing, listening and speaking free, and get instant AI band scores, model answers and a personalised study plan. No credit card, no paywall.",
-  keywords: [
-    "IELTS practice test",
-    "free IELTS preparation",
-    "IELTS reading practice",
-    "IELTS writing task 2 feedback",
-    "IELTS listening test",
-    "IELTS speaking practice",
-    "AI IELTS band score",
-    "IELTS mock test online",
-    "IELTS vocabulary flashcards",
-    "band 8 IELTS tips",
-  ],
-  locale: "en_IN",
-  twitter: "@ieltsmaster",
-  themeColor: "#F59E0B",
-  contactEmail: "support@ielts-master.com",
+    "Free IELTS Academic practice tests for reading, listening, writing and speaking. See your answers and an estimated band straight away. No payment, no card.",
+  locale: "en_GB",
+  // A mailbox you own. Empty means the site only offers the contact form.
+  contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "",
+  updated: "2026-12-28", // shown in the sitemap; change it when content changes
+  ogImage: { url: "/og.jpg", width: 1200, height: 630, alt: "IELTS Master: free IELTS practice tests with answers" },
 };
 
-/** Canonical + social metadata for one page. */
-export function pageMetadata({
-  title,
-  description,
-  path = "/",
-  noindex = false,
-  keywords = [],
-  type = "website",
-}) {
-  const url = `${SITE.url}${path === "/" ? "" : path}`;
-  const fullTitle = title; // root layout applies the "%s · IELTS Master" template
+/** Title, description, canonical and social tags for one page. */
+export function pageMetadata({ title, description = SITE.description, path = "/", noindex = false, type = "website", absolute = false }) {
+  const social = absolute ? title : `${title} | ${SITE.name}`;
   return {
-    title: fullTitle,
-    description: description ?? SITE.description,
-    keywords: keywords.length ? keywords : undefined,
+    title: absolute ? { absolute: title } : title,
+    description,
     alternates: { canonical: path },
     robots: noindex
-      ? { index: false, follow: true, nocache: true }
-      : { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } },
-    openGraph: {
-      title: `${fullTitle} · ${SITE.name}`,
-      description: description ?? SITE.description,
-      url,
-      siteName: SITE.name,
-      locale: SITE.locale,
-      type,
-      images: [
-        {
-          url: "/og.jpg",
-          width: 1200,
-          height: 630,
-          alt: `${SITE.name} — ${SITE.tagline}`,
-        },
-      ],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: `${fullTitle} · ${SITE.name}`,
-      description: description ?? SITE.description,
-      images: ["/og.jpg"],
-    },
+      ? { index: false, follow: true }
+      : { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
+    openGraph: { title: social, description, url: path, siteName: SITE.name, locale: SITE.locale, type, images: [SITE.ogImage] },
+    twitter: { card: "summary_large_image", title: social, description, images: [SITE.ogImage.url] },
   };
 }
 
-/** JSON-LD blocks for rich results. */
-export function structuredData({ faqs = [], course = true } = {}) {
-  const org = {
-    "@type": "EducationalOrganization",
-    "@id": `${SITE.url}/#organization`,
-    name: SITE.name,
-    url: SITE.url,
-    description: SITE.description,
-    email: SITE.contactEmail,
-    areaServed: "Worldwide",
-    sameAs: [],
-  };
+const ORG = {
+  "@type": "Organization",
+  "@id": `${SITE.url}/#organization`,
+  name: SITE.name,
+  url: SITE.url,
+  logo: `${SITE.url}/icon-512.png`,
+};
 
-  const site = {
-    "@type": "WebSite",
-    "@id": `${SITE.url}/#website`,
-    url: SITE.url,
-    name: SITE.name,
-    description: SITE.description,
-    publisher: { "@id": `${SITE.url}/#organization` },
-    inLanguage: "en",
-    potentialAction: {
-      "@type": "SearchAction",
-      target: `${SITE.url}/leaderboard?q={search_term_string}`,
-      "query-input": "required name=search_term_string",
-    },
-  };
+/** JSON-LD for the home page. */
+export const siteJsonLd = () => ({
+  "@context": "https://schema.org",
+  "@graph": [
+    ORG,
+    { "@type": "WebSite", "@id": `${SITE.url}/#website`, url: SITE.url, name: SITE.name, description: SITE.description, inLanguage: "en", publisher: { "@id": ORG["@id"] } },
+  ],
+});
 
-  const blocks = [org, site];
+export const breadcrumbJsonLd = (trail) => ({
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [{ label: "Home", href: "" }, ...trail].map((t, i) => ({
+    "@type": "ListItem",
+    position: i + 1,
+    name: t.label,
+    ...(t.href !== undefined ? { item: `${SITE.url}${t.href}` } : {}),
+  })),
+});
 
-  if (course) {
-    blocks.push({
-      "@type": "Course",
-      name: "Free IELTS Preparation with AI Feedback",
-      description: SITE.description,
-      provider: { "@id": `${SITE.url}/#organization` },
-      inLanguage: "en",
-      isAccessibleForFree: true,
-      offers: { "@type": "Offer", price: "0", priceCurrency: "USD", category: "free" },
-      hasCourseInstance: {
-        "@type": "CourseInstance",
-        courseMode: "online",
-        courseWorkload: "PT20H",
-      },
-    });
-  }
-
-  if (faqs.length) {
-    blocks.push({
-      "@type": "FAQPage",
-      mainEntity: faqs.map((f) => ({
-        "@type": "Question",
-        name: f.q,
-        acceptedAnswer: { "@type": "Answer", text: f.a },
-      })),
-    });
-  }
-
-  return { "@context": "https://schema.org", "@graph": blocks };
-}
+export const articleJsonLd = ({ title, description, path }) => ({
+  "@context": "https://schema.org",
+  "@type": "Article",
+  headline: title,
+  description,
+  mainEntityOfPage: `${SITE.url}${path}`,
+  image: `${SITE.url}${SITE.ogImage.url}`,
+  dateModified: SITE.updated,
+  author: ORG,
+  publisher: ORG,
+});

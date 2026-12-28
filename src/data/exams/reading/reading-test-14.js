@@ -2,7 +2,7 @@
 const readingTest14 = {
   id: "reading-test-14",
   type: "reading",
-  title: "Academic Reading — Practice Test 14",
+  title: "Academic Reading – Practice Test 14",
   description: "3 passages · 40 questions · 60 minutes. Full-length IELTS Academic Reading simulation.",
   durationMin: 60,
   questions: 40,
@@ -10,7 +10,7 @@ const readingTest14 = {
   passages: [
     {
       id: "passage-1",
-      title: "Passage 1 — The Mystery of Stonehenge",
+      title: "Passage 1: The Mystery of Stonehenge",
       content: `Standing silently on Salisbury Plain in southern England, Stonehenge represents one of humanity's most enduring architectural mysteries. For over five thousand years, this circular arrangement of massive stones has fascinated visitors, puzzled scholars, and inspired countless theories about its origins and purpose. Despite centuries of intensive archaeological investigation, many fundamental questions about this prehistoric monument remain unanswered, continuing to spark debate among researchers worldwide.
 
 The construction of Stonehenge took place in several distinct phases over approximately fifteen hundred years, beginning around 3000 BC. The earliest phase involved digging a circular ditch and earth bank, approximately one hundred metres in diameter. Inside this enclosure, prehistoric builders dug fifty-six pits now known as the Aubrey Holes, named after the seventeenth-century antiquarian John Aubrey who first identified them. Recent research suggests these pits may have originally held wooden posts or small standing stones that have long since disappeared.
@@ -46,7 +46,7 @@ Today, Stonehenge attracts over one million visitors annually and holds UNESCO W
     },
     {
       id: "passage-2",
-      title: "Passage 2 — The Science of Happiness",
+      title: "Passage 2: The Science of Happiness",
       content: `For most of human history, happiness was considered the domain of philosophers, religious thinkers, and poets rather than scientists. However, over the past three decades, happiness has emerged as a legitimate and increasingly important subject of rigorous scientific investigation. The field known as positive psychology, pioneered by American psychologist Martin Seligman in the late 1990s, has transformed our understanding of what makes human beings genuinely happy, with findings that frequently challenge common assumptions about the sources of lasting wellbeing.
 
 Traditional psychology throughout the twentieth century focused predominantly on mental illness and dysfunction, dedicating enormous research resources to understanding depression, anxiety, trauma, and other psychological problems. While this work produced invaluable treatments for countless suffering individuals, it provided surprisingly little understanding of what enables people to flourish and experience genuine wellbeing. Seligman and his colleagues argued that psychology needed to balance its study of what makes life unbearable with investigation of what makes life worth living, launching a scientific movement that has produced thousands of research studies.
@@ -82,7 +82,7 @@ Despite these promising findings, happiness researchers emphasize that no simple
     },
     {
       id: "passage-3",
-      title: "Passage 3 — The Vanishing World of Glaciers",
+      title: "Passage 3: The Vanishing World of Glaciers",
       content: `The world's glaciers, those vast rivers of ice that have shaped landscapes and sustained civilizations for millennia, are disappearing at an unprecedented rate. Scientific monitoring over recent decades has revealed that glaciers across nearly every mountain range and polar region are retreating rapidly, with profound implications for ecosystems, water supplies, sea levels, and human communities worldwide. The accelerating loss of glacier ice represents one of the most visible and dramatic consequences of global climate change, serving as a powerful indicator of our rapidly warming planet.
 
 Glaciers form in regions where snowfall exceeds snowmelt over extended periods, allowing accumulated snow to compress gradually into dense glacial ice over hundreds or thousands of years. The world currently contains approximately two hundred thousand glaciers covering around ten percent of Earth's total land surface. These enormous ice masses store roughly seventy percent of the planet's fresh water and provide critical water resources for over two billion people who depend on glacier-fed rivers for drinking water, agriculture, and hydroelectric power generation.

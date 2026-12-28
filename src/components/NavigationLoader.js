@@ -1,48 +1,31 @@
-'use client';
-import { useEffect, useState } from 'react';
-import { usePathname, useSearchParams } from 'next/navigation';
+"use client";
 
+import { useEffect, useState } from "react";
+import { usePathname, useSearchParams } from "next/navigation";
+
+/** A thin bar while the next page loads. */
 export default function NavigationLoader() {
   const pathname = usePathname();
-  const searchParams = useSearchParams();
+  const search = useSearchParams();
   const [loading, setLoading] = useState(false);
-  const [progress, setProgress] = useState(0);
 
+  useEffect(() => setLoading(false), [pathname, search]);
   useEffect(() => {
-    setProgress(100);
-    const timer = setTimeout(() => {
-      setLoading(false);
-      setProgress(0);
-    }, 300);
-
-    return () => clearTimeout(timer);
-  }, [pathname, searchParams]);
-
-  useEffect(() => {
-    const handleLinkClick = (e) => {
-      const target = e.target.closest('a');
-      if (target && target.href && target.href.startsWith(window.location.origin)) {
-        const url = new URL(target.href);
-        if (url.pathname !== window.location.pathname || url.search !== window.location.search) {
-          setLoading(true);
-          setProgress(30);
-          setTimeout(() => setProgress(70), 150);
-        }
-      }
+    const onClick = (e) => {
+      if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey) return;
+      const a = e.target.closest?.("a");
+      if (!a?.href || a.target || a.hasAttribute("download")) return;
+      const url = new URL(a.href);
+      if (url.origin === window.location.origin && url.pathname + url.search !== window.location.pathname + window.location.search) setLoading(true);
     };
-
-    document.addEventListener('click', handleLinkClick);
-    return () => document.removeEventListener('click', handleLinkClick);
+    document.addEventListener("click", onClick, true);
+    return () => document.removeEventListener("click", onClick, true);
   }, []);
 
-  if (!loading && progress === 0) return null;
-
+  if (!loading) return null;
   return (
-    <div className="fixed top-0 left-0 right-0 z-[9999] pointer-events-none h-[3px] bg-transparent">
-      <div
-        className="h-full bg-gradient-to-r from-amber-400 via-amber-500 to-emerald-500 transition-all duration-300 ease-out shadow-[0_0_10px_#F59E0B]"
-        style={{ width: progress + '%' }}
-      />
+    <div className="pointer-events-none fixed inset-x-0 top-0 z-[70] h-1 bg-tint" role="progressbar" aria-label="Loading page">
+      <div className="h-full w-2/3 animate-pulse bg-amber-500" />
     </div>
   );
 }

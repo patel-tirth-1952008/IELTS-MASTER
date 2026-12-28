@@ -2,338 +2,200 @@
 @tailwind components;
 @tailwind utilities;
 
-/* ── IELTS Master · Classic Warm Academic ─────────────────── */
 :root {
-  --cream: #fcf9f2;
-  --card-border: #ebe3d5;
-  --amber: #f59e0b;
-  --amber-deep: #d97706;
-  --sky: #0284c7;
-
-  /* One type scale for the whole product — no ad-hoc font sizes. */
-  --step--1: 0.8125rem; /* 13px · meta */
-  --step-0: 0.9375rem;  /* 15px · body */
-  --step-1: 1.125rem;   /* 18px · h3 */
-  --step-2: 1.375rem;   /* 22px · h2 */
-  --step-3: 1.875rem;   /* 30px · h1 */
-  --step-4: 2.5rem;     /* 40px · hero */
+  color-scheme: light;
+  --page: 252 249 242;
+  --card: 255 255 255;
+  --tint: 246 240 228;
+  --line: 229 219 200;
+  --field: 140 128 105;
+  --ink: 24 32 46;
+  --body: 60 70 86;
+  --muted: 92 101 117;
+  --brand: 154 70 6;
+  --brand-soft: 254 240 199;
+  --good: 4 108 78;
+  --good-soft: 225 245 234;
+  --bad: 180 28 28;
+  --bad-soft: 253 232 230;
 }
 
-html {
-  scroll-behavior: smooth;
-  -webkit-text-size-adjust: 100%;
-  scroll-padding-top: 5rem; /* sticky navbar offset for #anchors */
-  overflow-x: hidden;
+html.dark {
+  color-scheme: dark;
+  --page: 17 19 23;
+  --card: 27 30 36;
+  --tint: 37 41 49;
+  --line: 58 64 75;
+  --field: 116 124 138;
+  --ink: 238 240 243;
+  --body: 199 204 212;
+  --muted: 156 163 175;
+  --brand: 251 191 36;
+  --brand-soft: 62 47 16;
+  --good: 110 214 163;
+  --good-soft: 20 52 40;
+  --bad: 252 150 145;
+  --bad-soft: 66 26 26;
 }
 
-body {
-  background-color: var(--cream);
-  color: #1e293b;
-  font-family: Inter, system-ui, -apple-system, sans-serif;
-  font-size: var(--step-0);
-  line-height: 1.6;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  text-rendering: optimizeLegibility;
-  overflow-x: hidden;
-}
-
-/* Consistent focus ring everywhere (keyboard users first). */
-:focus-visible {
-  outline: 2px solid var(--amber-deep);
-  outline-offset: 2px;
-  border-radius: 0.5rem;
-}
-
-::selection {
-  background: #fde68a;
-  color: #0f172a;
-}
-
-input,
-button,
-textarea,
-select {
-  font: inherit;
-}
-
-img,
-svg,
-video {
-  max-width: 100%;
-  height: auto;
-}
-
-@media (prefers-reduced-motion: reduce) {
+@layer base {
   html {
-    scroll-behavior: auto;
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 9rem;
+    scrollbar-color: rgb(var(--line)) transparent;
   }
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.001ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.001ms !important;
+  body {
+    @apply bg-page text-base leading-relaxed text-body antialiased;
+  }
+  h1, h2, h3, h4 {
+    text-wrap: balance;
+  }
+  :focus-visible {
+    outline: 3px solid rgb(var(--brand));
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: #f59e0b;
+    color: #0f172a;
+  }
+  input, button, textarea, select {
+    font: inherit;
+  }
+  *::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  *::-webkit-scrollbar-thumb {
+    background: rgb(var(--line));
+    border-radius: 9999px;
+    border: 2px solid transparent;
+    background-clip: content-box;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+    }
   }
 }
 
 @layer components {
-  /* ── Surfaces ───────────────────────────────────────────── */
-  .warm-card {
-    @apply rounded-2xl border border-[#EBE3D5] bg-white shadow-warm;
+  .page-wrap {
+    @apply mx-auto w-full max-w-6xl px-4 sm:px-6;
   }
-  .warm-card-hover {
-    @apply rounded-2xl border border-[#EBE3D5] bg-white shadow-warm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-warm-lg;
+  .warm-card {
+    @apply rounded-lg border border-line bg-card;
   }
 
-  /* ── Buttons ────────────────────────────────────────────── */
+  /* Buttons. One primary action per view. */
+  .btn-primary,
+  .btn-secondary {
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg px-5 py-2.5 text-center font-bold transition-colors disabled:cursor-not-allowed disabled:opacity-60;
+  }
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-[#F59E0B] px-5 py-2.5 font-bold text-slate-950 transition-colors hover:bg-[#D97706] disabled:cursor-not-allowed disabled:opacity-60;
+    @apply bg-amber-500 text-slate-950 hover:bg-amber-400;
   }
   .btn-secondary {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-[#EBE3D5] bg-white px-5 py-2.5 font-semibold text-slate-800 transition-colors hover:border-[#D97706] hover:text-slate-950 disabled:cursor-not-allowed disabled:opacity-60;
+    @apply border border-line bg-card text-ink hover:border-brand;
   }
-  .btn-ghost {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl px-3 py-2 font-semibold text-slate-600 transition-colors hover:bg-white hover:text-slate-900;
+  .btn-danger {
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg border border-bad px-5 py-2.5 font-bold text-bad transition-colors hover:bg-bad-soft disabled:opacity-60;
+  }
+  .chip {
+    @apply inline-flex min-h-[36px] items-center gap-1.5 whitespace-nowrap rounded-md border border-line bg-card px-3 py-1.5 text-sm font-semibold text-body transition-colors hover:border-brand;
+  }
+  .chip-on {
+    @apply border-amber-500 bg-amber-500 text-slate-950;
+  }
+  .link {
+    @apply font-semibold text-brand underline underline-offset-2 hover:no-underline;
   }
 
-  /* ── Inputs ─────────────────────────────────────────────── */
+  /* Forms */
   .warm-input {
-    @apply w-full rounded-xl border border-[#EBE3D5] bg-white px-4 py-2.5 text-slate-800 placeholder-slate-400 outline-none transition focus:border-amber-400 focus:ring-2 focus:ring-amber-400/30;
+    @apply w-full rounded-lg border border-field bg-card px-3.5 py-2.5 text-ink placeholder:text-muted focus:border-brand;
   }
   .warm-label {
-    @apply mb-1.5 block text-sm font-semibold text-slate-700;
+    @apply mb-1.5 block text-sm font-semibold text-ink;
   }
 
-  /* ── Badges ─────────────────────────────────────────────── */
-  .badge-yellow {
-    @apply inline-flex items-center gap-1 rounded-full border border-[#FDE68A] bg-[#FEF3C7] px-2.5 py-0.5 text-xs font-semibold text-[#B45309];
+  /* Messages */
+  .notice {
+    @apply rounded-lg bg-brand-soft px-4 py-3 text-sm text-ink;
   }
-  .badge-blue {
-    @apply inline-flex items-center gap-1 rounded-full border border-[#BAE6FD] bg-[#E0F2FE] px-2.5 py-0.5 text-xs font-semibold text-[#0369A1];
+  .notice-good {
+    @apply rounded-lg bg-good-soft px-4 py-3 text-sm text-good;
   }
-  .badge-green {
-    @apply inline-flex items-center gap-1 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-xs font-semibold text-emerald-700;
-  }
-
-  .page-wrap {
-    @apply mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8;
+  .notice-error {
+    @apply rounded-lg bg-bad-soft px-4 py-3 text-sm text-bad;
   }
 
-  /* ── Typography scale ───────────────────────────────────── */
-  /* Every heading/paragraph in the app uses these six classes so the
-     rhythm never drifts page to page. */
+  /* Test questions */
+  .question {
+    @apply min-w-0 rounded-lg border border-line bg-card p-4 sm:p-5;
+  }
+  .question-number {
+    @apply mr-1 font-bold tabular-nums text-brand;
+  }
+  .option {
+    @apply flex min-h-[44px] cursor-pointer items-center rounded-lg border border-field px-4 py-2 text-ink transition-colors hover:border-brand focus-within:outline focus-within:outline-[3px] focus-within:outline-offset-2 focus-within:outline-brand;
+  }
+  .option-on {
+    @apply border-amber-500 bg-amber-500 font-bold text-slate-950;
+  }
+
+  /* Type */
   .type-hero {
-    @apply text-[clamp(2rem,5vw,2.75rem)] font-black leading-[1.08] tracking-tight text-slate-900;
-    text-wrap: balance;
+    @apply text-[clamp(2.1rem,5.4vw,3.4rem)] font-extrabold leading-[1.08] tracking-tight text-ink;
   }
   .type-h1 {
-    @apply text-[clamp(1.6rem,3.4vw,2rem)] font-black leading-tight tracking-tight text-slate-900;
-    text-wrap: balance;
+    @apply text-[clamp(1.7rem,3.6vw,2.25rem)] font-extrabold leading-tight tracking-tight text-ink;
   }
   .type-h2 {
-    @apply text-[1.375rem] font-extrabold leading-snug tracking-tight text-slate-900;
+    @apply text-xl font-bold leading-snug text-ink sm:text-2xl;
   }
   .type-h3 {
-    @apply text-[1.0625rem] font-extrabold leading-snug tracking-tight text-slate-900;
+    @apply text-lg font-bold leading-snug text-ink;
   }
   .type-lead {
-    @apply text-[1.0625rem] leading-relaxed text-slate-600;
-  }
-  .type-body {
-    @apply text-[0.9375rem] leading-relaxed text-slate-700;
-  }
-  .type-meta {
-    @apply text-[0.8125rem] font-medium leading-relaxed text-slate-500;
-  }
-  .type-eyebrow {
-    @apply text-[0.75rem] font-bold uppercase tracking-[0.14em];
+    @apply text-lg leading-relaxed text-body;
   }
   .type-score {
-    @apply font-black tabular-nums tracking-tight text-slate-900;
+    @apply font-extrabold tabular-nums tracking-tight text-ink;
+  }
+  .prose-page > * + * {
+    @apply mt-4;
+  }
+  .prose-page > h2 {
+    @apply mt-10 text-xl font-bold text-ink sm:text-2xl;
+  }
+  .prose-page > h3 {
+    @apply mt-6 text-lg font-bold text-ink;
+  }
+  .prose-page ul {
+    @apply list-disc space-y-1.5 pl-5;
+  }
+  .prose-page ol {
+    @apply list-decimal space-y-1.5 pl-5;
+  }
+  .prose-page a:not([class]) {
+    @apply font-semibold text-brand underline underline-offset-2;
   }
 
-  /* ── Responsive horizontal scroller (mobile chip rows, tables) ── */
-  .scroll-x {
-    @apply flex snap-x snap-mandatory gap-2 overflow-x-auto pb-2;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: thin;
-  }
-  .scroll-x > * {
-    @apply snap-start;
+  /* Loading placeholder */
+  .skeleton {
+    @apply animate-pulse rounded-lg bg-tint;
   }
 }
 
-/* Hide scrollbars on decorative horizontal rows without losing scrollability. */
-.no-scrollbar {
-  scrollbar-width: none;
-  -ms-overflow-style: none;
-}
-.no-scrollbar::-webkit-scrollbar {
-  display: none;
-}
-
-/* Skeleton shimmer for loading states */
-@keyframes shimmer {
-  0% { background-position: -400px 0; }
-  100% { background-position: 400px 0; }
-}
-.skeleton {
-  background: linear-gradient(90deg, #f1ead9 25%, #faf5e9 50%, #f1ead9 75%);
-  background-size: 800px 100%;
-  animation: shimmer 1.4s infinite linear;
-}
-
-/* Optimistic-UI states: a pending element dims instead of the whole page
-   unmounting and re-mounting (that's what makes an app "blink"). */
-.is-pending {
-  opacity: 0.55;
-  transition: opacity 120ms ease-out;
-}
-@keyframes pop-in {
-  from { transform: scale(0.96); opacity: 0.4; }
-  to { transform: scale(1); opacity: 1; }
-}
-.pop-in {
-  animation: pop-in 160ms ease-out;
-}
-
-/* Defer rendering of long below-the-fold blocks (footer, FAQ) until they
-   approach the viewport — cuts first-paint work on content-heavy pages. */
-.cv-auto {
-  content-visibility: auto;
-  contain-intrinsic-size: auto 600px;
-}
-
-/* Print: tests and results should print cleanly for offline review. */
 @media print {
-  header,
-  footer,
-  .no-print {
+  .no-print, header, footer {
     display: none !important;
   }
-  body {
-    background: #fff;
-  }
 }
-
-
-/* Smooth Page Transition Animations */
-@keyframes pageFadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(3px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.page-transition-fade {
-  animation: pageFadeIn 0.2s ease-out forwards;
-}
-
-a, button {
-  touch-action: manipulation;
-  transition: opacity 0.15s ease, transform 0.1s ease;
-}
-
-a:active, button:active {
-  transform: scale(0.98);
-}
-
-/* ── Custom scrollbar (both themes) ─────────────────────────── */
-* {
-  scrollbar-width: thin;
-  scrollbar-color: #d6cdbb transparent;
-}
-*::-webkit-scrollbar {
-  width: 10px;
-  height: 10px;
-}
-*::-webkit-scrollbar-track {
-  background: transparent;
-}
-*::-webkit-scrollbar-thumb {
-  background: #d6cdbb;
-  border-radius: 9999px;
-  border: 2px solid transparent;
-  background-clip: content-box;
-}
-*::-webkit-scrollbar-thumb:hover {
-  background: #c2b79f;
-  background-clip: content-box;
-}
-
-/* ── Dark theme ─────────────────────────────────────────────── */
-/* The product ships hundreds of hard-coded light utilities, so dark mode
-   is applied by overriding the specific surface/text/border colours that
-   are actually used. Accent colours (amber, status chips) are kept. */
-html.dark {
-  color-scheme: dark;
-  scrollbar-color: #3a4150 transparent;
-}
-html.dark *::-webkit-scrollbar-thumb {
-  background: #3a4150;
-  background-clip: content-box;
-}
-html.dark *::-webkit-scrollbar-thumb:hover {
-  background: #4a5262;
-  background-clip: content-box;
-}
-
-html.dark body {
-  background-color: #0f1115;
-  color: #e8eaed;
-}
-html.dark ::selection {
-  background: #b45309;
-  color: #fff;
-}
-
-/* Page + surface backgrounds */
-html.dark .bg-\[\#FCF9F2\],
-html.dark .bg-\[\#FCF9F2\]\/90,
-html.dark .bg-\[\#FCF9F2\]\/80 { background-color: #0f1115 !important; }
-html.dark .bg-white { background-color: #1a1d24 !important; }
-html.dark .bg-slate-50 { background-color: #171a21 !important; }
-html.dark .bg-slate-100 { background-color: #22262e !important; }
-html.dark .bg-\[\#FAF6EE\] { background-color: #171a21 !important; }
-html.dark .bg-\[\#F1EAD9\],
-html.dark .bg-\[\#FDF0D5\],
-html.dark .bg-\[\#EBE3D5\] { background-color: #22262e !important; }
-html.dark .bg-\[\#FEF3C7\] { background-color: #3a2e12 !important; }
-
-/* Borders */
-html.dark .border-\[\#EBE3D5\],
-html.dark .border-\[\#F3EDE0\] { border-color: #2a2f39 !important; }
-html.dark .border-slate-100 { border-color: #22262e !important; }
-html.dark .border-slate-200 { border-color: #2a2f39 !important; }
-html.dark .divide-slate-100 > :not([hidden]) ~ :not([hidden]) { border-color: #22262e !important; }
-
-/* Text */
-html.dark .text-slate-950,
-html.dark .text-slate-900,
-html.dark .text-slate-800 { color: #e8eaed !important; }
-html.dark .text-slate-700,
-html.dark .text-slate-600 { color: #b6bbc4 !important; }
-html.dark .text-slate-500,
-html.dark .text-slate-400 { color: #8b919c !important; }
-
-/* Semantic component classes */
-html.dark .warm-card,
-html.dark .warm-card-hover { background-color: #1a1d24 !important; border-color: #2a2f39 !important; }
-html.dark .btn-secondary { background-color: #1a1d24 !important; border-color: #2a2f39 !important; color: #e8eaed !important; }
-html.dark .btn-ghost { color: #b6bbc4 !important; }
-html.dark .btn-ghost:hover { background-color: #1a1d24 !important; color: #fff !important; }
-html.dark .warm-input {
-  background-color: #14171d !important;
-  border-color: #2a2f39 !important;
-  color: #e8eaed !important;
-}
-html.dark .warm-input::placeholder { color: #6b7280 !important; }
-html.dark .warm-label { color: #c7ccd4 !important; }
-
-/* Amber brand text stays legible on dark chips */
-html.dark .text-\[\#B45309\] { color: #fbbf24 !important; }

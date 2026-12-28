@@ -1,11 +1,10 @@
-import { Mic } from 'lucide-react';
 import { pageMetadata } from '@/lib/site';
 import GuideShell, { GSection, GCard } from '@/components/GuideShell';
 
 export const metadata = pageMetadata({
-  title: 'IELTS Speaking Part 1 & Part 3 Guide: Common Questions & Band 8 Answers',
+  title: 'IELTS Speaking Part 1 and 3: Questions and Answers',
   description:
-    'How to answer IELTS Speaking Part 1 and Part 3 confidently: the structure examiners want, common topics and questions, useful phrases, and model Band 8 answers you can learn from.',
+    'How to answer IELTS Speaking Parts 1 and 3: a simple structure, common questions, useful phrases and sample answers.',
   path: '/guides/speaking-part-1-3',
   type: 'article',
 });
@@ -13,31 +12,26 @@ export const metadata = pageMetadata({
 export default function SpeakingPart13Guide() {
   return (
     <GuideShell
-      eyebrow="Speaking · Parts 1 & 3"
-      eyebrowIcon={Mic}
-      title="IELTS Speaking Part 1 & Part 3: Questions and Band 8 Answers"
-      intro="The Speaking test has three parts. Part 1 is a short interview about familiar topics; Part 3 is a deeper discussion linked to your Part 2 topic. This guide shows how to structure answers in both, with real question examples and model responses that hit Band 8."
-      backHref="/speaking"
-      backLabel="Back to Speaking Practice"
-      ctaHref="/practice/speaking"
-      ctaLabel="Practise Speaking with AI Feedback"
-      nextHref="/guides/speaking-cue-cards"
-      nextLabel="Part 2 Cue Cards Guide"
+      path="/guides/speaking-part-1-3"
+      title="IELTS Speaking Parts 1 and 3: questions and good answers"
+      intro="The Speaking test has three parts. Part 1 is a short interview about familiar topics. Part 3 is a deeper discussion linked to your Part 2 topic. This guide shows how to build an answer in both, with example questions and sample answers."
+      ctaHref="/speaking/test-1"
+      ctaLabel="Answer some questions"
     >
       <GSection title="Part 1: short, natural, extended answers">
         <p>
           Part 1 lasts 4–5 minutes. The examiner asks about familiar topics: home, work or study, hobbies, food, weather,
-          technology. The trap is answering in one word. Use the <strong>Answer → Reason → Example</strong> pattern to give
-          two or three sentences — long enough to show range, short enough to stay natural.
+          technology. The trap is answering in one word. Use the <strong>answer, reason, example</strong> pattern to give
+          two or three sentences, long enough to show range, short enough to stay natural.
         </p>
-        <GCard title="Example — “Do you enjoy cooking?”">
+        <GCard title="Example: “Do you enjoy cooking?”">
           <p>
             <em>“Not as much as I probably should, to be honest. I usually cook simple meals on weekdays because I’m short
-            on time, but at the weekend I like experimenting with new recipes — last Sunday I tried making Thai curry from
+            on time, but at the weekend I like experimenting with new recipes. Last Sunday I tried making Thai curry from
             scratch and it actually turned out really well.”</em>
           </p>
         </GCard>
-        <p className="text-sm text-slate-600">
+        <p className="text-sm text-body">
           Notice the natural fillers (<em>“to be honest”</em>), the reason (<em>“short on time”</em>) and the specific
           example. That combination is what pushes Fluency and Lexical Resource up.
         </p>
@@ -83,16 +77,15 @@ export default function SpeakingPart13Guide() {
         </p>
         <GCard title="The P-E-E-L framework">
           <p>
-            <strong>Point</strong> — state your view. <strong>Explain</strong> — give the reasoning. <strong>Example</strong>
-            — support it with a real or hypothetical case. <strong>Link</strong> — acknowledge the other side or a wider
+            <strong>Point</strong>: state your view. <strong>Explain</strong>: give the reasoning. <strong>Example</strong>: support it with a real or hypothetical case. <strong>Link</strong>: acknowledge the other side or a wider
             implication. This naturally produces a 30–45 second answer.
           </p>
         </GCard>
-        <GCard title="Example — “Do you think technology makes people less social?”">
+        <GCard title="Example: “Do you think technology makes people less social?”">
           <p>
             <em>“I’d say it’s a double-edged sword. On one hand, people do spend more time on screens than talking face to
             face, which can weaken real relationships. On the other hand, technology lets families stay in touch across
-            continents — my cousin in Canada video-calls my grandparents every week, which simply wasn’t possible before.
+            continents. My cousin in Canada video-calls my grandparents every week, which simply wasn’t possible before.
             So rather than making us less social, I think it’s changed the <em>way</em> we’re social.”</em>
           </p>
         </GCard>
@@ -113,8 +106,8 @@ export default function SpeakingPart13Guide() {
             <p>That’s an interesting question…, I’ve never really thought about it, but…, Let me think for a second.</p>
           </GCard>
         </div>
-        <p className="text-sm text-slate-600">
-          Avoid memorised, over-formal phrases — examiners are trained to spot them and they lower your score. Aim for
+        <p className="text-sm text-body">
+          Avoid memorised, over-formal phrases. Examiners are trained to spot them, and they lower your score. Aim for
           natural, spoken English, not an essay read aloud.
         </p>
       </GSection>
@@ -122,9 +115,9 @@ export default function SpeakingPart13Guide() {
       <GSection title="Three habits that cost marks">
         <GCard>
           <ul className="list-disc pl-4 space-y-1">
-            <li><strong>One-word answers</strong> — always add a reason or example.</li>
-            <li><strong>Memorised scripts</strong> — they break your fluency when the question shifts.</li>
-            <li><strong>Correcting yourself constantly</strong> — minor slips are fine; keep the flow going.</li>
+            <li><strong>One-word answers</strong>: always add a reason or example.</li>
+            <li><strong>Memorised scripts</strong>: they break your fluency when the question shifts.</li>
+            <li><strong>Correcting yourself constantly</strong>: minor slips are fine; keep the flow going.</li>
           </ul>
         </GCard>
       </GSection>

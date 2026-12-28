@@ -4,7 +4,7 @@
 const readingTest11 = {
   id: "reading-test-11",
   type: "reading",
-  title: "Academic Reading — Practice Test 11",
+  title: "Academic Reading – Practice Test 11",
   description: "3 passages · 40 questions · 60 minutes. Full-length IELTS Academic Reading simulation.",
   durationMin: 60,
   questions: 40,
@@ -13,7 +13,7 @@ const readingTest11 = {
     // PASSAGE 1
     {
       id: "passage-1",
-      title: "Passage 1 — The Rediscovery of Ancient Roman Concrete",
+      title: "Passage 1: The Rediscovery of Ancient Roman Concrete",
       content: `For nearly two thousand years, structures built by the ancient Romans have stood as a testament to one of the most remarkable engineering achievements in human history. The Pantheon in Rome, constructed around 126 AD, still boasts the world's largest unreinforced concrete dome, while harbour walls built during the reign of Emperor Augustus continue to withstand the relentless pounding of Mediterranean waves. In stark contrast, modern concrete structures typically begin showing signs of significant deterioration within fifty to one hundred years. This puzzling disparity has fascinated scientists and engineers for generations, prompting an intensive investigation into the composition and properties of Roman concrete.
 
 The breakthrough in understanding came in 2023 when a team of researchers from the Massachusetts Institute of Technology, led by Professor Admir Masic, published their landmark findings in the journal Science Advances. Using advanced electron microscopy and spectroscopic imaging techniques, the team discovered that ancient Roman concrete contains small, bright white mineral fragments called lime clasts. For decades, these clasts had been dismissed as evidence of sloppy mixing or poor-quality materials. However, Masic's team proposed a revolutionary hypothesis that these clasts were actually responsible for the concrete's extraordinary longevity.
@@ -48,7 +48,7 @@ However, significant challenges remain before Roman-inspired concrete can be wid
     // PASSAGE 2
     {
       id: "passage-2",
-      title: "Passage 2 — The Hidden Language of Trees",
+      title: "Passage 2: The Hidden Language of Trees",
       content: `For centuries, trees were viewed as solitary, silent organisms that competed fiercely with their neighbours for sunlight, water, and nutrients. This perception has undergone a radical transformation in recent decades, thanks largely to the pioneering research of Canadian forest ecologist Dr. Suzanne Simard. Her groundbreaking work has revealed that forests are, in fact, highly interconnected communities where trees communicate, cooperate, and even care for one another through an elaborate underground network.
 
 The key to this hidden communication system lies in a type of fungus known as mycorrhiza. These microscopic fungi form symbiotic relationships with tree roots, creating a vast web of fungal threads called hyphae that extend throughout the forest soil. A single teaspoon of forest soil may contain several kilometres of these threads, interconnecting the roots of multiple trees across considerable distances. Scientists have affectionately dubbed this network the Wood Wide Web, drawing a comparison with the human internet.
@@ -83,7 +83,7 @@ Despite the compelling evidence, some scientists remain cautious about anthropom
     // PASSAGE 3
     {
       id: "passage-3",
-      title: "Passage 3 — The Economics of Space Tourism",
+      title: "Passage 3: The Economics of Space Tourism",
       content: `The dream of ordinary citizens travelling to space, long confined to the realm of science fiction, has rapidly transformed into a genuine commercial reality over the past two decades. The industry known as space tourism represents one of the most ambitious entrepreneurial frontiers of the twenty-first century, with several private companies now competing to carry paying passengers beyond Earth's atmosphere. However, beneath the excitement and spectacle lies a complex economic landscape that raises serious questions about the industry's long-term viability and its broader social implications.
 
 The modern era of space tourism effectively began in 2001 when American businessman Dennis Tito paid approximately twenty million dollars to the Russian Space Agency for a seven-day stay aboard the International Space Station. Tito became the world's first self-funded space tourist, and his pioneering journey demonstrated that private individuals, with sufficient wealth, could access experiences previously reserved for professional astronauts. Over the following decade, six more wealthy adventurers followed in Tito's footsteps through similar arrangements with the Russian space programme.

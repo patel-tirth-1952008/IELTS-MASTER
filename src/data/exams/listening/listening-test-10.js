@@ -2,7 +2,7 @@
 const listeningTest10 = {
   id: "listening-test-10",
   type: "listening",
-  title: "Academic Listening — Practice Test 10",
+  title: "Academic Listening – Practice Test 10",
   description: "4 sections · 40 questions · 30 minutes. Dynamic Text-to-Speech audio reader with synced timer.",
   durationMin: 30,
   questions: 40,
@@ -11,7 +11,7 @@ const listeningTest10 = {
   sections: [
     {
       id: "section-1",
-      title: "Section 1 — Gym Membership Registration",
+      title: "Section 1: Gym Membership Registration",
       description: "Answer the questions below by typing no more than TWO words and/or a number.",
       transcript: "Good afternoon, FitZone Gym, Marcus speaking. How may I help you? Hi Marcus, I would like to sign up for a membership. Wonderful, may I take your full name please? My name is Rachel Thompson. Thank you Rachel. Which membership plan interests you? I am looking at the premium monthly package. The premium plan costs sixty-five pounds per month and includes all classes. Does that include personal training sessions? Personal training is an additional twenty pounds per session. What are your opening hours? We are open from five AM until eleven PM on weekdays. And on weekends? On weekends we open from seven AM until nine PM. Do you have swimming facilities? Yes, we have a twenty-five metre indoor heated pool. Are there any joining fees? There is a one-time registration fee of forty pounds. What identification do I need? Please bring a passport or driving licence and proof of address. How many group classes do you offer weekly? We run approximately fifty different classes every week. Is there parking available? Yes, we have free parking for all members in our underground garage. When could I start? Your membership can begin as early as tomorrow morning.",
       questions: [
@@ -29,8 +29,8 @@ const listeningTest10 = {
     },
     {
       id: "section-2",
-      title: "Section 2 — Community Library Tour",
-      description: "Answer the questions below by typing no more than THREE words.",
+      title: "Section 2: Community Library Tour",
+      description: "Answer the questions below by typing no more than THREE words and/or a number.",
       transcript: "Welcome everyone to Harbourside Community Library. I am Diana Clarke, your head librarian, and I will give you a brief introduction to our facilities. Our library was built in 1982 and completely renovated in 2019 at a cost of three million pounds. We now house over two hundred thousand books across four floors. The ground floor contains our children's section and the main reception desk. The first floor is dedicated to fiction and features comfortable reading areas. On the second floor you will find all non-fiction materials, including an extensive reference collection. The top floor houses our computer suite with forty workstations, all providing free high-speed internet access. We also have twelve private study rooms available for booking, which cost two pounds per hour for members. Our opening hours are nine AM to eight PM Monday through Friday, and ten AM to five PM on Saturdays. We are closed on Sundays. Members can borrow up to fifteen items at a time, with a standard loan period of three weeks. Late returns incur a fine of ten pence per item per day. We offer free weekly storytime sessions for children every Wednesday at four PM. Our book club meets on the first Thursday of each month at seven PM. We also host author events throughout the year, with our next guest being novelist Harriet Brown on the fifteenth of March. Membership is completely free for all local residents, and you simply need to show proof of address to register today.",
       questions: [
         { id: "l10q11", text: "The library was built in ______.", answer: "1982", explanation: "Built in 1982." },
@@ -47,8 +47,8 @@ const listeningTest10 = {
     },
     {
       id: "section-3",
-      title: "Section 3 — Marine Biology Project Discussion",
-      description: "Answer the questions below using no more than TWO words.",
+      title: "Section 3: Marine Biology Project Discussion",
+      description: "Answer the questions below using no more than TWO words and/or a number.",
       transcript: "Hello Dr Mitchell, we would like to discuss our marine biology research project. Please sit down. What have you chosen as your topic? Our project investigates coral reef degradation in tropical regions. Excellent choice. Which specific reef system are you studying? We are focusing on the Great Barrier Reef in Australia. What time frame does your research cover? We are analyzing data from the past twenty years, from 2004 to 2024. What is your main hypothesis? We believe rising ocean temperatures are the primary cause of coral bleaching events. How are you collecting your data? We are using satellite imagery and underwater survey records from marine research stations. What percentage of the reef has been affected? Scientific studies suggest approximately fifty percent of the reef has experienced significant bleaching. That is alarming. What species are you most concerned about? We are particularly worried about the staghorn coral, which is highly vulnerable. Who are your main collaborators? We are working with researchers from James Cook University in Queensland. What technology are you using for mapping? We are using advanced sonar equipment and three-dimensional imaging software. When are the field expeditions? Our two field trips are scheduled for August and November. What is your proposed solution? We will recommend expanding marine protected areas and reducing coastal pollution. When is the project due? The final report must be submitted by the twentieth of December. And the presentation? Our findings will be presented at the Ocean Conservation Summit in Sydney next February.",
       questions: [
         { id: "l10q21", text: "The project investigates coral reef ______ in tropical regions.", answer: "degradation", explanation: "Topic is coral reef degradation." },
@@ -65,8 +65,8 @@ const listeningTest10 = {
     },
     {
       id: "section-4",
-      title: "Section 4 — The History of Chocolate",
-      description: "Answer the questions below by typing ONE word only.",
+      title: "Section 4: The History of Chocolate",
+      description: "Answer the questions below by typing ONE word and/or a number.",
       transcript: "Today we will explore the fascinating history of chocolate, one of the world's most beloved foods. Chocolate originates from the cacao tree, which is native to the tropical rainforests of Central and South America. The earliest known use of cacao dates back approximately four thousand years to the ancient Olmec civilization in what is now Mexico. The Olmecs are believed to have been the first people to cultivate cacao beans and prepare them as a bitter ceremonial drink. Later, the Mayan civilization adopted and refined cacao use, considering it a sacred food of the gods. The Maya word for chocolate was xocolatl, meaning bitter water. The powerful Aztec empire further developed cacao traditions, with Emperor Montezuma reportedly drinking fifty cups of chocolate daily from golden goblets. Cacao beans were so valuable to the Aztecs that they were used as currency, with a single bean capable of buying a tomato in ancient marketplaces. European contact with chocolate began in 1519 when Spanish conquistador Hernán Cortés arrived in Mexico and encountered the Aztec drink. Cortés brought cacao beans back to Spain, where chocolate was transformed by adding sugar and spices to create a sweet beverage that quickly became popular among the Spanish nobility. For nearly a century, Spain kept chocolate as a closely guarded secret before it spread throughout Europe. By the 1650s, chocolate houses had opened in London, becoming fashionable gathering places for the wealthy elite. The industrial revolution transformed chocolate production dramatically. In 1828, Dutch chemist Coenraad van Houten invented a hydraulic press that could separate cocoa butter from cacao solids, making chocolate smoother and more affordable. The first solid chocolate bar was created in 1847 by British company Fry and Sons in Bristol. Swiss chocolatier Daniel Peter revolutionized the industry again in 1875 by inventing milk chocolate, combining chocolate with powdered milk developed by his neighbour Henri Nestlé. Today, global chocolate consumption exceeds seven million tonnes annually, with Switzerland leading per capita consumption at approximately nine kilograms per person each year.",
       questions: [
         { id: "l10q31", text: "Chocolate comes from the ______ tree.", answer: "cacao", explanation: "Chocolate comes from cacao trees." },

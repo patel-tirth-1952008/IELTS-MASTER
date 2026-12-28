@@ -1,139 +1,75 @@
-import './globals.css';
-import { Inter } from 'next/font/google';
-import Script from 'next/script';
-import { Suspense } from 'react';
-import NavigationLoader from '@/components/NavigationLoader';
-import { UserProvider } from '@/components/UserProvider';
-import Navbar from '@/components/Navbar';
-import Footer from '@/components/Footer';
-import SkipLink from '@/components/SkipLink';
-import BackToTop from '@/components/BackToTop';
-import CookieConsent from '@/components/CookieConsent';
-import { SITE } from '@/lib/site';
+import "./globals.css";
+import { Atkinson_Hyperlegible } from "next/font/google";
+import { Suspense } from "react";
+import NavigationLoader from "@/components/NavigationLoader";
+import { UserProvider } from "@/components/UserProvider";
+import { ToastProvider } from "@/components/Toast";
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
+import BackToTop from "@/components/BackToTop";
+import CookieConsent from "@/components/CookieConsent";
+import GoogleTags from "@/components/GoogleTags";
+import { SITE } from "@/lib/site";
+import { ADSENSE_CLIENT } from "@/lib/ads";
 
-const inter = Inter({ subsets: ['latin'], display: 'swap' });
+// Drawn by the Braille Institute so similar letters stay easy to tell apart,
+// which suits a site where people read for an hour at a time.
+const font = Atkinson_Hyperlegible({ subsets: ["latin"], weight: ["400", "700"], display: "swap", variable: "--font-sans" });
 
 export const metadata = {
   metadataBase: new URL(SITE.url),
-  title: {
-    default: `${SITE.name} — ${SITE.tagline}`,
-    template: `%s · ${SITE.name}`,
-  },
+  title: { default: `${SITE.name}: ${SITE.tagline}`, template: `%s | ${SITE.name}` },
   description: SITE.description,
   applicationName: SITE.name,
-  keywords: SITE.keywords,
-  authors: [{ name: SITE.name }],
-  creator: SITE.name,
-  publisher: SITE.name,
-  alternates: { canonical: '/' },
-  manifest: '/manifest.webmanifest',
+  manifest: "/manifest.webmanifest",
   icons: {
-    icon: [
-      { url: '/favicon.ico', sizes: 'any' },
-      { url: '/icon.svg', type: 'image/svg+xml' },
-    ],
-    apple: '/apple-icon.svg',
-  },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      'max-image-preview': 'large',
-      'max-snippet': -1,
-      'max-video-preview': -1,
-    },
+    icon: [{ url: "/favicon.ico", sizes: "48x48" }, { url: "/icon.svg", type: "image/svg+xml" }],
+    apple: "/apple-touch-icon.png",
   },
   openGraph: {
-    type: 'website',
+    type: "website",
     siteName: SITE.name,
-    title: `${SITE.name} — ${SITE.tagline}`,
+    title: `${SITE.name}: ${SITE.tagline}`,
     description: SITE.description,
     url: SITE.url,
     locale: SITE.locale,
-    images: [
-      {
-        url: '/og.jpg',
-        width: 1200,
-        height: 630,
-        alt: `${SITE.name} — ${SITE.tagline}`,
-      },
-    ],
+    images: [SITE.ogImage],
   },
-  twitter: {
-    card: 'summary_large_image',
-    title: `${SITE.name} — ${SITE.tagline}`,
-    description: SITE.description,
-    images: ['/og.jpg'],
-  },
-  verification: {
-    google: 'MGTNh3RLDusTlD2XXoud3mJmXTXN6typSTfEnOuxOXE',
-  },
-  other: {
-    'google-adsense-account': 'ca-pub-1383528877741193',
-  },
+  twitter: { card: "summary_large_image" },
+  verification: { google: process.env.GOOGLE_SITE_VERIFICATION || "MGTNh3RLDusTlD2XXoud3mJmXTXN6typSTfEnOuxOXE" },
+  other: { "google-adsense-account": ADSENSE_CLIENT },
 };
 
 export const viewport = {
-  themeColor: SITE.themeColor,
-  width: 'device-width',
+  themeColor: [{ media: "(prefers-color-scheme: light)", color: "#FCF9F2" }, { media: "(prefers-color-scheme: dark)", color: "#111317" }],
+  width: "device-width",
   initialScale: 1,
 };
 
-// Runs before first paint so a saved dark-mode choice never flashes light.
-const themeInitScript = `
-(function(){try{
-  var t = localStorage.getItem('ielts_theme');
-  if (t === 'dark') document.documentElement.classList.add('dark');
-}catch(e){}})();
-`;
+// Runs before first paint so the saved theme never flashes.
+const themeScript = `try{var t=localStorage.getItem("ielts_theme");if(t==="dark"||(!t&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.classList.add("dark")}catch(e){}`;
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" className={font.variable} suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
-      <body className={inter.className}>
-        <SkipLink />
-        <UserProvider>
-          <Suspense fallback={null}>
-            <NavigationLoader />
-          </Suspense>
-          <div className="flex min-h-screen flex-col bg-[#FCF9F2] dark:bg-[#0f1115]">
+      <body className="flex min-h-screen flex-col font-sans">
+        <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:rounded-lg focus:bg-card focus:px-4 focus:py-3 focus:font-bold focus:text-ink">
+          Skip to content
+        </a>
+        <ToastProvider>
+          <UserProvider>
+            <Suspense fallback={null}><NavigationLoader /></Suspense>
             <Navbar />
-            <div id="main-content" tabIndex={-1} className="page-transition-fade flex-1 outline-none">
-              {children}
-            </div>
+            <main id="main" tabIndex={-1} className="flex-1 outline-none">{children}</main>
             <Footer />
-          </div>
-          <BackToTop />
-          <CookieConsent />
-        </UserProvider>
-
-        {/* Google AdSense */}
-        <Script
-          id="adsbygoogle-init"
-          async
-          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1383528877741193"
-          crossOrigin="anonymous"
-          strategy="afterInteractive"
-        />
-
-        {/* Google Analytics 4 */}
-        <Script
-          src="https://www.googletagmanager.com/gtag/js?id=G-EBVQCSVX20"
-          strategy="afterInteractive"
-        />
-        <Script id="google-analytics" strategy="afterInteractive">
-          {`
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
-            gtag('config', 'G-EBVQCSVX20', { anonymize_ip: true });
-          `}
-        </Script>
+            <BackToTop />
+            <CookieConsent />
+            <GoogleTags />
+          </UserProvider>
+        </ToastProvider>
       </body>
     </html>
   );

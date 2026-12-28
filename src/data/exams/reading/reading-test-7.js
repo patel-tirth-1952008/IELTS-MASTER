@@ -7,7 +7,7 @@
 const readingTest7 = {
   id: "reading-test-7",
   type: "reading",
-  title: "Academic Reading — Practice Test 7",
+  title: "Academic Reading – Practice Test 7",
   description:
     "3 passages · 40 questions · 60 minutes. Complete Academic format: Mycorrhizal fungi networks, library evolution, and memory science.",
   durationMin: 60,
@@ -15,7 +15,7 @@ const readingTest7 = {
   difficulty: "Hard",
   passages: [
     // ============================================================
-    // PASSAGE 1 — The Secret Life of Fungi (Q1 - Q13)
+    // PASSAGE 1 – The Secret Life of Fungi (Q1 - Q13)
     // ============================================================
     {
       id: "p1",
@@ -33,11 +33,11 @@ Beyond ecological significance, fungi play critical roles in human industries an
 Despite their enormous importance, fungi remain understudied compared to plants and animals. Scientists estimate that only about 150,000 of the planet's five million fungal species have been formally described and catalogued. Climate change, deforestation, and intensive agricultural practices are now threatening these vital underground networks faster than researchers can document them. Preserving fungal biodiversity is increasingly recognised as being as critical to planetary health as protecting rainforests and coral reefs.`,
 
       questions: [
-        // Q1-5 — Sentence Completion (ONE WORD ONLY)
+        // Q1-5 – Sentence Completion (ONE WORD ONLY)
         {
           id: "r7q1",
           kind: "sentence-completion",
-          text: "Q1. The vast fungal underground network has been nicknamed the wood wide ______.",
+          text: "The vast fungal underground network has been nicknamed the wood wide ______.",
           hint: "ONE WORD ONLY",
           answer: ["web"],
           explanation: "Paragraph 1 states scientists call it the 'wood wide web'.",
@@ -45,7 +45,7 @@ Despite their enormous importance, fungi remain understudied compared to plants 
         {
           id: "r7q2",
           kind: "sentence-completion",
-          text: "Q2. The microscopic fungal threads spreading through soil are called ______.",
+          text: "The microscopic fungal threads spreading through soil are called ______.",
           hint: "ONE WORD ONLY",
           answer: ["mycelium"],
           explanation: "Paragraph 1 refers to microscopic fungal threads called mycelium.",
@@ -53,7 +53,7 @@ Despite their enormous importance, fungi remain understudied compared to plants 
         {
           id: "r7q3",
           kind: "sentence-completion",
-          text: "Q3. In exchange for nutrients, trees provide fungi with ______ made via photosynthesis.",
+          text: "In exchange for nutrients, trees provide fungi with ______ made via photosynthesis.",
           hint: "ONE WORD ONLY",
           answer: ["sugars"],
           explanation: "Paragraph 2 states trees supply fungi with sugars produced through photosynthesis.",
@@ -61,7 +61,7 @@ Despite their enormous importance, fungi remain understudied compared to plants 
         {
           id: "r7q4",
           kind: "sentence-completion",
-          text: "Q4. Suzanne Simard used radioactive ______ isotopes to track resource transfers between trees.",
+          text: "Suzanne Simard used radioactive ______ isotopes to track resource transfers between trees.",
           hint: "ONE WORD ONLY",
           answer: ["carbon"],
           explanation: "Paragraph 3 mentions using radioactive carbon isotopes as tracers.",
@@ -69,17 +69,17 @@ Despite their enormous importance, fungi remain understudied compared to plants 
         {
           id: "r7q5",
           kind: "sentence-completion",
-          text: "Q5. When attacked by pests, trees release warning ______ via the fungal network.",
+          text: "When attacked by pests, trees release warning ______ via the fungal network.",
           hint: "ONE WORD ONLY",
           answer: ["chemicals"],
           explanation: "Paragraph 4 describes trees releasing warning chemicals through the mycorrhizal network.",
         },
 
-        // Q6-9 — True / False / Not Given
+        // Q6-9 – True / False / Not Given
         {
           id: "r7q6",
           kind: "tfng",
-          text: "Q6. Mycorrhizal symbiosis began only a few million years ago.",
+          text: "Mycorrhizal symbiosis began only a few million years ago.",
           answer: "False",
           options: ["True", "False", "Not Given"],
           explanation: "Paragraph 2 states the relationship dates back approximately 450 million years.",
@@ -87,7 +87,7 @@ Despite their enormous importance, fungi remain understudied compared to plants 
         {
           id: "r7q7",
           kind: "tfng",
-          text: "Q7. Mother trees distribute nutrients equally among all nearby young trees.",
+          text: "Mother trees distribute nutrients equally among all nearby young trees.",
           answer: "False",
           options: ["True", "False", "Not Given"],
           explanation: "Paragraph 3 states mother trees preferentially nourish their own offspring over unrelated seedlings.",
@@ -95,7 +95,7 @@ Despite their enormous importance, fungi remain understudied compared to plants 
         {
           id: "r7q8",
           kind: "tfng",
-          text: "Q8. Suzanne Simard currently works at a research institute in Europe.",
+          text: "Suzanne Simard currently works at a research institute in Europe.",
           answer: "Not Given",
           options: ["True", "False", "Not Given"],
           explanation: "The text identifies Simard as Canadian but does not mention her current workplace.",
@@ -103,17 +103,17 @@ Despite their enormous importance, fungi remain understudied compared to plants 
         {
           id: "r7q9",
           kind: "tfng",
-          text: "Q9. Most fungal species on Earth have been scientifically described.",
+          text: "Most fungal species on Earth have been scientifically described.",
           answer: "False",
           options: ["True", "False", "Not Given"],
           explanation: "Paragraph 6 states only 150,000 of 5 million fungal species have been catalogued.",
         },
 
-        // Q10-13 — Short Answer
+        // Q10-13 – Short Answer
         {
           id: "r7q10",
           kind: "short-answer",
-          text: "Q10. How many miles of fungal filaments can one teaspoon of forest soil contain?",
+          text: "How many miles of fungal filaments can one teaspoon of forest soil contain?",
           hint: "NO MORE THAN THREE WORDS AND/OR A NUMBER",
           answer: ["seven miles", "7 miles", "over seven miles"],
           explanation: "Paragraph 1 states a teaspoon can contain over seven miles of fungal filaments.",
@@ -121,7 +121,7 @@ Despite their enormous importance, fungi remain understudied compared to plants 
         {
           id: "r7q11",
           kind: "short-answer",
-          text: "Q11. Who discovered penicillin from Penicillium mould?",
+          text: "Who discovered penicillin from Penicillium mould?",
           hint: "NO MORE THAN THREE WORDS",
           answer: ["Alexander Fleming", "Fleming"],
           explanation: "Paragraph 5 states penicillin was discovered by Alexander Fleming.",
@@ -129,7 +129,7 @@ Despite their enormous importance, fungi remain understudied compared to plants 
         {
           id: "r7q12",
           kind: "short-answer",
-          text: "Q12. What percentage of pharmaceutical drugs are derived from fungal compounds?",
+          text: "What percentage of pharmaceutical drugs are derived from fungal compounds?",
           hint: "NO MORE THAN THREE WORDS AND/OR A NUMBER",
           answer: ["40 percent", "40%", "about 40%"],
           explanation: "Paragraph 5 states approximately 40 percent of pharmaceutical drugs come from fungi.",
@@ -137,7 +137,7 @@ Despite their enormous importance, fungi remain understudied compared to plants 
         {
           id: "r7q13",
           kind: "short-answer",
-          text: "Q13. For how many years have yeasts been used in fermentation?",
+          text: "For how many years have yeasts been used in fermentation?",
           hint: "NO MORE THAN THREE WORDS AND/OR A NUMBER",
           answer: ["nine thousand years", "9000 years", "over 9000 years"],
           explanation: "Paragraph 5 states yeasts have been fermenting for over nine thousand years.",
@@ -146,7 +146,7 @@ Despite their enormous importance, fungi remain understudied compared to plants 
     },
 
     // ============================================================
-    // PASSAGE 2 — The Evolution of Public Libraries (Q14 - Q26)
+    // PASSAGE 2 – The Evolution of Public Libraries (Q14 - Q26)
     // ============================================================
     {
       id: "p2",
@@ -183,11 +183,11 @@ Despite their enormous importance, fungi remain understudied compared to plants 
       ],
 
       questions: [
-        // Q14-18 — Paragraph Matching (A-G)
+        // Q14-18 – Paragraph Matching (A-G)
         {
           id: "r7q14",
           kind: "paragraph-match",
-          text: "Q14. The role of a wealthy industrialist in funding library construction worldwide.",
+          text: "The role of a wealthy industrialist in funding library construction worldwide.",
           options: [
             { label: "A", text: "Ancient Ebla archives" },
             { label: "B", text: "Library of Alexandria" },
@@ -203,7 +203,7 @@ Despite their enormous importance, fungi remain understudied compared to plants 
         {
           id: "r7q15",
           kind: "paragraph-match",
-          text: "Q15. A description of how libraries have adapted to compete with modern internet services.",
+          text: "A description of how libraries have adapted to compete with modern internet services.",
           options: [
             { label: "A", text: "Ancient Ebla archives" },
             { label: "B", text: "Library of Alexandria" },
@@ -219,7 +219,7 @@ Despite their enormous importance, fungi remain understudied compared to plants 
         {
           id: "r7q16",
           kind: "paragraph-match",
-          text: "Q16. Reference to a famous ancient library whose destruction remains unexplained.",
+          text: "Reference to a famous ancient library whose destruction remains unexplained.",
           options: [
             { label: "A", text: "Ancient Ebla archives" },
             { label: "B", text: "Library of Alexandria" },
@@ -235,7 +235,7 @@ Despite their enormous importance, fungi remain understudied compared to plants 
         {
           id: "r7q17",
           kind: "paragraph-match",
-          text: "Q17. Examples of books being secured against theft in religious institutions.",
+          text: "Examples of books being secured against theft in religious institutions.",
           options: [
             { label: "A", text: "Ancient Ebla archives" },
             { label: "B", text: "Library of Alexandria" },
@@ -251,7 +251,7 @@ Despite their enormous importance, fungi remain understudied compared to plants 
         {
           id: "r7q18",
           kind: "paragraph-match",
-          text: "Q18. The development of a formal classification system for organizing books.",
+          text: "The development of a formal classification system for organizing books.",
           options: [
             { label: "A", text: "Ancient Ebla archives" },
             { label: "B", text: "Library of Alexandria" },
@@ -265,11 +265,11 @@ Despite their enormous importance, fungi remain understudied compared to plants 
           explanation: "Paragraph F describes the Dewey Decimal Classification created in 1876.",
         },
 
-        // Q19-22 — Sentence Completion (NO MORE THAN TWO WORDS)
+        // Q19-22 – Sentence Completion (NO MORE THAN TWO WORDS)
         {
           id: "r7q19",
           kind: "sentence-completion",
-          text: "Q19. The earliest known library at Ebla contained over 1,800 ______.",
+          text: "The earliest known library at Ebla contained over 1,800 ______.",
           hint: "NO MORE THAN TWO WORDS",
           answer: ["clay tablets"],
           explanation: "Paragraph A mentions 1,800 clay tablets at Ebla.",
@@ -277,7 +277,7 @@ Despite their enormous importance, fungi remain understudied compared to plants 
         {
           id: "r7q20",
           kind: "sentence-completion",
-          text: "Q20. Medieval monks produced manuscripts in dedicated writing rooms called ______.",
+          text: "Medieval monks produced manuscripts in dedicated writing rooms called ______.",
           hint: "NO MORE THAN TWO WORDS",
           answer: ["scriptoria"],
           explanation: "Paragraph C refers to writing rooms called scriptoria.",
@@ -285,7 +285,7 @@ Despite their enormous importance, fungi remain understudied compared to plants 
         {
           id: "r7q21",
           kind: "sentence-completion",
-          text: "Q21. The 1850 UK ______ Act authorized free local lending libraries.",
+          text: "The 1850 UK ______ Act authorized free local lending libraries.",
           hint: "NO MORE THAN TWO WORDS",
           answer: ["Public Libraries"],
           explanation: "Paragraph E references the Public Libraries Act of 1850.",
@@ -293,17 +293,17 @@ Despite their enormous importance, fungi remain understudied compared to plants 
         {
           id: "r7q22",
           kind: "sentence-completion",
-          text: "Q22. Modern libraries now offer ______ workshops to help users navigate online tools.",
+          text: "Modern libraries now offer ______ workshops to help users navigate online tools.",
           hint: "NO MORE THAN TWO WORDS",
           answer: ["digital literacy"],
           explanation: "Paragraph G mentions digital literacy workshops.",
         },
 
-        // Q23-26 — Short Answer
+        // Q23-26 – Short Answer
         {
           id: "r7q23",
           kind: "short-answer",
-          text: "Q23. How many papyrus scrolls did Alexandria house at its peak?",
+          text: "How many papyrus scrolls did Alexandria house at its peak?",
           hint: "NO MORE THAN THREE WORDS AND/OR A NUMBER",
           answer: ["400,000 to 700,000", "400000 to 700000"],
           explanation: "Paragraph B states Alexandria housed between 400,000 and 700,000 scrolls.",
@@ -311,7 +311,7 @@ Despite their enormous importance, fungi remain understudied compared to plants 
         {
           id: "r7q24",
           kind: "short-answer",
-          text: "Q24. How many animal skins were needed to produce parchment for one illuminated Bible?",
+          text: "How many animal skins were needed to produce parchment for one illuminated Bible?",
           hint: "NO MORE THAN THREE WORDS AND/OR A NUMBER",
           answer: ["over 200", "200 animals", "more than 200"],
           explanation: "Paragraph C states Bible production required more than 200 animal skins.",
@@ -319,7 +319,7 @@ Despite their enormous importance, fungi remain understudied compared to plants 
         {
           id: "r7q25",
           kind: "short-answer",
-          text: "Q25. By what year had European printers produced 20 million printed books?",
+          text: "By what year had European printers produced 20 million printed books?",
           hint: "ONE WORD OR NUMBER",
           answer: ["1500"],
           explanation: "Paragraph D states 20 million books were produced by 1500.",
@@ -327,7 +327,7 @@ Despite their enormous importance, fungi remain understudied compared to plants 
         {
           id: "r7q26",
           kind: "short-answer",
-          text: "Q26. How many libraries did Andrew Carnegie fund worldwide?",
+          text: "How many libraries did Andrew Carnegie fund worldwide?",
           hint: "NO MORE THAN THREE WORDS AND/OR A NUMBER",
           answer: ["2509", "2,509", "2509 libraries"],
           explanation: "Paragraph E states Carnegie funded 2,509 public libraries.",
@@ -336,7 +336,7 @@ Despite their enormous importance, fungi remain understudied compared to plants 
     },
 
     // ============================================================
-    // PASSAGE 3 — The Science of Human Memory (Q27 - Q40)
+    // PASSAGE 3 – The Science of Human Memory (Q27 - Q40)
     // ============================================================
     {
       id: "p3",
@@ -368,11 +368,11 @@ Promising recent research suggests that memory consolidation occurs primarily du
       ],
 
       questions: [
-        // Q27-30 — Multiple Choice
+        // Q27-30 – Multiple Choice
         {
           id: "r7q27",
           kind: "mcq",
-          text: "Q27. What does modern neuroscience reveal about human memory?",
+          text: "What does modern neuroscience reveal about human memory?",
           answer: "C",
           options: [
             { label: "A", text: "It operates like a wax tablet recording experiences." },
@@ -385,7 +385,7 @@ Promising recent research suggests that memory consolidation occurs primarily du
         {
           id: "r7q28",
           kind: "mcq",
-          text: "Q28. According to the Atkinson-Shiffrin model, short-term memory can hold approximately:",
+          text: "According to the Atkinson-Shiffrin model, short-term memory can hold approximately:",
           answer: "B",
           options: [
             { label: "A", text: "three items for 10 seconds." },
@@ -398,7 +398,7 @@ Promising recent research suggests that memory consolidation occurs primarily du
         {
           id: "r7q29",
           kind: "mcq",
-          text: "Q29. What did Elizabeth Loftus's 'smashed vs contacted' study demonstrate?",
+          text: "What did Elizabeth Loftus's 'smashed vs contacted' study demonstrate?",
           answer: "D",
           options: [
             { label: "A", text: "Eyewitnesses always provide accurate testimony." },
@@ -411,7 +411,7 @@ Promising recent research suggests that memory consolidation occurs primarily du
         {
           id: "r7q30",
           kind: "mcq",
-          text: "Q30. The case of Henry Molaison (H.M.) proved that:",
+          text: "The case of Henry Molaison (H.M.) proved that:",
           answer: "A",
           options: [
             { label: "A", text: "different memory types depend on distinct brain structures." },
@@ -422,48 +422,48 @@ Promising recent research suggests that memory consolidation occurs primarily du
           explanation: "Paragraph 7 shows H.M. retained procedural and childhood memories but could not form new ones.",
         },
 
-        // Q31-35 — Summary Completion with Word Bank
+        // Q31-35 – Summary Completion with Word Bank
         {
           id: "r7q31",
           kind: "summary-wordbank",
-          text: "Q31. Memory summary: The phonological loop in working memory processes ______ information.",
+          text: "Memory summary: The phonological loop in working memory processes ______ information.",
           answer: "G",
           explanation: "Paragraph 3 states the phonological loop processes verbal information (G: verbal).",
         },
         {
           id: "r7q32",
           kind: "summary-wordbank",
-          text: "Q32. The visuospatial sketchpad handles ______ and spatial data.",
+          text: "The visuospatial sketchpad handles ______ and spatial data.",
           answer: "F",
           explanation: "Paragraph 3 says the sketchpad handles visual and spatial data (F: visual).",
         },
         {
           id: "r7q33",
           kind: "summary-wordbank",
-          text: "Q33. Unconscious skills like cycling fall under ______ memory.",
+          text: "Unconscious skills like cycling fall under ______ memory.",
           answer: "D",
           explanation: "Paragraph 4 refers to procedural memory for unconscious skills (D: procedural).",
         },
         {
           id: "r7q34",
           kind: "summary-wordbank",
-          text: "Q34. Loftus's research proves that human memory is fundamentally ______.",
+          text: "Loftus's research proves that human memory is fundamentally ______.",
           answer: "A",
           explanation: "Paragraph 5 shows memory is highly unreliable (A: unreliable).",
         },
         {
           id: "r7q35",
           kind: "summary-wordbank",
-          text: "Q35. Memory consolidation happens mainly during ______.",
+          text: "Memory consolidation happens mainly during ______.",
           answer: "E",
           explanation: "Paragraph 8 states memory consolidation occurs during sleep (E: sleep).",
         },
 
-        // Q36-40 — Person Matching
+        // Q36-40 – Person Matching
         {
           id: "r7q36",
           kind: "person-match",
-          text: "Q36. Proposed the three-store model distinguishing sensory, short-term, and long-term memory.",
+          text: "Proposed the three-store model distinguishing sensory, short-term, and long-term memory.",
           options: [
             { label: "A", text: "Atkinson and Shiffrin" },
             { label: "B", text: "Alan Baddeley" },
@@ -477,7 +477,7 @@ Promising recent research suggests that memory consolidation occurs primarily du
         {
           id: "r7q37",
           kind: "person-match",
-          text: "Q37. Refined short-term memory into a working memory system with multiple components.",
+          text: "Refined short-term memory into a working memory system with multiple components.",
           options: [
             { label: "A", text: "Atkinson and Shiffrin" },
             { label: "B", text: "Alan Baddeley" },
@@ -491,7 +491,7 @@ Promising recent research suggests that memory consolidation occurs primarily du
         {
           id: "r7q38",
           kind: "person-match",
-          text: "Q38. Distinguished between episodic memory for personal events and semantic memory for facts.",
+          text: "Distinguished between episodic memory for personal events and semantic memory for facts.",
           options: [
             { label: "A", text: "Atkinson and Shiffrin" },
             { label: "B", text: "Alan Baddeley" },
@@ -505,7 +505,7 @@ Promising recent research suggests that memory consolidation occurs primarily du
         {
           id: "r7q39",
           kind: "person-match",
-          text: "Q39. Showed that completely fictional childhood memories could be successfully implanted.",
+          text: "Showed that completely fictional childhood memories could be successfully implanted.",
           options: [
             { label: "A", text: "Atkinson and Shiffrin" },
             { label: "B", text: "Alan Baddeley" },
@@ -519,7 +519,7 @@ Promising recent research suggests that memory consolidation occurs primarily du
         {
           id: "r7q40",
           kind: "person-match",
-          text: "Q40. Demonstrated that sleep deprivation causes a 40 percent reduction in memory formation.",
+          text: "Demonstrated that sleep deprivation causes a 40 percent reduction in memory formation.",
           options: [
             { label: "A", text: "Atkinson and Shiffrin" },
             { label: "B", text: "Alan Baddeley" },

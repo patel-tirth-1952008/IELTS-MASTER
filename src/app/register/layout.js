@@ -1,13 +1,10 @@
 import { pageMetadata } from "@/lib/site";
 
-// Segment-level metadata: this route's page is a client component, so the
-// unique title/description/canonical live here (still server-rendered).
 export const metadata = pageMetadata({
-  title: "Create your free account",
-  description:
-    "Create a free IELTS Master account: AI band scores, full practice tests, vocabulary and a personalised study plan. No credit card needed.",
+  title: "Create a Free Account",
+  description: "Create a free IELTS Master account to save scores and get AI feedback on writing and speaking.",
   path: "/register",
-  noindex: false,
+  noindex: true,
 });
 
 export default function Layout({ children }) {

@@ -1,26 +1,29 @@
 /** @type {import('tailwindcss').Config} */
+// Colours are roles, not shades. Each one is a CSS variable with a light and a
+// dark value in globals.css, so components never need a dark: variant.
+const role = (name) => `rgb(var(--${name}) / <alpha-value>)`;
+
 module.exports = {
-  darkMode: 'class',
-  content: [
-    "./src/pages/**/*.{js,jsx}",
-    "./src/components/**/*.{js,jsx}",
-    "./src/app/**/*.{js,jsx}",
-  ],
+  darkMode: "class",
+  content: ["./src/**/*.{js,jsx}"],
   theme: {
     extend: {
-      fontFamily: {
-        sans: ["Inter", "system-ui", "sans-serif"],
-      },
+      fontFamily: { sans: ["var(--font-sans)", "system-ui", "sans-serif"] },
       colors: {
-        cream: "#FCF9F2",
-        cardborder: "#EBE3D5",
-        amberbrand: "#F59E0B",
-        amberdeep: "#D97706",
-        skybrand: "#0284C7",
-      },
-      boxShadow: {
-        warm: "0 4px 24px -6px rgba(180, 140, 60, 0.15), 0 2px 8px -2px rgba(60, 40, 10, 0.06)",
-        "warm-lg": "0 12px 40px -10px rgba(180, 140, 60, 0.22), 0 4px 12px -4px rgba(60, 40, 10, 0.08)",
+        page: role("page"),
+        card: role("card"),
+        tint: role("tint"),
+        line: role("line"),
+        field: role("field"),
+        ink: role("ink"),
+        body: role("body"),
+        muted: role("muted"),
+        brand: role("brand"),
+        "brand-soft": role("brand-soft"),
+        good: role("good"),
+        "good-soft": role("good-soft"),
+        bad: role("bad"),
+        "bad-soft": role("bad-soft"),
       },
     },
   },

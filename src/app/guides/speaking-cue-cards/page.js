@@ -1,98 +1,55 @@
-import Link from 'next/link';
-import { ArrowLeft, Mic, Sparkles, CheckCircle2, Clock, BookOpen, Volume2 } from 'lucide-react';
-import AdBanner from '@/components/AdBanner';
-import { pageMetadata } from '@/lib/site';
+import GuideShell, { GSection } from "@/components/GuideShell";
+import { pageMetadata } from "@/lib/site";
 
 export const metadata = pageMetadata({
-  title: 'IELTS Speaking Cue Cards: Part 2 Practice & Model Answers',
-  description:
-    'Practise IELTS Speaking Part 2 with cue cards, a proven 2-minute answer framework, useful phrases and model answers to build fluency and confidence.',
-  path: '/guides/speaking-cue-cards',
-  type: 'article',
+  title: "IELTS Speaking Part 2: Cue Card Guide and Sample",
+  description: "How to use your one minute, what to say for two, and a full sample answer to an IELTS Speaking Part 2 cue card, with notes on why it works.",
+  path: "/guides/speaking-cue-cards",
+  type: "article",
 });
 
-export default function SpeakingCueCardsGuide() {
+export default function CueCardGuide() {
   return (
-    <div className="min-h-screen bg-[#FCF9F2] py-12 px-4 sm:px-6 text-slate-800">
-      <div className="max-w-4xl mx-auto space-y-8 bg-white p-8 md:p-12 rounded-3xl border border-[#EBE3D5] shadow-sm">
-        <Link href="/speaking" className="inline-flex items-center gap-2 text-sm font-bold text-amber-600 hover:text-amber-700">
-          <ArrowLeft size={16} /> Back to Speaking Practice
-        </Link>
-        
-        <div className="space-y-4">
-          <div className="inline-flex items-center gap-2 px-3 py-1 bg-amber-100 text-amber-800 rounded-full text-xs font-bold uppercase">
-            <Mic size={14} className="text-amber-600" /> IELTS Speaking Part 2 Mastery
-          </div>
-          <h1 className="text-3xl md:text-5xl font-extrabold text-slate-900 tracking-tight">How to Score Band 8.0+ on Speaking Cue Cards</h1>
-          <p className="text-lg text-slate-600 leading-relaxed">
-            IELTS Speaking Part 2 requires you to talk continuously for 2 minutes on a given topic after 1 minute of note-taking preparation. Master the structured PPF method and fluency strategies to excel.
-          </p>
+    <GuideShell path="/guides/speaking-cue-cards" title="IELTS Speaking Part 2: how to talk for two minutes" intro="You get a card, a pencil, one minute to think and up to two minutes to speak. Most people do not run out of English. They run out of things to say." ctaHref="/speaking/test-1" ctaLabel="Try a cue card">
+      <GSection title="Use the one minute well">
+        <p>Write words, not sentences. You cannot read and speak naturally at the same time. Five or six words are enough.</p>
+        <p>Pick the first real memory that fits, even if it is boring. True stories come with details, and details fill two minutes. If you have nothing, change a real story to fit the card. The examiner marks your English, not your life.</p>
+      </GSection>
+      <GSection title="A simple path through the story">
+        <ol>
+          <li><strong>Set the scene.</strong> Who, where and when. Two or three sentences.</li>
+          <li><strong>Tell what happened.</strong> Use different past tenses: &quot;I was waiting&quot;, &quot;it had already started&quot;, &quot;then I saw&quot;.</li>
+          <li><strong>Slow down for one moment.</strong> What did you see, hear or say? This is where good vocabulary appears by itself.</li>
+          <li><strong>Say why it mattered.</strong> How did you feel then, and what do you think about it now?</li>
+        </ol>
+        <p>The points on the card are there to help. You do not have to cover them in order, but answer the last line, which usually begins with &quot;and explain&quot;.</p>
+      </GSection>
+      <GSection title="A sample answer">
+        <p><strong>Card:</strong> Describe a time you helped someone. You should say who you helped, how you helped, why they needed help, and explain how you felt about it.</p>
+        <p><strong>Notes:</strong> neighbour, phone, photos, 2 hours, tea, grandson, call</p>
+        <div className="warm-card prose-page p-5 sm:p-6">
+          <p>I&apos;d like to talk about a time I helped my neighbour, a retired teacher who lives alone on the floor below us. It was about a year ago, during the holidays, when I had a bit of free time.</p>
+          <p>She knocked on our door one evening, and she looked quite upset. Her old phone had stopped working, her son had posted her a new one, and she couldn&apos;t find any of her photos. There were pictures of her grandson on that phone, and she thought they had gone for good.</p>
+          <p>So I went down and had a look. To be honest, I thought it would take ten minutes, but it took nearly two hours, because she had forgotten her password and we had to recover it first. While we were waiting, she made tea and told me stories about her school, which was actually the nicest part. Then suddenly all the photos started to appear, one after another, and she just went silent. After that I showed her how to make a video call, and she rang her grandson straight away.</p>
+          <p>How did I feel? Well, proud, I suppose, but also a little guilty. For me it was a small job, and she had been worrying about it for days without asking. Since then I&apos;ve tried to check on her every week or so. She&apos;s got quite good at video calls now. In fact, she calls me when my phone doesn&apos;t work.</p>
         </div>
-
-        <div className="my-6">
-          <AdBanner />
-        </div>
-
-        <div className="space-y-6 pt-4 border-t border-slate-100">
-          <h2 className="text-2xl font-bold text-slate-900">The 1-Minute Note-Taking Framework</h2>
-          <p className="text-sm text-slate-600 leading-relaxed">
-            Never attempt to write full sentences during your 1-minute preparation window. Instead, jot down 4 to 6 key bullet points covering:
-          </p>
-          <div className="grid md:grid-cols-2 gap-4">
-            <div className="p-4 rounded-2xl bg-[#FAF6EE] border border-[#EBE3D5] space-y-2">
-              <p className="font-bold text-slate-900 text-sm">1. Context & Setup (Who, Where, When)</p>
-              <p className="text-xs text-slate-600 leading-relaxed">
-                Establish the scene clearly with descriptive adjectives and temporal connectors (e.g. <em>&quot;This happened roughly three years ago during my undergraduate freshman semester...&quot;</em>).
-              </p>
-            </div>
-            <div className="p-4 rounded-2xl bg-[#FAF6EE] border border-[#EBE3D5] space-y-2">
-              <p className="font-bold text-slate-900 text-sm">2. Core Narrative (What Happened)</p>
-              <p className="text-xs text-slate-600 leading-relaxed">
-                Describe the main sequence of events using varied past tenses: past continuous, past perfect, and modal verbs of speculation (e.g. <em>&quot;I had been anticipating this event for months...&quot;</em>).
-              </p>
-            </div>
-            <div className="p-4 rounded-2xl bg-[#FAF6EE] border border-[#EBE3D5] space-y-2">
-              <p className="font-bold text-slate-900 text-sm">3. Personal Reflection (How You Felt)</p>
-              <p className="text-xs text-slate-600 leading-relaxed">
-                Incorporate emotional and evaluative vocabulary (e.g. <em>&quot;I felt an overwhelming sense of accomplishment,&quot; &quot;It completely exceeded my expectations&quot;</em>).
-              </p>
-            </div>
-            <div className="p-4 rounded-2xl bg-[#FAF6EE] border border-[#EBE3D5] space-y-2">
-              <p className="font-bold text-slate-900 text-sm">4. Future Impact (Why It Matters Today)</p>
-              <p className="text-xs text-slate-600 leading-relaxed">
-                Conclude by linking the experience to your present outlook or future ambitions to ensure you speak for the full 2 minutes without awkward pauses.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <div className="space-y-4 pt-6 border-t border-slate-100">
-          <h3 className="text-xl font-bold text-slate-900">Band 8.0 Idiomatic Expressions for Cue Cards</h3>
-          <div className="grid sm:grid-cols-3 gap-3 text-xs">
-            <div className="p-3 rounded-xl bg-amber-50 border border-amber-200">
-              <p className="font-bold text-slate-900">&quot;Once in a blue moon&quot;</p>
-              <p className="text-slate-600 mt-1">To describe rare or unusual events.</p>
-            </div>
-            <div className="p-3 rounded-xl bg-amber-50 border border-amber-200">
-              <p className="font-bold text-slate-900">&quot;Over the moon&quot;</p>
-              <p className="text-slate-600 mt-1">To describe intense happiness or satisfaction.</p>
-            </div>
-            <div className="p-3 rounded-xl bg-amber-50 border border-amber-200">
-              <p className="font-bold text-slate-900">&quot;A blessing in disguise&quot;</p>
-              <p className="text-slate-600 mt-1">To describe an initially negative event with positive outcomes.</p>
-            </div>
-          </div>
-        </div>
-
-        <div className="pt-6 flex justify-between items-center border-t border-slate-100">
-          <Link href="/speaking" className="px-5 py-2.5 bg-amber-500 hover:bg-amber-600 text-slate-900 font-bold rounded-xl text-sm transition-all">
-            Practice Real Cue Cards Now →
-          </Link>
-          <Link href="/guides/writing-task-2" className="text-sm font-semibold text-slate-600 hover:text-slate-900">
-            Writing Task 2 Guide →
-          </Link>
-        </div>
-      </div>
-    </div>
+      </GSection>
+      <GSection title="Why it works">
+        <ul>
+          <li>It is a small, ordinary story, so the details are easy to find.</li>
+          <li>The tenses change for a reason: &quot;had stopped&quot;, &quot;were waiting&quot;, &quot;I&apos;ve tried&quot;.</li>
+          <li>Phrases such as &quot;to be honest&quot; and &quot;I suppose&quot; sound natural because there are only a few of them.</li>
+          <li>It answers the last line of the card in full.</li>
+        </ul>
+      </GSection>
+      <GSection title="If you get stuck">
+        <ul>
+          <li><strong>Finished too early?</strong> Compare: &quot;If it happened today, I would...&quot; or &quot;My brother would have done it differently.&quot;</li>
+          <li><strong>Forgot a word?</strong> Describe it: &quot;the thing you use to...&quot;. Paraphrasing well helps your vocabulary score.</li>
+          <li><strong>Made a mistake?</strong> Correct it once and go on. Do not restart the sentence.</li>
+          <li><strong>The examiner stops you?</strong> That is good. It means you have used the full two minutes.</li>
+        </ul>
+      </GSection>
+    </GuideShell>
   );
 }

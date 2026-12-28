@@ -1,80 +1,95 @@
-import { Resend } from 'resend';
-import nodemailer from 'nodemailer';
-import { SITE } from './site';
+import { Resend } from "resend";
+import nodemailer from "nodemailer";
+import { SITE } from "./site";
 
-function getGmailTransporter() {
-  const user = process.env.GMAIL_USER;
-  const pass = process.env.GMAIL_APP_PASS;
-  if (!user || !pass) return null;
-  return nodemailer.createTransport({
-    service: 'gmail',
-    auth: { user, pass },
+const TIMEOUT_MS = 12_000;
+
+const timeouts = { connectionTimeout: TIMEOUT_MS, greetingTimeout: TIMEOUT_MS, socketTimeout: TIMEOUT_MS };
+
+// SMTP_URL (any provider, needs MAIL_FROM) or a Gmail app password.
+function smtp() {
+  const { SMTP_URL, MAIL_FROM, GMAIL_USER: user, GMAIL_APP_PASS: pass } = process.env;
+  if (SMTP_URL && MAIL_FROM) {
+    return { from: MAIL_FROM, transport: nodemailer.createTransport({ url: SMTP_URL, ...timeouts }) };
+  }
+  if (user && pass) {
+    return {
+      from: `"${SITE.name}" <${user}>`,
+      transport: nodemailer.createTransport({ service: "gmail", auth: { user, pass }, ...timeouts }),
+    };
+  }
+  return null;
+}
+
+// Resend's shared onboarding address only delivers to the account owner, so it
+// does not count as working mail for real visitors.
+function resendFrom() {
+  const from = process.env.MAIL_FROM || "";
+  if (!process.env.RESEND_API_KEY || !from || /@resend\.dev/i.test(from)) return null;
+  return from;
+}
+
+/** True when this deployment can email any visitor. */
+export const mailConfigured = () =>
+  Boolean(
+    (process.env.SMTP_URL && process.env.MAIL_FROM) ||
+      (process.env.GMAIL_USER && process.env.GMAIL_APP_PASS) ||
+      resendFrom()
+  );
+
+export async function sendEmail({ to, subject, html }) {
+  const mail = smtp();
+  if (mail) {
+    try {
+      await mail.transport.sendMail({ from: mail.from, to, subject, html });
+      return { delivered: true };
+    } catch (err) {
+      console.error("[mailer] smtp failed:", err?.code ?? err?.message);
+    }
+  }
+
+  const from = resendFrom();
+  if (from) {
+    try {
+      const { error } = await new Resend(process.env.RESEND_API_KEY).emails.send({ from, to, subject, html });
+      if (!error) return { delivered: true };
+      console.error("[mailer] resend failed:", error.name ?? error.message);
+    } catch (err) {
+      console.error("[mailer] resend failed:", err?.message);
+    }
+  }
+
+  // Codes are only ever printed on a developer's own machine.
+  if (process.env.NODE_ENV !== "production") {
+    console.log(`[mailer] dev only, not sent -> ${to}: ${subject}`);
+  }
+  return { delivered: false };
+}
+
+const layout = (title, body) => `<!doctype html><html><body style="margin:0;background:#FCF9F2;font-family:Arial,sans-serif;color:#1e293b">
+<div style="max-width:520px;margin:0 auto;padding:32px 20px"><div style="background:#fff;border:1px solid #EBE3D5;border-radius:12px;padding:28px">
+<p style="margin:0 0 20px;font-weight:bold;color:#B45309">IELTS Master</p><h1 style="margin:0 0 12px;font-size:20px">${title}</h1>${body}</div></div></body></html>`;
+
+const codeBox = (code) =>
+  `<p style="font-size:30px;font-weight:bold;letter-spacing:6px;text-align:center;background:#FEF3C7;border-radius:8px;padding:14px;margin:20px 0">${code}</p>`;
+
+export const sendVerificationEmail = (to, code) =>
+  sendEmail({
+    to,
+    subject: `${code} is your IELTS Master verification code`,
+    html: layout("Confirm your email", `<p>Enter this code to activate your account. It expires in 15 minutes.</p>${codeBox(code)}<p style="color:#64748b;font-size:13px">If you did not create an account, ignore this email.</p>`),
   });
-}
 
-export async function sendEmail({ to, subject, body, html }) {
-  const content = html || body || '';
-  const recipient = Array.isArray(to) ? to.join(', ') : to;
+export const sendPasswordResetEmail = (to, code) =>
+  sendEmail({
+    to,
+    subject: `${code} is your IELTS Master password reset code`,
+    html: layout("Reset your password", `<p>Enter this code with your new password. It expires in 20 minutes.</p>${codeBox(code)}<p><a href="${SITE.url}/reset-password" style="color:#B45309;font-weight:bold">Open the reset page</a></p><p style="color:#64748b;font-size:13px">If you did not ask for this, ignore this email. Your password has not changed.</p>`),
+  });
 
-  // 1. Try Gmail SMTP (Sends real email to ANY recipient for free)
-  const gmailTransporter = getGmailTransporter();
-  if (gmailTransporter) {
-    try {
-      const fromAddress = '"IELTS Master" <' + process.env.GMAIL_USER + '>';
-      const info = await gmailTransporter.sendMail({
-        from: fromAddress,
-        to: recipient,
-        subject: subject,
-        html: content.includes('<')
-          ? content
-          : '<div style="font-family: sans-serif; padding: 20px;">' + content.replace(/\n/g, '<br/>') + '</div>',
-      });
-      console.log('? [MAILER: GMAIL SUCCESS] Sent to:', recipient, 'MsgId:', info.messageId);
-      return { success: true, delivered: true, provider: 'gmail', data: info };
-    } catch (error) {
-      console.error('? [MAILER: GMAIL ERROR]', error?.message);
-    }
-  }
-
-  // 2. Fallback to Resend API
-  if (process.env.RESEND_API_KEY && process.env.RESEND_API_KEY !== 'your_resend_api_key_here') {
-    try {
-      const resend = new Resend(process.env.RESEND_API_KEY);
-      const data = await resend.emails.send({
-        from: 'IELTS Master <onboarding@resend.dev>',
-        to: Array.isArray(to) ? to : [to],
-        subject: subject,
-        html: content.includes('<')
-          ? content
-          : '<div style="font-family: sans-serif; padding: 20px;">' + content.replace(/\n/g, '<br/>') + '</div>',
-      });
-      console.log('? [MAILER: RESEND SUCCESS] ID:', data?.id);
-      return { success: true, delivered: true, provider: 'resend', data };
-    } catch (error) {
-      console.error('? [MAILER: RESEND ERROR]', error?.message);
-      return { success: false, delivered: false, provider: 'resend', error: error?.message };
-    }
-  }
-
-  // 3. Dev Mock Mode
-  console.log('\n--------------------------------------------------');
-  console.log('?? [MAILER: DEV MOCK MODE]');
-  console.log('To:', recipient);
-  console.log('Subject:', subject);
-  console.log('--------------------------------------------------\n');
-  return { success: true, delivered: false, mocked: true, provider: 'mock' };
-}
-
-export async function sendVerificationEmail(to, code) {
-  const subject = code + ' is your IELTS Master verification code';
-  const html = '<div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; border: 1px solid #e0e0e0; border-radius: 8px;"><h2 style="color: #4F46E5; margin-bottom: 20px;">Verify Your IELTS Master Account</h2><p style="font-size: 16px; color: #333;">Your 6-digit verification code is:</p><div style="background-color: #F3F4F6; padding: 15px; border-radius: 6px; font-size: 28px; font-weight: bold; letter-spacing: 4px; text-align: center; color: #1F2937; margin: 20px 0;">' + code + '</div><p style="font-size: 14px; color: #6B7280;">This code will expire in 15 minutes.</p></div>';
-  return sendEmail({ to, subject, body: html, html });
-}
-
-export async function sendPasswordResetEmail(to, resetToken) {
-  const appUrl = SITE.url;
-  const resetUrl = appUrl + '/reset-password?token=' + resetToken;
-  const subject = resetToken + ' is your IELTS Master password reset code';
-  const html = '<div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; border: 1px solid #e0e0e0; border-radius: 8px;"><h2 style="color: #4F46E5; margin-bottom: 15px;">Password Reset Request</h2><div style="background-color: #EEF2FF; border: 1px solid #C7D2FE; padding: 16px; border-radius: 8px; font-size: 32px; font-weight: bold; letter-spacing: 6px; text-align: center; color: #3730A3; margin: 20px 0;">' + resetToken + '</div><p style="font-size: 14px; color: #4B5563; text-align: center; margin-bottom: 20px;">Enter this code on the website.</p><div style="text-align: center; margin: 15px 0;"><a href="' + resetUrl + '" style="background-color: #4F46E5; color: white; padding: 10px 20px; text-decoration: none; border-radius: 6px; font-weight: bold; display: inline-block;">Reset Password</a></div></div>';
-  return sendEmail({ to, subject, body: html, html });
-}
+export const sendTwoFactorEmail = (to, code) =>
+  sendEmail({
+    to,
+    subject: `${code} is your IELTS Master sign-in code`,
+    html: layout("Finish signing in", `<p>Enter this code to finish signing in. It expires in 10 minutes.</p>${codeBox(code)}<p style="color:#64748b;font-size:13px">If this was not you, change your password now.</p>`),
+  });

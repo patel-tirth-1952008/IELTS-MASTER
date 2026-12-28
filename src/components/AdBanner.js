@@ -1,50 +1,42 @@
-﻿'use client'
-import { useEffect, useRef } from 'react'
+"use client";
 
-// Renders a single AdSense display unit *only* when a real ad-slot ID is
-// available (passed as a prop or via NEXT_PUBLIC_ADSENSE_DEFAULT_SLOT). With no
-// slot it renders nothing, so the page never ships empty <ins> containers —
-// in that mode use AdSense "Auto ads" (toggle it on in the dashboard; the
-// loader script is already in the root layout) to place ads automatically.
-export default function AdBanner({
-  dataAdSlot,
-  dataAdFormat = 'auto',
-  dataFullWidthResponsive = 'true',
-  style = {},
-}) {
-  const rawPubId = process.env.NEXT_PUBLIC_ADSENSE_PUB_ID || 'pub-1383528877741193'
-  const clientPubId = rawPubId.startsWith('ca-pub-')
-    ? rawPubId
-    : 'ca-pub-' + rawPubId.replace('pub-', '')
+import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
+import { readConsent } from "@/lib/consent";
+import { ADSENSE_CLIENT, pageMayShowAds } from "@/lib/ads";
 
-  const slot = dataAdSlot || process.env.NEXT_PUBLIC_ADSENSE_DEFAULT_SLOT || ''
-  const insRef = useRef(null)
+const SLOT = process.env.NEXT_PUBLIC_ADSENSE_DEFAULT_SLOT || "";
+
+/**
+ * One AdSense unit. Renders nothing until there is a slot ID, consent and a
+ * page where ads are allowed. Without a slot ID, AdSense Auto ads do the work.
+ */
+export default function AdBanner({ slot = SLOT }) {
+  const pathname = usePathname();
+  const [show, setShow] = useState(false);
 
   useEffect(() => {
-    if (!slot) return
+    if (!slot || !pageMayShowAds(pathname)) return undefined;
+    const update = () => setShow(readConsent() === "all");
+    update();
+    window.addEventListener("consent:change", update);
+    return () => window.removeEventListener("consent:change", update);
+  }, [slot, pathname]);
+
+  useEffect(() => {
+    if (!show) return;
     try {
-      if (typeof window !== 'undefined') {
-        (window.adsbygoogle = window.adsbygoogle || []).push({})
-      }
-    } catch (err) {
-      // Unfill notices before approval / in dev are expected — ignore.
+      (window.adsbygoogle = window.adsbygoogle || []).push({});
+    } catch {
+      /* no fill */
     }
-  }, [slot])
+  }, [show]);
 
-  // No configured slot → render nothing (Auto ads handles placement instead).
-  if (!slot) return null
-
+  if (!show) return null;
   return (
-    <aside aria-label="Advertisement" className="w-full text-center overflow-hidden flex justify-center">
-      <ins
-        ref={insRef}
-        className="adsbygoogle"
-        style={{ display: 'block', width: '100%', ...style }}
-        data-ad-client={clientPubId}
-        data-ad-slot={slot}
-        data-ad-format={dataAdFormat}
-        data-full-width-responsive={dataFullWidthResponsive}
-      />
+    <aside aria-label="Advertisement" className="my-8 min-h-[120px]">
+      <p className="mb-1 text-xs text-muted">Advertisement</p>
+      <ins className="adsbygoogle block w-full" data-ad-client={ADSENSE_CLIENT} data-ad-slot={slot} data-ad-format="auto" data-full-width-responsive="true" />
     </aside>
-  )
+  );
 }

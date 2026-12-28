@@ -1,11 +1,10 @@
-import { Sparkles } from 'lucide-react';
 import { pageMetadata } from '@/lib/site';
 import GuideShell, { GSection, GCard } from '@/components/GuideShell';
 
 export const metadata = pageMetadata({
-  title: 'Essential IELTS Vocabulary & Collocations for Band 7–9 (by Topic)',
+  title: 'IELTS Vocabulary and Collocations by Topic',
   description:
-    'A topic-by-topic list of high-value IELTS vocabulary and collocations for education, environment, technology, health and crime — with example sentences you can use in Writing Task 2 and Speaking Part 3.',
+    'IELTS vocabulary and collocations on education, environment, technology, health and crime, with example sentences for writing and speaking.',
   path: '/guides/vocabulary',
   type: 'article',
 });
@@ -15,8 +14,8 @@ function WordList({ items }) {
     <ul className="space-y-2">
       {items.map(([phrase, meaning]) => (
         <li key={phrase} className="text-sm">
-          <span className="font-bold text-slate-900">{phrase}</span>
-          <span className="text-slate-600"> — {meaning}</span>
+          <span className="font-bold text-ink">{phrase}</span>
+          <span>: {meaning}</span>
         </li>
       ))}
     </ul>
@@ -26,16 +25,11 @@ function WordList({ items }) {
 export default function VocabularyGuide() {
   return (
     <GuideShell
-      eyebrow="Vocabulary · Band 7–9"
-      eyebrowIcon={Sparkles}
-      title="Essential IELTS Vocabulary & Collocations by Topic"
-      intro="Band 7+ vocabulary isn't about rare, showy words — it's about using the right collocations (words that naturally go together) accurately and in context. Below are high-value phrases for the topics that come up most in Writing Task 2 and Speaking Part 3, each with how to use it."
-      backHref="/vocab"
-      backLabel="Back to Vocab Flashcards"
+      path="/guides/vocabulary"
+      title="IELTS vocabulary and collocations by topic"
+      intro="Band 7+ vocabulary means using the right collocations (words that naturally go together) accurately and in context. Below are high-value phrases for the topics that come up most in Writing Task 2 and Speaking Part 3, each with how to use it."
       ctaHref="/vocab"
-      ctaLabel="Practise with Vocab Flashcards"
-      nextHref="/guides/writing-task-2"
-      nextLabel="Writing Task 2 Guide"
+      ctaLabel="Practise with word cards"
     >
       <GSection title="How to actually raise your Lexical Resource score">
         <p>
@@ -130,7 +124,7 @@ export default function VocabularyGuide() {
 
       <GSection title="A warning about ‘band 9 word lists’">
         <p>
-          Don’t memorise long lists of rare synonyms and force them in — misused advanced words <em>lower</em> your score.
+          Don’t memorise long lists of rare synonyms and force them in. Misused advanced words <em>lower</em> your score.
           Pick a handful of accurate collocations per topic, learn them with example sentences, and practise using them in
           real answers. Accuracy and natural use beat variety every time.
         </p>

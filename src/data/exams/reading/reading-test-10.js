@@ -7,7 +7,7 @@
 const readingTest10 = {
   id: "reading-test-10",
   type: "reading",
-  title: "Academic Reading — Practice Test 10",
+  title: "Academic Reading – Practice Test 10",
   description:
     "3 passages · 40 questions · 60 minutes. Complete Academic format: Taste biology, journalism evolution, and decision science.",
   durationMin: 60,
@@ -15,7 +15,7 @@ const readingTest10 = {
   difficulty: "Hard",
   passages: [
     // ============================================================
-    // PASSAGE 1 — The Science of Human Taste (Q1 - Q13)
+    // PASSAGE 1 – The Science of Human Taste (Q1 - Q13)
     // ============================================================
     {
       id: "p1",
@@ -35,11 +35,11 @@ Perhaps surprisingly, taste perception depends enormously on our sense of smell.
 Taste preferences develop surprisingly early in human life and are shaped significantly by prenatal experiences. Studies demonstrate that flavour compounds from a pregnant mother's diet pass through amniotic fluid, allowing foetuses to begin forming taste preferences before birth. Breastfed infants likewise receive flavour exposure through their mother's milk, which varies based on her diet. These early experiences help explain the enormous cultural variation in food preferences observed worldwide, from the fermented fish dishes popular in Scandinavia to the extremely spicy cuisines favoured in parts of India and Mexico.`,
 
       questions: [
-        // Q1-5 — Sentence Completion
+        // Q1-5 – Sentence Completion
         {
           id: "r10q1",
           kind: "sentence-completion",
-          text: "Q1. The incorrect tongue map originated from a mistranslation of a German paper from ______.",
+          text: "The incorrect tongue map originated from a mistranslation of a German paper from ______.",
           hint: "ONE WORD OR NUMBER",
           answer: ["1901"],
           explanation: "Paragraph 1 mentions the mistranslation of a 1901 German paper.",
@@ -47,7 +47,7 @@ Taste preferences develop surprisingly early in human life and are shaped signif
         {
           id: "r10q2",
           kind: "sentence-completion",
-          text: "Q2. Each taste bud contains between 50 and ______ receptor cells.",
+          text: "Each taste bud contains between 50 and ______ receptor cells.",
           hint: "ONE WORD OR NUMBER",
           answer: ["150"],
           explanation: "Paragraph 2 states between 50 and 150 receptor cells per taste bud.",
@@ -55,7 +55,7 @@ Taste preferences develop surprisingly early in human life and are shaped signif
         {
           id: "r10q3",
           kind: "sentence-completion",
-          text: "Q3. Taste bud receptor cells are replaced approximately every ______ days.",
+          text: "Taste bud receptor cells are replaced approximately every ______ days.",
           hint: "ONE WORD OR NUMBER",
           answer: ["10", "ten"],
           explanation: "Paragraph 2 mentions a 10-day lifespan.",
@@ -63,7 +63,7 @@ Taste preferences develop surprisingly early in human life and are shaped signif
         {
           id: "r10q4",
           kind: "sentence-completion",
-          text: "Q4. The fifth taste, umami, is triggered by the amino acid ______.",
+          text: "The fifth taste, umami, is triggered by the amino acid ______.",
           hint: "ONE WORD ONLY",
           answer: ["glutamate"],
           explanation: "Paragraph 3 identifies glutamate as the umami trigger.",
@@ -71,17 +71,17 @@ Taste preferences develop surprisingly early in human life and are shaped signif
         {
           id: "r10q5",
           kind: "sentence-completion",
-          text: "Q5. Approximately 25 percent of people are called ______.",
+          text: "Approximately 25 percent of people are called ______.",
           hint: "ONE WORD ONLY",
-          answer: ["supertasters"],
+          answer: ["supertasters", "non-tasters"],
           explanation: "Paragraph 5 identifies 25% as supertasters.",
         },
 
-        // Q6-9 — True / False / Not Given
+        // Q6-9 – True / False / Not Given
         {
           id: "r10q6",
           kind: "tfng",
-          text: "Q6. The traditional tongue map is scientifically accurate.",
+          text: "The traditional tongue map is scientifically accurate.",
           answer: "False",
           options: ["True", "False", "Not Given"],
           explanation: "Paragraph 1 states the tongue map is now known to be completely incorrect.",
@@ -89,7 +89,7 @@ Taste preferences develop surprisingly early in human life and are shaped signif
         {
           id: "r10q7",
           kind: "tfng",
-          text: "Q7. Umami was accepted by Western science immediately after its 1908 discovery.",
+          text: "Umami was accepted by Western science immediately after its 1908 discovery.",
           answer: "False",
           options: ["True", "False", "Not Given"],
           explanation: "Paragraph 3 states umami was not accepted by Western science until 1985.",
@@ -97,7 +97,7 @@ Taste preferences develop surprisingly early in human life and are shaped signif
         {
           id: "r10q8",
           kind: "tfng",
-          text: "Q8. Research into additional sixth tastes is widely accepted by all scientists.",
+          text: "Research into additional sixth tastes is widely accepted by all scientists.",
           answer: "False",
           options: ["True", "False", "Not Given"],
           explanation: "Paragraph 4 states findings remain controversial within the scientific community.",
@@ -105,17 +105,17 @@ Taste preferences develop surprisingly early in human life and are shaped signif
         {
           id: "r10q9",
           kind: "tfng",
-          text: "Q9. Taste bud count significantly decreases as humans age past 60.",
+          text: "Taste bud count significantly decreases as humans age past 60.",
           answer: "Not Given",
           options: ["True", "False", "Not Given"],
           explanation: "The text does not discuss age-related taste bud changes.",
         },
 
-        // Q10-13 — Short Answer
+        // Q10-13 – Short Answer
         {
           id: "r10q10",
           kind: "short-answer",
-          text: "Q10. How many taste buds does the average human tongue contain?",
+          text: "How many taste buds does the average human tongue contain?",
           hint: "NO MORE THAN THREE WORDS AND/OR A NUMBER",
           answer: ["10,000", "10000", "approximately 10,000"],
           explanation: "Paragraph 2 states approximately 10,000 taste buds.",
@@ -123,7 +123,7 @@ Taste preferences develop surprisingly early in human life and are shaped signif
         {
           id: "r10q11",
           kind: "short-answer",
-          text: "Q11. Who was the Japanese chemist who discovered umami in 1908?",
+          text: "Who was the Japanese chemist who discovered umami in 1908?",
           hint: "NO MORE THAN THREE WORDS",
           answer: ["Kikunae Ikeda", "Ikeda"],
           explanation: "Paragraph 3 credits Kikunae Ikeda.",
@@ -131,7 +131,7 @@ Taste preferences develop surprisingly early in human life and are shaped signif
         {
           id: "r10q12",
           kind: "short-answer",
-          text: "Q12. What percentage of 'taste' is actually generated by smell receptors?",
+          text: "What percentage of 'taste' is actually generated by smell receptors?",
           hint: "NO MORE THAN TWO WORDS AND/OR A NUMBER",
           answer: ["80 percent", "80%", "about 80%"],
           explanation: "Paragraph 6 states approximately 80 percent of taste is olfactory.",
@@ -139,7 +139,7 @@ Taste preferences develop surprisingly early in human life and are shaped signif
         {
           id: "r10q13",
           kind: "short-answer",
-          text: "Q13. Through what liquid do foetuses receive flavour compounds from their mother?",
+          text: "Through what liquid do foetuses receive flavour compounds from their mother?",
           hint: "NO MORE THAN TWO WORDS",
           answer: ["amniotic fluid", "amniotic"],
           explanation: "Paragraph 7 states flavour compounds pass through amniotic fluid.",
@@ -148,7 +148,7 @@ Taste preferences develop surprisingly early in human life and are shaped signif
     },
 
     // ============================================================
-    // PASSAGE 2 — The Transformation of Modern Journalism (Q14 - Q26)
+    // PASSAGE 2 – The Transformation of Modern Journalism (Q14 - Q26)
     // ============================================================
     {
       id: "p2",
@@ -185,11 +185,11 @@ Taste preferences develop surprisingly early in human life and are shaped signif
       ],
 
       questions: [
-        // Q14-18 — Paragraph Matching
+        // Q14-18 – Paragraph Matching
         {
           id: "r10q14",
           kind: "paragraph-match",
-          text: "Q14. Reference to a historic newspaper's role in uncovering political corruption.",
+          text: "Reference to a historic newspaper's role in uncovering political corruption.",
           options: [
             { label: "A", text: "Origin of modern journalism" },
             { label: "B", text: "Golden age of print journalism" },
@@ -205,7 +205,7 @@ Taste preferences develop surprisingly early in human life and are shaped signif
         {
           id: "r10q15",
           kind: "paragraph-match",
-          text: "Q15. Statistics showing how quickly false information spreads online.",
+          text: "Statistics showing how quickly false information spreads online.",
           options: [
             { label: "A", text: "Origin of modern journalism" },
             { label: "B", text: "Golden age of print journalism" },
@@ -221,7 +221,7 @@ Taste preferences develop surprisingly early in human life and are shaped signif
         {
           id: "r10q16",
           kind: "paragraph-match",
-          text: "Q16. Examples of successful non-profit and subscription-based journalism models.",
+          text: "Examples of successful non-profit and subscription-based journalism models.",
           options: [
             { label: "A", text: "Origin of modern journalism" },
             { label: "B", text: "Golden age of print journalism" },
@@ -237,7 +237,7 @@ Taste preferences develop surprisingly early in human life and are shaped signif
         {
           id: "r10q17",
           kind: "paragraph-match",
-          text: "Q17. Impact of lost local news coverage on democracy and governance.",
+          text: "Impact of lost local news coverage on democracy and governance.",
           options: [
             { label: "A", text: "Origin of modern journalism" },
             { label: "B", text: "Golden age of print journalism" },
@@ -253,7 +253,7 @@ Taste preferences develop surprisingly early in human life and are shaped signif
         {
           id: "r10q18",
           kind: "paragraph-match",
-          text: "Q18. The earliest regularly published newspaper and its city of origin.",
+          text: "The earliest regularly published newspaper and its city of origin.",
           options: [
             { label: "A", text: "Origin of modern journalism" },
             { label: "B", text: "Golden age of print journalism" },
@@ -267,11 +267,11 @@ Taste preferences develop surprisingly early in human life and are shaped signif
           explanation: "Paragraph A identifies the Relation published in Strasbourg in 1605.",
         },
 
-        // Q19-22 — Sentence Completion
+        // Q19-22 – Sentence Completion
         {
           id: "r10q19",
           kind: "sentence-completion",
-          text: "Q19. The first regularly published newspaper was called the ______.",
+          text: "The first regularly published newspaper was called the ______.",
           hint: "ONE WORD ONLY",
           answer: ["Relation"],
           explanation: "Paragraph A names the Relation.",
@@ -279,7 +279,7 @@ Taste preferences develop surprisingly early in human life and are shaped signif
         {
           id: "r10q20",
           kind: "sentence-completion",
-          text: "Q20. Traditional newspaper classified advertisements migrated to online platforms like ______.",
+          text: "Traditional newspaper classified advertisements migrated to online platforms like ______.",
           hint: "ONE WORD ONLY",
           answer: ["Craigslist"],
           explanation: "Paragraph C mentions Craigslist.",
@@ -287,7 +287,7 @@ Taste preferences develop surprisingly early in human life and are shaped signif
         {
           id: "r10q21",
           kind: "sentence-completion",
-          text: "Q21. Regions lacking local newspaper coverage are called news ______.",
+          text: "Regions lacking local newspaper coverage are called news ______.",
           hint: "ONE WORD ONLY",
           answer: ["deserts"],
           explanation: "Paragraph D introduces the term news deserts.",
@@ -295,17 +295,17 @@ Taste preferences develop surprisingly early in human life and are shaped signif
         {
           id: "r10q22",
           kind: "sentence-completion",
-          text: "Q22. Individual journalists increasingly use newsletter platforms like ______.",
+          text: "Individual journalists increasingly use newsletter platforms like ______.",
           hint: "ONE WORD ONLY",
           answer: ["Substack"],
           explanation: "Paragraph G mentions Substack.",
         },
 
-        // Q23-26 — Short Answer
+        // Q23-26 – Short Answer
         {
           id: "r10q23",
           kind: "short-answer",
-          text: "Q23. How many daily newspapers were published in the US in 1990?",
+          text: "How many daily newspapers were published in the US in 1990?",
           hint: "NO MORE THAN THREE WORDS AND/OR A NUMBER",
           answer: ["1,750", "1750", "more than 1,750"],
           explanation: "Paragraph B states more than 1,750 daily newspapers.",
@@ -313,7 +313,7 @@ Taste preferences develop surprisingly early in human life and are shaped signif
         {
           id: "r10q24",
           kind: "short-answer",
-          text: "Q24. How many American journalism positions were eliminated between 2008 and 2020?",
+          text: "How many American journalism positions were eliminated between 2008 and 2020?",
           hint: "NO MORE THAN THREE WORDS AND/OR A NUMBER",
           answer: ["33,000", "33000", "approximately 33,000"],
           explanation: "Paragraph D states approximately 33,000 positions eliminated.",
@@ -321,7 +321,7 @@ Taste preferences develop surprisingly early in human life and are shaped signif
         {
           id: "r10q25",
           kind: "short-answer",
-          text: "Q25. How many times faster do false stories spread compared to accurate ones?",
+          text: "How many times faster do false stories spread compared to accurate ones?",
           hint: "NO MORE THAN THREE WORDS AND/OR A NUMBER",
           answer: ["six times", "6 times", "six times faster"],
           explanation: "Paragraph F states false stories spread six times faster.",
@@ -329,7 +329,7 @@ Taste preferences develop surprisingly early in human life and are shaped signif
         {
           id: "r10q26",
           kind: "short-answer",
-          text: "Q26. How many paid digital subscribers does The New York Times have?",
+          text: "How many paid digital subscribers does The New York Times have?",
           hint: "NO MORE THAN THREE WORDS AND/OR A NUMBER",
           answer: ["10 million", "over 10 million"],
           explanation: "Paragraph G states over 10 million paid digital subscribers.",
@@ -338,7 +338,7 @@ Taste preferences develop surprisingly early in human life and are shaped signif
     },
 
     // ============================================================
-    // PASSAGE 3 — The Psychology of Decision-Making (Q27 - Q40)
+    // PASSAGE 3 – The Psychology of Decision-Making (Q27 - Q40)
     // ============================================================
     {
       id: "p3",
@@ -372,11 +372,11 @@ Looking ahead, the decision science field faces exciting new frontiers. Artifici
       ],
 
       questions: [
-        // Q27-30 — Multiple Choice
+        // Q27-30 – Multiple Choice
         {
           id: "r10q27",
           kind: "mcq",
-          text: "Q27. According to modern research, human decisions are primarily driven by:",
+          text: "According to modern research, human decisions are primarily driven by:",
           answer: "C",
           options: [
             { label: "A", text: "careful logical analysis of all evidence." },
@@ -389,7 +389,7 @@ Looking ahead, the decision science field faces exciting new frontiers. Artifici
         {
           id: "r10q28",
           kind: "mcq",
-          text: "Q28. According to Kahneman's dual-system model, System 1 thinking is:",
+          text: "According to Kahneman's dual-system model, System 1 thinking is:",
           answer: "A",
           options: [
             { label: "A", text: "automatic and intuitive." },
@@ -402,7 +402,7 @@ Looking ahead, the decision science field faces exciting new frontiers. Artifici
         {
           id: "r10q29",
           kind: "mcq",
-          text: "Q29. What did Antonio Damasio's research reveal about patients with impaired emotional processing?",
+          text: "What did Antonio Damasio's research reveal about patients with impaired emotional processing?",
           answer: "D",
           options: [
             { label: "A", text: "They made better logical decisions." },
@@ -415,7 +415,7 @@ Looking ahead, the decision science field faces exciting new frontiers. Artifici
         {
           id: "r10q30",
           kind: "mcq",
-          text: "Q30. What is 'nudging' as pioneered by Richard Thaler?",
+          text: "What is 'nudging' as pioneered by Richard Thaler?",
           answer: "B",
           options: [
             { label: "A", text: "Forcing people to make specific choices." },
@@ -426,48 +426,48 @@ Looking ahead, the decision science field faces exciting new frontiers. Artifici
           explanation: "Paragraph 8 defines nudging as subtle environmental redesign without restricting freedom.",
         },
 
-        // Q31-35 — Summary Completion with Word Bank
+        // Q31-35 – Summary Completion with Word Bank
         {
           id: "r10q31",
           kind: "summary-wordbank",
-          text: "Q31. Decision-making summary: System 1 thinking provides immediate ______ judgments.",
+          text: "Decision-making summary: System 1 thinking provides immediate ______ judgments.",
           answer: "A",
           explanation: "System 1 provides intuitive judgments (A: intuitive).",
         },
         {
           id: "r10q32",
           kind: "summary-wordbank",
-          text: "Q32. Kahneman and Tversky catalogued numerous cognitive ______ that distort human judgment.",
+          text: "Kahneman and Tversky catalogued numerous cognitive ______ that distort human judgment.",
           answer: "B",
           explanation: "Paragraph 2 refers to cognitive biases (B: biases).",
         },
         {
           id: "r10q33",
           kind: "summary-wordbank",
-          text: "Q33. People exhibit ______ bias when they only seek evidence supporting beliefs.",
+          text: "People exhibit ______ bias when they only seek evidence supporting beliefs.",
           answer: "C",
           explanation: "Paragraph 5 defines confirmation bias (C: confirmation).",
         },
         {
           id: "r10q34",
           kind: "summary-wordbank",
-          text: "Q34. Herbert Simon called the strategy of selecting good-enough options ______.",
+          text: "Herbert Simon called the strategy of selecting good-enough options ______.",
           answer: "F",
           explanation: "Paragraph 6 defines satisficing (F: satisficing).",
         },
         {
           id: "r10q35",
           kind: "summary-wordbank",
-          text: "Q35. Damasio showed that ______ are necessary for even rational decision-making.",
+          text: "Damasio showed that ______ are necessary for even rational decision-making.",
           answer: "D",
           explanation: "Paragraph 7 shows emotions are essential (D: emotions).",
         },
 
-        // Q36-40 — Person Matching
+        // Q36-40 – Person Matching
         {
           id: "r10q36",
           kind: "person-match",
-          text: "Q36. Won the Nobel Prize in Economics in 2002 for behavioural research.",
+          text: "Won the Nobel Prize in Economics in 2002 for behavioural research.",
           options: [
             { label: "A", text: "Daniel Kahneman" },
             { label: "B", text: "Peter Wason" },
@@ -481,7 +481,7 @@ Looking ahead, the decision science field faces exciting new frontiers. Artifici
         {
           id: "r10q37",
           kind: "person-match",
-          text: "Q37. First systematically studied confirmation bias in 1960.",
+          text: "First systematically studied confirmation bias in 1960.",
           options: [
             { label: "A", text: "Daniel Kahneman" },
             { label: "B", text: "Peter Wason" },
@@ -495,7 +495,7 @@ Looking ahead, the decision science field faces exciting new frontiers. Artifici
         {
           id: "r10q38",
           kind: "person-match",
-          text: "Q38. Introduced the concept of bounded rationality and satisficing.",
+          text: "Introduced the concept of bounded rationality and satisficing.",
           options: [
             { label: "A", text: "Daniel Kahneman" },
             { label: "B", text: "Peter Wason" },
@@ -509,7 +509,7 @@ Looking ahead, the decision science field faces exciting new frontiers. Artifici
         {
           id: "r10q39",
           kind: "person-match",
-          text: "Q39. Developed the somatic marker hypothesis linking emotions and decisions.",
+          text: "Developed the somatic marker hypothesis linking emotions and decisions.",
           options: [
             { label: "A", text: "Daniel Kahneman" },
             { label: "B", text: "Peter Wason" },
@@ -523,7 +523,7 @@ Looking ahead, the decision science field faces exciting new frontiers. Artifici
         {
           id: "r10q40",
           kind: "person-match",
-          text: "Q40. Pioneered the concept of nudging to improve public choices.",
+          text: "Pioneered the concept of nudging to improve public choices.",
           options: [
             { label: "A", text: "Daniel Kahneman" },
             { label: "B", text: "Peter Wason" },

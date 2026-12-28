@@ -2,7 +2,7 @@
 const readingTest15 = {
   id: "reading-test-15",
   type: "reading",
-  title: "Academic Reading — Practice Test 15",
+  title: "Academic Reading – Practice Test 15",
   description: "3 passages · 40 questions · 60 minutes. Full-length IELTS Academic Reading simulation.",
   durationMin: 60,
   questions: 40,
@@ -10,7 +10,7 @@ const readingTest15 = {
   passages: [
     {
       id: "passage-1",
-      title: "Passage 1 — The Lost City of Pompeii",
+      title: "Passage 1: The Lost City of Pompeii",
       content: `On the morning of August 24th, 79 AD, the thriving Roman city of Pompeii was going about its ordinary business near the Bay of Naples in southern Italy. By evening, this prosperous settlement of approximately twenty thousand inhabitants had been completely buried under metres of volcanic ash and pumice, following one of history's most devastating natural disasters. The catastrophic eruption of Mount Vesuvius not only destroyed Pompeii and the nearby town of Herculaneum but also preserved them beneath volcanic deposits with remarkable completeness, creating an archaeological time capsule that has transformed our understanding of ancient Roman life.
 
 Pompeii had developed over several centuries into a wealthy commercial centre, strategically positioned near the mouth of the Sarno River where it emptied into the Mediterranean Sea. The city served as an important port for trade throughout the Roman Empire and had become particularly famous for its production of garum, a fermented fish sauce considered a culinary delicacy throughout the Roman world. Grand villas, elaborate public baths, impressive temples, and sophisticated infrastructure demonstrated the prosperity of its citizens, many of whom had grown wealthy through agricultural production and maritime trade.
@@ -30,7 +30,7 @@ The scientific value of Pompeii extends far beyond its emotional impact. The cit
 Today, Pompeii attracts over two and a half million visitors annually, making it one of Italy's most popular tourist destinations and a UNESCO World Heritage Site. However, this massive popularity creates serious preservation challenges. The ancient structures were never designed to withstand modern tourism levels, and ongoing exposure to weather, pollution, and millions of visitors continues to cause gradual deterioration. Italian authorities have invested over one hundred million euros in major restoration projects in recent years, striving to preserve this irreplaceable window into the ancient world for future generations to study and appreciate.`,
       questions: [
         { id: "r15q1", type: "truefalse", text: "Pompeii was destroyed in 79 AD.", answer: "TRUE", explanation: "The eruption occurred in 79 AD." },
-        { id: "r15q2", type: "truefalse", text: "Pompeii was famous for producing wine.", answer: "FALSE", explanation: "It was famous for garum fish sauce." },
+        { id: "r15q2", type: "truefalse", text: "Pompeii was famous for producing wine.", answer: "NOT GIVEN", explanation: "The passage says Pompeii was known for garum, a fish sauce. It does not say whether it was also famous for wine." },
         { id: "r15q3", type: "truefalse", text: "Pompeians knew Vesuvius was an active volcano.", answer: "FALSE", explanation: "Few recognized it as a volcano." },
         { id: "r15q4", type: "truefalse", text: "Pliny the Elder died during a rescue mission.", answer: "TRUE", explanation: "He died trying to help victims." },
         { id: "r15q5", type: "truefalse", text: "Pompeii was discovered accidentally in 1599.", answer: "TRUE", explanation: "Workers found it digging a water channel." },
@@ -46,7 +46,7 @@ Today, Pompeii attracts over two and a half million visitors annually, making it
     },
     {
       id: "passage-2",
-      title: "Passage 2 — The Rise of Electric Vehicles",
+      title: "Passage 2: The Rise of Electric Vehicles",
       content: `The automotive industry is undergoing its most significant transformation since the invention of the internal combustion engine over a century ago. Electric vehicles, once dismissed as impractical curiosities, are rapidly reshaping global transportation, challenging established manufacturers, and promising fundamental changes to energy systems, urban environments, and climate change responses. The electric vehicle revolution, driven by advances in battery technology, government policies, and changing consumer attitudes, represents one of the most consequential technological shifts of the twenty-first century.
 
 Although electric vehicles seem like modern innovations, their history actually predates the gasoline-powered automobile. The first practical electric vehicle was developed by Scottish inventor Robert Anderson in the 1830s, decades before Karl Benz's famous petrol-powered Patent-Motorwagen of 1886. During the late nineteenth and early twentieth centuries, electric cars were actually more popular than gasoline vehicles in many markets, prized for their quiet operation, lack of pollution, and ease of use. By 1900, approximately one third of all vehicles on American roads were electric.
@@ -84,7 +84,7 @@ Nevertheless, the trajectory appears clear: electric vehicles are rapidly moving
     },
     {
       id: "passage-3",
-      title: "Passage 3 — The Remarkable Octopus",
+      title: "Passage 3: The Remarkable Octopus",
       content: `Among all the creatures that inhabit Earth's oceans, few are as fascinating or mysterious as the octopus. These extraordinary cephalopods have long captivated scientists, divers, and casual observers with their alien appearance, remarkable intelligence, and astonishing array of abilities that often seem to defy our understanding of what animals can accomplish. Recent scientific research has transformed our understanding of octopus cognition and behaviour, revealing creatures far more sophisticated than previously imagined and raising profound questions about the nature of intelligence itself.
 
 Octopuses belong to the class Cephalopoda, which also includes squid, cuttlefish, and nautiluses. There are approximately three hundred different species of octopus distributed throughout all the world's oceans, ranging from the tiny Octopus wolfi, measuring just two and a half centimetres and weighing less than one gram, to the giant Pacific octopus, which can grow to over nine metres in arm span and weigh over seventy kilograms. Octopuses are remarkably ancient creatures, with fossil evidence suggesting that cephalopods have inhabited Earth's oceans for over five hundred million years.

@@ -7,7 +7,7 @@
 const readingTest9 = {
   id: "reading-test-9",
   type: "reading",
-  title: "Academic Reading — Practice Test 9",
+  title: "Academic Reading – Practice Test 9",
   description:
     "3 passages · 40 questions · 60 minutes. Complete Academic format: Perfumery history, vertical farming innovations, and procrastination psychology.",
   durationMin: 60,
@@ -15,7 +15,7 @@ const readingTest9 = {
   difficulty: "Hard",
   passages: [
     // ============================================================
-    // PASSAGE 1 — The Art of Perfumery (Q1 - Q13)
+    // PASSAGE 1 – The Art of Perfumery (Q1 - Q13)
     // ============================================================
     {
       id: "p1",
@@ -33,11 +33,11 @@ Every modern perfume is constructed as a three-part architectural composition fe
 The global perfume industry generates approximately 50 billion US dollars in annual sales, with France remaining the undisputed world leader in luxury fragrance production. The most expensive commercial perfume ever created, Clive Christian's No. 1 Imperial Majesty, retailed for 215,000 dollars per bottle, featuring extremely rare ingredients including a 50-year-old blend of jasmine, Tahitian vanilla, and bergamot. However, growing environmental concerns are forcing the industry to transition from traditional animal-derived ingredients and endangered plant materials toward sustainable synthetic alternatives created in laboratory settings.`,
 
       questions: [
-        // Q1-5 — Sentence Completion
+        // Q1-5 – Sentence Completion
         {
           id: "r9q1",
           kind: "sentence-completion",
-          text: "Q1. The word perfume comes from Latin meaning 'through ______'.",
+          text: "The word perfume comes from Latin meaning 'through ______'.",
           hint: "ONE WORD ONLY",
           answer: ["smoke"],
           explanation: "Paragraph 1 states per fumum means 'through smoke'.",
@@ -45,7 +45,7 @@ The global perfume industry generates approximately 50 billion US dollars in ann
         {
           id: "r9q2",
           kind: "sentence-completion",
-          text: "Q2. The oldest known perfume facility was discovered in ______.",
+          text: "The oldest known perfume facility was discovered in ______.",
           hint: "ONE WORD ONLY",
           answer: ["Cyprus"],
           explanation: "Paragraph 1 mentions the Cyprus discovery.",
@@ -53,7 +53,7 @@ The global perfume industry generates approximately 50 billion US dollars in ann
         {
           id: "r9q3",
           kind: "sentence-completion",
-          text: "Q3. Cleopatra reportedly scented the ______ of her royal barge with rose essence.",
+          text: "Cleopatra reportedly scented the ______ of her royal barge with rose essence.",
           hint: "ONE WORD ONLY",
           answer: ["sails"],
           explanation: "Paragraph 2 mentions scented sails.",
@@ -61,7 +61,7 @@ The global perfume industry generates approximately 50 billion US dollars in ann
         {
           id: "r9q4",
           kind: "sentence-completion",
-          text: "Q4. The Persian polymath ______ invented steam distillation around 1000 CE.",
+          text: "The Persian polymath ______ invented steam distillation around 1000 CE.",
           hint: "ONE WORD ONLY",
           answer: ["Avicenna"],
           explanation: "Paragraph 3 credits Avicenna with the invention.",
@@ -69,17 +69,17 @@ The global perfume industry generates approximately 50 billion US dollars in ann
         {
           id: "r9q5",
           kind: "sentence-completion",
-          text: "Q5. Master perfumers are often called ______.",
+          text: "Master perfumers are often called ______.",
           hint: "ONE WORD ONLY",
           answer: ["noses"],
           explanation: "Paragraph 4 refers to master perfumers as 'noses'.",
         },
 
-        // Q6-9 — True / False / Not Given
+        // Q6-9 – True / False / Not Given
         {
           id: "r9q6",
           kind: "tfng",
-          text: "Q6. Perfume-making began only a few hundred years ago.",
+          text: "Perfume-making began only a few hundred years ago.",
           answer: "False",
           options: ["True", "False", "Not Given"],
           explanation: "Paragraph 1 states perfume-making dates back more than 4,000 years.",
@@ -87,7 +87,7 @@ The global perfume industry generates approximately 50 billion US dollars in ann
         {
           id: "r9q7",
           kind: "tfng",
-          text: "Q7. Egyptian perfumes were traded internationally in the ancient world.",
+          text: "Egyptian perfumes were traded internationally in the ancient world.",
           answer: "True",
           options: ["True", "False", "Not Given"],
           explanation: "Paragraph 2 states Egyptian perfumes were traded throughout the Mediterranean.",
@@ -95,7 +95,7 @@ The global perfume industry generates approximately 50 billion US dollars in ann
         {
           id: "r9q8",
           kind: "tfng",
-          text: "Q8. There are more than 1,000 master perfumers in the world today.",
+          text: "There are more than 1,000 master perfumers in the world today.",
           answer: "False",
           options: ["True", "False", "Not Given"],
           explanation: "Paragraph 4 states fewer than 500 master perfumers exist worldwide.",
@@ -103,17 +103,17 @@ The global perfume industry generates approximately 50 billion US dollars in ann
         {
           id: "r9q9",
           kind: "tfng",
-          text: "Q9. The perfume industry is phasing out all animal-tested products by 2030.",
+          text: "The perfume industry is phasing out all animal-tested products by 2030.",
           answer: "Not Given",
           options: ["True", "False", "Not Given"],
           explanation: "The text mentions moving away from animal-derived ingredients but gives no specific date.",
         },
 
-        // Q10-13 — Short Answer
+        // Q10-13 – Short Answer
         {
           id: "r9q10",
           kind: "short-answer",
-          text: "Q10. How many years of training does becoming a master perfumer require?",
+          text: "How many years of training does becoming a master perfumer require?",
           hint: "NO MORE THAN THREE WORDS AND/OR A NUMBER",
           answer: ["10 years", "at least 10 years", "ten years"],
           explanation: "Paragraph 4 states at least 10 years of training.",
@@ -121,7 +121,7 @@ The global perfume industry generates approximately 50 billion US dollars in ann
         {
           id: "r9q11",
           kind: "short-answer",
-          text: "Q11. In which French city is the historic perfume capital located?",
+          text: "In which French city is the historic perfume capital located?",
           hint: "ONE WORD ONLY",
           answer: ["Grasse"],
           explanation: "Paragraph 4 identifies Grasse as the perfume capital.",
@@ -129,7 +129,7 @@ The global perfume industry generates approximately 50 billion US dollars in ann
         {
           id: "r9q12",
           kind: "short-answer",
-          text: "Q12. Within how many minutes do perfume top notes typically evaporate?",
+          text: "Within how many minutes do perfume top notes typically evaporate?",
           hint: "NO MORE THAN THREE WORDS AND/OR A NUMBER",
           answer: ["15 minutes", "within 15 minutes", "fifteen minutes"],
           explanation: "Paragraph 5 mentions top notes evaporate within 15 minutes.",
@@ -137,7 +137,7 @@ The global perfume industry generates approximately 50 billion US dollars in ann
         {
           id: "r9q13",
           kind: "short-answer",
-          text: "Q13. What was the retail price of Clive Christian's most expensive perfume?",
+          text: "What was the retail price of Clive Christian's most expensive perfume?",
           hint: "NO MORE THAN THREE WORDS AND/OR A NUMBER",
           answer: ["215,000 dollars", "$215,000", "215000 dollars"],
           explanation: "Paragraph 6 states the price was 215,000 dollars per bottle.",
@@ -146,7 +146,7 @@ The global perfume industry generates approximately 50 billion US dollars in ann
     },
 
     // ============================================================
-    // PASSAGE 2 — The Rise of Urban Vertical Farming (Q14 - Q26)
+    // PASSAGE 2 – The Rise of Urban Vertical Farming (Q14 - Q26)
     // ============================================================
     {
       id: "p2",
@@ -183,11 +183,11 @@ The global perfume industry generates approximately 50 billion US dollars in ann
       ],
 
       questions: [
-        // Q14-18 — Paragraph Matching
+        // Q14-18 – Paragraph Matching
         {
           id: "r9q14",
           kind: "paragraph-match",
-          text: "Q14. A country that developed vertical farming due to limited farmland.",
+          text: "A country that developed vertical farming due to limited farmland.",
           options: [
             { label: "A", text: "Global food challenge" },
             { label: "B", text: "Origin of vertical farming" },
@@ -203,7 +203,7 @@ The global perfume industry generates approximately 50 billion US dollars in ann
         {
           id: "r9q15",
           kind: "paragraph-match",
-          text: "Q15. Reference to extreme environment applications like Mars colonies.",
+          text: "Reference to extreme environment applications like Mars colonies.",
           options: [
             { label: "A", text: "Global food challenge" },
             { label: "B", text: "Origin of vertical farming" },
@@ -219,7 +219,7 @@ The global perfume industry generates approximately 50 billion US dollars in ann
         {
           id: "r9q16",
           kind: "paragraph-match",
-          text: "Q16. The academic who first proposed the modern vertical farming concept.",
+          text: "The academic who first proposed the modern vertical farming concept.",
           options: [
             { label: "A", text: "Global food challenge" },
             { label: "B", text: "Origin of vertical farming" },
@@ -235,7 +235,7 @@ The global perfume industry generates approximately 50 billion US dollars in ann
         {
           id: "r9q17",
           kind: "paragraph-match",
-          text: "Q17. The high operational costs that limit crop varieties grown in vertical farms.",
+          text: "The high operational costs that limit crop varieties grown in vertical farms.",
           options: [
             { label: "A", text: "Global food challenge" },
             { label: "B", text: "Origin of vertical farming" },
@@ -251,7 +251,7 @@ The global perfume industry generates approximately 50 billion US dollars in ann
         {
           id: "r9q18",
           kind: "paragraph-match",
-          text: "Q18. Statistics on how much land and water are used by conventional farming.",
+          text: "Statistics on how much land and water are used by conventional farming.",
           options: [
             { label: "A", text: "Global food challenge" },
             { label: "B", text: "Origin of vertical farming" },
@@ -265,11 +265,11 @@ The global perfume industry generates approximately 50 billion US dollars in ann
           explanation: "Paragraph A gives statistics on 40% land use and 70% water withdrawals.",
         },
 
-        // Q19-22 — Sentence Completion
+        // Q19-22 – Sentence Completion
         {
           id: "r9q19",
           kind: "sentence-completion",
-          text: "Q19. The soil-free technique using nutrient water is known as ______.",
+          text: "The soil-free technique using nutrient water is known as ______.",
           hint: "ONE WORD ONLY",
           answer: ["hydroponics"],
           explanation: "Paragraph C defines hydroponics as the soil-free growing method.",
@@ -277,7 +277,7 @@ The global perfume industry generates approximately 50 billion US dollars in ann
         {
           id: "r9q20",
           kind: "sentence-completion",
-          text: "Q20. ______ can reduce water consumption by up to 98 percent.",
+          text: "______ can reduce water consumption by up to 98 percent.",
           hint: "ONE WORD ONLY",
           answer: ["Aeroponics"],
           explanation: "Paragraph C states aeroponics reduces water use by 98%.",
@@ -285,7 +285,7 @@ The global perfume industry generates approximately 50 billion US dollars in ann
         {
           id: "r9q21",
           kind: "sentence-completion",
-          text: "Q21. LED lights used in vertical farming produce only red and ______ wavelengths.",
+          text: "LED lights used in vertical farming produce only red and ______ wavelengths.",
           hint: "ONE WORD ONLY",
           answer: ["blue"],
           explanation: "Paragraph C mentions red and blue wavelengths.",
@@ -293,17 +293,17 @@ The global perfume industry generates approximately 50 billion US dollars in ann
         {
           id: "r9q22",
           kind: "sentence-completion",
-          text: "Q22. The Spread Techno Farm in Japan produces lettuce heads using an automated ______.",
+          text: "The Spread Techno Farm in Japan produces lettuce heads using an automated ______.",
           hint: "ONE WORD ONLY",
           answer: ["facility"],
           explanation: "Paragraph F describes a fully automated facility.",
         },
 
-        // Q23-26 — Short Answer
+        // Q23-26 – Short Answer
         {
           id: "r9q23",
           kind: "short-answer",
-          text: "Q23. How much water (percentage) do vertical farms save compared to traditional agriculture?",
+          text: "How much water (percentage) do vertical farms save compared to traditional agriculture?",
           hint: "NO MORE THAN TWO WORDS AND/OR A NUMBER",
           answer: ["95 percent", "95%"],
           explanation: "Paragraph D states 95% less water usage.",
@@ -311,7 +311,7 @@ The global perfume industry generates approximately 50 billion US dollars in ann
         {
           id: "r9q24",
           kind: "short-answer",
-          text: "Q24. By how many times can vertical farm yields exceed conventional yields per square metre?",
+          text: "By how many times can vertical farm yields exceed conventional yields per square metre?",
           hint: "NO MORE THAN THREE WORDS AND/OR A NUMBER",
           answer: ["350 times", "up to 350 times"],
           explanation: "Paragraph D mentions yields up to 350 times greater.",
@@ -319,7 +319,7 @@ The global perfume industry generates approximately 50 billion US dollars in ann
         {
           id: "r9q25",
           kind: "short-answer",
-          text: "Q25. How many lettuce heads does the Spread Techno Farm produce daily?",
+          text: "How many lettuce heads does the Spread Techno Farm produce daily?",
           hint: "NO MORE THAN THREE WORDS AND/OR A NUMBER",
           answer: ["30,000", "over 30000", "over 30,000"],
           explanation: "Paragraph F states over 30,000 heads of lettuce per day.",
@@ -327,7 +327,7 @@ The global perfume industry generates approximately 50 billion US dollars in ann
         {
           id: "r9q26",
           kind: "short-answer",
-          text: "Q26. By which year does Singapore aim to achieve 30 percent domestic food production?",
+          text: "By which year does Singapore aim to achieve 30 percent domestic food production?",
           hint: "ONE WORD OR NUMBER",
           answer: ["2030"],
           explanation: "Paragraph F mentions the 2030 target.",
@@ -336,7 +336,7 @@ The global perfume industry generates approximately 50 billion US dollars in ann
     },
 
     // ============================================================
-    // PASSAGE 3 — The Psychology of Procrastination (Q27 - Q40)
+    // PASSAGE 3 – The Psychology of Procrastination (Q27 - Q40)
     // ============================================================
     {
       id: "p3",
@@ -370,11 +370,11 @@ Despite extensive research progress, procrastination remains an area of active i
       ],
 
       questions: [
-        // Q27-30 — Multiple Choice
+        // Q27-30 – Multiple Choice
         {
           id: "r9q27",
           kind: "mcq",
-          text: "Q27. According to Pychyl, procrastination is primarily a problem of:",
+          text: "According to Pychyl, procrastination is primarily a problem of:",
           answer: "C",
           options: [
             { label: "A", text: "poor time management skills." },
@@ -387,7 +387,7 @@ Despite extensive research progress, procrastination remains an area of active i
         {
           id: "r9q28",
           kind: "mcq",
-          text: "Q28. Which brain region typically wins conflicts over whether to procrastinate?",
+          text: "Which brain region typically wins conflicts over whether to procrastinate?",
           answer: "A",
           options: [
             { label: "A", text: "The ancient limbic system." },
@@ -400,7 +400,7 @@ Despite extensive research progress, procrastination remains an area of active i
         {
           id: "r9q29",
           kind: "mcq",
-          text: "Q29. According to Piers Steel's Temporal Motivation Theory, which factor increases procrastination?",
+          text: "According to Piers Steel's Temporal Motivation Theory, which factor increases procrastination?",
           answer: "D",
           options: [
             { label: "A", text: "High task value." },
@@ -413,7 +413,7 @@ Despite extensive research progress, procrastination remains an area of active i
         {
           id: "r9q30",
           kind: "mcq",
-          text: "Q30. Why do perfectionists tend to procrastinate severely?",
+          text: "Why do perfectionists tend to procrastinate severely?",
           answer: "B",
           options: [
             { label: "A", text: "They lack the necessary skills." },
@@ -424,48 +424,48 @@ Despite extensive research progress, procrastination remains an area of active i
           explanation: "Paragraph 6 states perfectionists postpone tasks they fear they cannot complete to their standards.",
         },
 
-        // Q31-35 — Summary Completion with Word Bank
+        // Q31-35 – Summary Completion with Word Bank
         {
           id: "r9q31",
           kind: "summary-wordbank",
-          text: "Q31. Procrastination summary: Pychyl views procrastination as primarily an ______ regulation problem.",
+          text: "Procrastination summary: Pychyl views procrastination as primarily an ______ regulation problem.",
           answer: "B",
           explanation: "Pychyl calls it an emotional regulation problem (B: emotional).",
         },
         {
           id: "r9q32",
           kind: "summary-wordbank",
-          text: "Q32. During conflict, the ______ system typically overrides rational thought.",
+          text: "During conflict, the ______ system typically overrides rational thought.",
           answer: "A",
           explanation: "Paragraph 3 states the limbic system wins (A: limbic).",
         },
         {
           id: "r9q33",
           kind: "summary-wordbank",
-          text: "Q33. Chronic procrastination increases ______ levels, leading to health problems.",
+          text: "Chronic procrastination increases ______ levels, leading to health problems.",
           answer: "E",
           explanation: "Paragraph 5 states procrastination elevates cortisol (E: cortisol).",
         },
         {
           id: "r9q34",
           kind: "summary-wordbank",
-          text: "Q34. Severe procrastination is often rooted in ______, where high personal standards cause avoidance.",
+          text: "Severe procrastination is often rooted in ______, where high personal standards cause avoidance.",
           answer: "D",
           explanation: "Paragraph 6 links perfectionism to procrastination (D: perfectionism).",
         },
         {
           id: "r9q35",
           kind: "summary-wordbank",
-          text: "Q35. ______ has emerged as the most powerful antidote to chronic procrastination.",
+          text: "______ has emerged as the most powerful antidote to chronic procrastination.",
           answer: "C",
           explanation: "Paragraph 8 names self-compassion as the antidote (C: self-compassion).",
         },
 
-        // Q36-40 — Person Matching
+        // Q36-40 – Person Matching
         {
           id: "r9q36",
           kind: "person-match",
-          text: "Q36. Argued that procrastination is fundamentally about emotional regulation.",
+          text: "Argued that procrastination is fundamentally about emotional regulation.",
           options: [
             { label: "A", text: "Timothy Pychyl" },
             { label: "B", text: "Piers Steel" },
@@ -480,7 +480,7 @@ Despite extensive research progress, procrastination remains an area of active i
         {
           id: "r9q37",
           kind: "person-match",
-          text: "Q37. Developed a mathematical equation for predicting procrastination behaviour.",
+          text: "Developed a mathematical equation for predicting procrastination behaviour.",
           options: [
             { label: "A", text: "Timothy Pychyl" },
             { label: "B", text: "Piers Steel" },
@@ -495,7 +495,7 @@ Despite extensive research progress, procrastination remains an area of active i
         {
           id: "r9q38",
           kind: "person-match",
-          text: "Q38. Tracked over 10,000 participants to link procrastination with cardiovascular disease.",
+          text: "Tracked over 10,000 participants to link procrastination with cardiovascular disease.",
           options: [
             { label: "A", text: "Timothy Pychyl" },
             { label: "B", text: "Piers Steel" },
@@ -510,7 +510,7 @@ Despite extensive research progress, procrastination remains an area of active i
         {
           id: "r9q39",
           kind: "person-match",
-          text: "Q39. Developed a technique involving 25-minute focused work intervals.",
+          text: "Developed a technique involving 25-minute focused work intervals.",
           options: [
             { label: "A", text: "Timothy Pychyl" },
             { label: "B", text: "Piers Steel" },
@@ -525,7 +525,7 @@ Despite extensive research progress, procrastination remains an area of active i
         {
           id: "r9q40",
           kind: "person-match",
-          text: "Q40. Demonstrated that kindness toward oneself reduces future procrastination.",
+          text: "Demonstrated that kindness toward oneself reduces future procrastination.",
           options: [
             { label: "A", text: "Timothy Pychyl" },
             { label: "B", text: "Piers Steel" },

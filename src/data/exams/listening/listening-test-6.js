@@ -4,7 +4,7 @@
 const listeningTest6 = {
   id: "listening-test-6",
   type: "listening",
-  title: "Academic Listening — Practice Test 6",
+  title: "Academic Listening – Practice Test 6",
   description: "4 sections · 40 questions · 30 minutes. Dynamic Text-to-Speech audio reader with synced timer.",
   durationMin: 30,
   questions: 40,
@@ -14,7 +14,7 @@ const listeningTest6 = {
     // SECTION 1
     {
       id: "section-1",
-      title: "Section 1 — Opening a Bank Account",
+      title: "Section 1: Opening a Bank Account",
       description: "Answer the questions below by typing no more than TWO words and/or a number.",
       transcript: "Good morning, Northfield Bank, how may I assist you today? Hello, I would like to open a new current account please. Of course, I can help with that. May I have your full name? My name is Sophia Nakamura. Thank you. And could you please confirm your nationality? I am Japanese, but I have been living in the UK for three years. Noted. What is your current occupation? I work as a graphic designer at a creative agency. And what is your monthly salary approximately? My monthly salary is around two thousand eight hundred pounds. Thank you. Which type of account would you like to open? I would like your Premier Current Account. Excellent choice. That account offers a free overdraft facility up to five hundred pounds. Will you be requesting a debit card? Yes, I need both a debit card and a chequebook. Noted. The debit card is normally delivered within five business days. What is your current residential address? I live at 42 Pine Street, Manchester, postcode M14 7HQ. And finally, we require two forms of identification. What can you provide? I have my passport and a recent utility bill from last month. Those are both acceptable. Your account will be fully active within twenty-four hours of document verification.",
       questions: [
@@ -33,8 +33,8 @@ const listeningTest6 = {
     // SECTION 2
     {
       id: "section-2",
-      title: "Section 2 — Community Theatre Workshop",
-      description: "Answer the questions below by typing no more than THREE words.",
+      title: "Section 2: Community Theatre Workshop",
+      description: "Answer the questions below by typing no more than THREE words and/or a number.",
       transcript: "Welcome to the Willow Creek Community Theatre, I am Margaret, the artistic director, and today I will introduce our upcoming summer workshop programme. Our theatre was founded in 1978 as a non-profit organization dedicated to bringing live performance to our rural community. Our summer workshop runs for six weeks starting on the twentieth of June and ending on the first of August. The workshop is open to participants aged between twelve and eighteen years old, and we welcome both beginners and those with previous acting experience. The total fee for the entire programme is just one hundred and fifty pounds, which is heavily subsidized by our local arts council. All sessions will be held in our main performance hall on Tuesday and Thursday evenings from six PM to nine PM. Our lead instructor is James Patterson, a professional actor with over twenty years of experience in both theatre and television. During the first three weeks, participants will focus on essential skills such as voice projection and physical movement. The final weeks will concentrate on rehearsing scenes from a Shakespeare play, specifically Romeo and Juliet. At the end of the workshop, participants will perform a public showcase for family and friends on the final Saturday. The showcase will take place in our outdoor amphitheatre, which can seat up to two hundred and fifty audience members. All participants will receive a certificate of completion and a professional headshot photograph. To register, please complete the application form available on our website, and the registration deadline is the first of May.",
       questions: [
         { id: "l6q11", text: "The theatre was founded in the year ______.", answer: "1978", explanation: "Willow Creek Theatre was founded in 1978." },
@@ -52,8 +52,8 @@ const listeningTest6 = {
     // SECTION 3
     {
       id: "section-3",
-      title: "Section 3 — Environmental Science Project",
-      description: "Answer the questions below using no more than TWO words.",
+      title: "Section 3: Environmental Science Project",
+      description: "Answer the questions below using no more than TWO words and/or a number.",
       transcript: "Hi Professor Lee, we are here to discuss the progress on our environmental science research project. Great, which topic did you finally decide on? We decided to investigate the effect of air pollution on urban bird populations. That is excellent and highly relevant. Which city have you chosen as your study location? We selected London as our primary case study. What specific bird species are you focusing on? Our research targets three common urban species, specifically pigeons, sparrows, and starlings. How are you measuring air pollution levels? We are using the official data from the London Air Quality Network, which has sensors throughout the city. What time period will your study cover? We are analyzing data from the past ten years to identify long-term trends. Interesting approach. How are you counting the bird populations? We are using citizen science data collected through the eBird mobile application, which has thousands of volunteer contributors. What is your hypothesis? Our hypothesis is that bird populations will decline most sharply in areas with the highest nitrogen dioxide levels. What statistical method are you using? We are applying regression analysis to measure correlations between pollution and population changes. When is the research proposal due? Professor Chen needs the full proposal by the twenty-fifth of January. And when will we present our findings? The final presentation is scheduled for the twelfth of April at the Environmental Science Symposium.",
       questions: [
         { id: "l6q21", text: "The project investigates air pollution's effect on ______ bird populations.", answer: "urban", explanation: "The focus is urban bird populations." },
@@ -71,8 +71,8 @@ const listeningTest6 = {
     // SECTION 4
     {
       id: "section-4",
-      title: "Section 4 — The Science of Volcanoes",
-      description: "Answer the questions below by typing ONE word only.",
+      title: "Section 4: The Science of Volcanoes",
+      description: "Answer the questions below by typing ONE word and/or a number.",
       transcript: "Welcome to today's lecture on volcanology, the scientific study of volcanoes. A volcano is essentially an opening in the Earth's crust through which molten rock, ash, and gases escape from deep below the surface. The molten rock found beneath the Earth's surface is called magma, and once it erupts and reaches the surface, it is renamed lava. There are approximately fifteen hundred potentially active volcanoes in the world today, with most of them located along a horseshoe-shaped region in the Pacific Ocean known as the Ring of Fire. Volcanoes are classified into three main types based on their shape and eruption style. The first type is called a shield volcano, which has broad, gently sloping sides formed by fluid lava flows. Shield volcanoes are famously found in Hawaii, where Mauna Loa stands as the world's largest active volcano. The second type is the stratovolcano, which is characterized by its steep, cone-shaped profile and alternating layers of lava and ash. Mount Vesuvius in Italy is one of the most famous stratovolcanoes, having destroyed the ancient Roman city of Pompeii in the year 79 AD. The third type is the cinder cone, which is the simplest and smallest kind of volcano. The deadliest volcanic eruption in recorded history was that of Mount Tambora in Indonesia, which erupted in 1815 and caused the following year to be known as the Year Without a Summer. Modern volcanologists use sophisticated instruments called seismographs to detect underground tremors that often indicate an impending eruption. They also measure the release of a specific gas called sulphur, which increases significantly before most eruptions. Today, approximately five hundred million people worldwide live within the dangerous zone of an active volcano, making volcanic monitoring one of the most critical fields in modern geoscience.",
       questions: [
         { id: "l6q31", text: "Molten rock below the surface is called ______.", answer: "magma", explanation: "Magma is the term for underground molten rock." },

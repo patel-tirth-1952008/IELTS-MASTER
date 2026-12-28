@@ -2,7 +2,7 @@ export default {
   "id": "speaking-test-1",
   "type": "speaking",
   "title": "Speaking Practice Test 1",
-  "description": "Full Speaking Test 1: Part 1 interview, Part 2 cue card, Part 3 discussion. Record or type — AI feedback.",
+  "description": "Full Speaking Test 1: Part 1 interview, Part 2 cue card, Part 3 discussion. Record or type – AI feedback.",
   "durationMin": 14,
   "questions": 3,
   "difficulty": "Easy",

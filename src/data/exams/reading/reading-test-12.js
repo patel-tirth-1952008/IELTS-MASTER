@@ -4,7 +4,7 @@
 const readingTest12 = {
   id: "reading-test-12",
   type: "reading",
-  title: "Academic Reading — Practice Test 12",
+  title: "Academic Reading – Practice Test 12",
   description: "3 passages · 40 questions · 60 minutes. Full-length IELTS Academic Reading simulation.",
   durationMin: 60,
   questions: 40,
@@ -13,7 +13,7 @@ const readingTest12 = {
     // PASSAGE 1
     {
       id: "passage-1",
-      title: "Passage 1 — The Remarkable Intelligence of Octopuses",
+      title: "Passage 1: The Remarkable Intelligence of Octopuses",
       content: `Among the many extraordinary creatures that inhabit our planet's oceans, few have captured the imagination of scientists and the public quite like the octopus. These soft-bodied marine animals, which belong to a group called cephalopods, display levels of intelligence and problem-solving abilities that have led many researchers to describe them as the closest thing to intelligent alien life we are ever likely to encounter on Earth. Their cognitive abilities are particularly fascinating because they evolved along an entirely separate evolutionary path from the vertebrates whose intelligence we typically study.
 
 The octopus brain is unlike anything found in the vertebrate world. While humans and other mammals have centralised brains, an octopus has approximately five hundred million neurons distributed throughout its body, with about two thirds of these neurons located in its eight arms rather than its central brain. This means that each arm essentially possesses its own miniature nervous system capable of making decisions independently, allowing an octopus to perform multiple complex tasks simultaneously without conscious central coordination.
@@ -48,7 +48,7 @@ Ethical considerations have also emerged as octopus intelligence becomes better 
     // PASSAGE 2
     {
       id: "passage-2",
-      title: "Passage 2 — The Rise of Vertical Farming",
+      title: "Passage 2: The Rise of Vertical Farming",
       content: `The global food system faces unprecedented challenges in the twenty-first century. By 2050, the world's population is projected to reach nearly ten billion people, requiring a dramatic increase in food production from an agricultural sector already strained by climate change, water scarcity, and the degradation of arable land. In response to these converging crises, a revolutionary approach called vertical farming has emerged as a potentially transformative solution, promising to grow more food in less space while using significantly fewer resources than traditional agriculture.
 
 Vertical farming is the practice of growing crops in stacked layers inside controlled indoor environments, typically within converted warehouses, shipping containers, or purpose-built high-rise facilities. Unlike traditional agriculture, which depends on sunlight, soil, and natural weather patterns, vertical farms use artificial LED lighting, nutrient-rich water solutions, and precisely controlled climate conditions to grow plants year-round, regardless of external weather or season. This approach, pioneered in the early 2000s by Columbia University professor Dickson Despommier, has evolved from a theoretical concept into a rapidly expanding commercial industry worth billions of dollars.
@@ -83,7 +83,7 @@ Looking toward the future, researchers and industry leaders are exploring variou
     // PASSAGE 3
     {
       id: "passage-3",
-      title: "Passage 3 — The Science of Human Memory",
+      title: "Passage 3: The Science of Human Memory",
       content: `Memory is perhaps the most fundamental aspect of human consciousness, enabling us to learn from experience, maintain our sense of personal identity, and navigate the complex social world around us. Despite its central importance to human existence, the scientific understanding of how memory actually works has evolved dramatically over the past century, revealing a system far more complex and surprising than researchers initially believed. Modern neuroscience has demonstrated that memory is not a single faculty but rather an intricate collection of distinct systems that work together to encode, store, and retrieve different types of information.
 
 The modern classification of human memory divides it into several distinct categories based on both duration and content. The most basic distinction is between short-term memory, which holds information for approximately twenty to thirty seconds, and long-term memory, which can preserve information for days, years, or even an entire lifetime. Short-term memory has a notoriously limited capacity, with research by American psychologist George Miller in 1956 famously establishing that most people can hold only about seven items in their short-term memory at any one time. More recent research has refined this estimate downward, suggesting the true capacity may be closer to four items.

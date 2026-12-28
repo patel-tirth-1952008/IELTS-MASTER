@@ -1,26 +1,9 @@
-import { SITE } from '@/lib/site';
+import { SITE } from "@/lib/site";
 
+// Account pages carry a noindex tag, so crawlers may open them and read it.
 export default function robots() {
   return {
-    rules: [
-      {
-        userAgent: '*',
-        allow: '/',
-        disallow: [
-          '/api/',
-          '/dashboard',
-          '/admin',
-          '/results',
-          '/reset-password',
-          '/forgot-password',
-          '/thank-you',
-        ],
-      },
-      // Google AdSense crawler — allow it to read every page it may show ads on.
-      { userAgent: 'Mediapartners-Google', allow: '/' },
-      { userAgent: 'Googlebot', allow: '/' },
-    ],
+    rules: [{ userAgent: "*", allow: "/", disallow: ["/api/", "/results"] }],
     sitemap: `${SITE.url}/sitemap.xml`,
-    host: SITE.url,
   };
 }

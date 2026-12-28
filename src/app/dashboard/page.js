@@ -1,183 +1,96 @@
 "use client";
-import AdBanner from '@/components/AdBanner';
 
-import { useEffect } from "react";
 import Link from "next/link";
-import dynamic from "next/dynamic";
-import { useRouter } from "next/navigation";
-
-import Breadcrumbs from "@/components/Breadcrumbs";
-import ScoreCard from "@/components/ScoreCard";
-import XPBar from "@/components/XPBar";
+import RequireUser from "@/components/RequireUser";
+import ProgressChart from "@/components/ProgressChart";
 import { useUser } from "@/components/UserProvider";
-import { Flame, BookOpen, PenLine, Headphones, Mic, ArrowUpRight, Lightbulb } from "lucide-react";
+import { describeExam } from "@/lib/labels";
 
-// Charts are the heaviest dependency on this page (Chart.js ≈ 70 kB), so they
-// load lazily *after* the numbers are on screen. The fixed-height skeleton
-// reserves the exact space, so nothing jumps when they arrive.
-const chartSkeleton = () => <div className="skeleton h-64 rounded-2xl" />;
-const BandChart = dynamic(() => import("@/components/BandChart"), {
-  ssr: false,
-  loading: chartSkeleton,
-});
-const ProgressChart = dynamic(() => import("@/components/ProgressChart"), {
-  ssr: false,
-  loading: chartSkeleton,
-});
+const SKILLS = [["reading", "Reading"], ["listening", "Listening"], ["writing", "Writing"], ["speaking", "Speaking"]];
+const date = (d) => new Date(d).toLocaleDateString(undefined, { day: "numeric", month: "short" });
 
-const QUICK = [
-  { href: "/reading", icon: BookOpen, label: "Reading test" },
-  { href: "/writing", icon: PenLine, label: "Writing test" },
-  { href: "/listening", icon: Headphones, label: "Listening test" },
-  { href: "/speaking", icon: Mic, label: "Speaking test" },
-];
-
-const SKILLS = [
-  { key: "readingAvg", label: "Reading", href: "/reading" },
-  { key: "writingAvg", label: "Writing", href: "/writing" },
-  { key: "listeningAvg", label: "Listening", href: "/listening" },
-  { key: "speakingAvg", label: "Speaking", href: "/speaking" },
-];
-
-export default function DashboardPage() {
-  // Session comes from the shared context: one fetch per browser session,
-  // shared with the navbar — this page no longer re-requests it.
-  const { ready, authenticated, user, stats, recent } = useUser();
-  const router = useRouter();
-
-  useEffect(() => {
-    if (ready && !authenticated) router.replace("/login");
-  }, [ready, authenticated, router]);
-
-  if (!ready || !authenticated) {
-    return (
-      <div className="min-h-screen bg-[#FCF9F2]">
-        
-        <main className="page-wrap space-y-4 py-10">
-          <div className="skeleton h-10 w-64 rounded-xl" />
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {[0, 1, 2, 3].map((i) => (
-              <div key={i} className="skeleton h-36 rounded-2xl" />
-            ))}
-          </div>
-          <div className="skeleton h-64 rounded-2xl" />
-          <div className="max-w-7xl mx-auto px-4 my-6"><AdBanner /></div>
-</main>
-      </div>
-    );
-  }
-
-  const s = stats ?? {};
-  const target = user?.targetBand ?? 7.5;
-
-  // Weakest scored skill → one concrete next step (actionable, not chatty).
-  const scored = SKILLS.filter((sk) => (s[sk.key] ?? 0) > 0);
-  const weakest = scored.length
-    ? scored.reduce((min, sk) => ((s[sk.key] ?? 0) < (s[min.key] ?? 0) ? sk : min), scored[0])
-    : null;
+function Dashboard() {
+  const { user, stats, recent } = useUser();
+  const target = user.targetBand ?? 7;
+  const bands = SKILLS.map(([key, name]) => ({ key, name, band: stats?.[`${key}Avg`] ?? null }));
+  const tried = bands.filter((b) => b.band !== null);
+  const untried = bands.find((b) => b.band === null);
+  const weakest = tried.length ? tried.reduce((a, b) => (b.band < a.band ? b : a)) : null;
+  const next = !tried.length ? bands[0] : untried ?? weakest;
 
   return (
-    <div className="min-h-screen bg-[#FCF9F2]">
-      
-      <main id="main" className="page-wrap py-10">
-        <Breadcrumbs trail={[{ label: "Dashboard" }]} />
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <h1 className="type-h1">Hello, {user?.name?.split(" ")[0] || "Student"} 👋</h1>
-            <p className="type-lead mt-1">
-              Target band <span className="type-score">{target}</span> ·{" "}
-              <span className="type-score">{s.totalTests ?? 0}</span> tests taken
-            </p>
-          </div>
-          <span className="badge-yellow !py-1.5 !text-sm">
-            <Flame size={16} strokeWidth={1.75} /> {s.studyStreak ?? 0}-day streak
-          </span>
+    <div className="page-wrap py-8 sm:py-10">
+      <div className="flex flex-wrap items-end justify-between gap-3">
+        <h1 className="type-h1">Hello, {user.name?.split(" ")[0] ?? "there"}</h1>
+        <Link href="/account" className="link">Account and privacy</Link>
+      </div>
+
+      <section className="warm-card mt-6 p-5 sm:p-7">
+        <h2 className="type-h3">
+          {!tried.length ? "Start with a reading test" : untried ? `You have not tried ${untried.name.toLowerCase()} yet` : `${weakest.name} is your lowest band`}
+        </h2>
+        <p className="mt-1">
+          {!tried.length
+            ? "It takes up to an hour and shows your level. Your bands will appear here."
+            : untried
+              ? "Try all four skills once, so you know where to spend your time."
+              : `You average ${weakest.band.toFixed(1)}. Raising your lowest skill is usually the quickest way to a higher overall band.`}
+        </p>
+        <Link href={`/${next.key}`} className="btn-primary mt-4">Practise {next.name.toLowerCase()}</Link>
+      </section>
+
+      <section className="mt-8">
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <h2 className="type-h2">Your average bands</h2>
+          <p className="text-sm">Goal <strong className="text-ink">{target}</strong>{stats?.studyStreak > 1 ? `. ${stats.studyStreak} days in a row` : ""}</p>
         </div>
-
-        <div className="mt-6">
-          <XPBar value={s.averageBand ?? 0} target={target} />
-        </div>
-
-        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <ScoreCard label="Reading" band={s.readingAvg ?? 0} />
-          <ScoreCard label="Writing" band={s.writingAvg ?? 0} />
-          <ScoreCard label="Listening" band={s.listeningAvg ?? 0} />
-          <ScoreCard label="Speaking" band={s.speakingAvg ?? 0} />
-        </div>
-
-        {weakest && (
-          <div className="warm-card mt-6 flex flex-wrap items-center gap-3 p-5">
-            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#FEF3C7]">
-              <Lightbulb size={18} strokeWidth={1.75} className="text-[#B45309]" />
-            </span>
-            <p className="type-body">
-              <strong className="font-bold text-slate-900">Next best step:</strong> your{" "}
-              {weakest.label.toLowerCase()} average is{" "}
-              <span className="type-score">{s[weakest.key]}</span> — a focused session there
-              moves your overall band fastest.
-            </p>
-            <Link href={weakest.href} className="btn-primary ml-auto !px-4 !py-2 text-sm">
-              Practise {weakest.label.toLowerCase()}
-            </Link>
-          </div>
-        )}
-
-        <div className="mt-6 grid gap-4 lg:grid-cols-2">
-          <div className="warm-card p-6">
-            <h2 className="type-h3">Skill radar</h2>
-            <div className="mt-2">
-              <BandChart stats={s} />
+        <dl className="mt-3 divide-y divide-line border-y border-line">
+          {bands.map((b) => (
+            <div key={b.key} className="grid grid-cols-[6.5rem_1fr_3.5rem] items-center gap-4 py-3">
+              <dt className="font-bold text-ink">{b.name}</dt>
+              <dd className="relative h-2.5 rounded-full bg-tint" aria-hidden="true">
+                <span className="absolute inset-y-0 left-0 rounded-full bg-amber-500" style={{ width: `${((b.band ?? 0) / 9) * 100}%` }} />
+                <span className="absolute -inset-y-1 w-0.5 bg-ink" style={{ left: `${(target / 9) * 100}%` }} />
+              </dd>
+              <dd className="type-score text-right text-xl">{b.band !== null ? b.band.toFixed(1) : <span className="text-sm font-normal text-muted">None</span>}</dd>
             </div>
-          </div>
-          <div className="warm-card p-6">
-            <h2 className="type-h3">Progress over time</h2>
-            <div className="mt-2">
-              <ProgressChart recent={recent} />
-            </div>
-          </div>
-        </div>
+          ))}
+        </dl>
+        <p className="mt-2 text-sm text-muted">The upright line marks your goal.{tried.length === 4 ? ` Your estimated overall band is ${stats.averageBand?.toFixed(1)}.` : ""}</p>
+      </section>
 
-        <div className="mt-6 grid gap-4 lg:grid-cols-2">
-          <div className="warm-card p-6">
-            <h2 className="type-h3">Quick actions</h2>
-            <div className="mt-3 grid gap-2 sm:grid-cols-2">
-              {QUICK.map(({ href, icon: Icon, label }) => (
-                <div key={href} className="relative">
-                  <div className="flex items-center gap-2 rounded-xl border border-[#EBE3D5] bg-[#FCF9F2] px-4 py-3 text-sm font-bold text-slate-800">
-                    <Icon size={16} strokeWidth={1.75} className="text-[#B45309]" />
-                    {label}
-                    <ArrowUpRight size={14} strokeWidth={1.75} className="ml-auto text-slate-400" />
-                  </div>
-                  <Link href={href} className="absolute inset-0 z-10 rounded-2xl" aria-label={label} />
-                </div>
+      <div className="mt-10 grid gap-10 lg:grid-cols-2">
+        <section className="min-w-0">
+          <h2 className="type-h2">Recent tests</h2>
+          {recent.length === 0 ? (
+            <div className="mt-3 rounded-lg border border-dashed border-line p-6">
+              <p className="font-bold text-ink">Nothing here yet</p>
+              <p className="mt-1">Every test you finish while signed in is saved here with its answers.</p>
+              <Link href="/practice" className="btn-secondary mt-4">Choose a test</Link>
+            </div>
+          ) : (
+            <ul className="mt-3 divide-y divide-line border-y border-line">
+              {recent.map((r) => (
+                <li key={r.id}>
+                  <Link href={`/results?id=${r.id}`} className="group flex items-baseline gap-4 py-3">
+                    <span className="min-w-0 flex-1 font-bold text-ink group-hover:text-brand group-hover:underline">{describeExam(r.examType, r.examId).name}</span>
+                    <span className="text-sm text-muted">{date(r.createdAt)}</span>
+                    <span className="font-bold tabular-nums text-ink">Band {r.bandScore ?? "none"}</span>
+                  </Link>
+                </li>
               ))}
-            </div>
-          </div>
-          <div className="warm-card p-6">
-            <h2 className="type-h3">Recent activity</h2>
-            {recent.length === 0 ? (
-              <p className="type-body mt-3">
-                No tests yet.{" "}
-                <Link href="/practice/reading" className="font-semibold text-[#B45309] underline">
-                  Take your first reading test
-                </Link>{" "}
-                to light up this dashboard.
-              </p>
-            ) : (
-              <ul className="mt-3 divide-y divide-[#EBE3D5]">
-                {recent.map((r) => (
-                  <li key={r.id} className="flex items-center justify-between py-2.5 text-sm">
-                    <span className="font-semibold capitalize text-slate-700">
-                      {r.examType} {r.examId ? <span className="text-slate-400">· {r.examId}</span> : ""}
-                    </span>
-                    <span className="badge-blue">Band {r.bandScore ?? "—"}</span>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </div>
-        </div>
-      </main>
+            </ul>
+          )}
+        </section>
+        <section className="min-w-0">
+          <h2 className="type-h2">Your last bands</h2>
+          <ProgressChart recent={recent} target={target} />
+        </section>
+      </div>
     </div>
   );
+}
+
+export default function DashboardPage() {
+  return <RequireUser><Dashboard /></RequireUser>;
 }

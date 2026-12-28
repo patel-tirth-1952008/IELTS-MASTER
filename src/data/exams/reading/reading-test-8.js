@@ -7,7 +7,7 @@
 const readingTest8 = {
   id: "reading-test-8",
   type: "reading",
-  title: "Academic Reading — Practice Test 8",
+  title: "Academic Reading – Practice Test 8",
   description:
     "3 passages · 40 questions · 60 minutes. Complete Academic format: Deep-sea biology, EV industry evolution, and positive psychology.",
   durationMin: 60,
@@ -15,7 +15,7 @@ const readingTest8 = {
   difficulty: "Hard",
   passages: [
     // ============================================================
-    // PASSAGE 1 — The Hidden World of Deep Ocean Life (Q1 - Q13)
+    // PASSAGE 1 – The Hidden World of Deep Ocean Life (Q1 - Q13)
     // ============================================================
     {
       id: "p1",
@@ -35,11 +35,11 @@ The pharmaceutical potential of deep-sea organisms represents one of the most pr
 Despite its remoteness, the deep sea faces growing threats from human activity. Commercial deep-sea fishing, particularly bottom trawling, destroys ancient coral ecosystems that have taken thousands of years to form. Rising interest in deep-sea mining for valuable metals and rare earth elements threatens to devastate pristine seabed habitats before scientists even have the opportunity to study them. Climate change is causing ocean acidification and altering deep currents, with consequences that remain poorly understood. Marine biologists are urgently calling for international treaties to protect these fragile and poorly understood ecosystems before irreplaceable species vanish forever.`,
 
       questions: [
-        // Q1-5 — Sentence Completion (ONE WORD ONLY)
+        // Q1-5 – Sentence Completion (ONE WORD ONLY)
         {
           id: "r8q1",
           kind: "sentence-completion",
-          text: "Q1. The deep sea covers more than 65 percent of the Earth's ______.",
+          text: "The deep sea covers more than 65 percent of the Earth's ______.",
           hint: "ONE WORD ONLY",
           answer: ["surface"],
           explanation: "Paragraph 1 states it covers more than 65% of our planet's surface.",
@@ -47,7 +47,7 @@ Despite its remoteness, the deep sea faces growing threats from human activity. 
         {
           id: "r8q2",
           kind: "sentence-completion",
-          text: "Q2. Sunlight does not reach below approximately ______ metres.",
+          text: "Sunlight does not reach below approximately ______ metres.",
           hint: "ONE WORD OR NUMBER",
           answer: ["1000", "1,000"],
           explanation: "Paragraph 2 states sunlight never penetrates below approximately 1,000 metres.",
@@ -55,7 +55,7 @@ Despite its remoteness, the deep sea faces growing threats from human activity. 
         {
           id: "r8q3",
           kind: "sentence-completion",
-          text: "Q3. The 1977 discoveries were made from the submersible named ______.",
+          text: "The 1977 discoveries were made from the submersible named ______.",
           hint: "ONE WORD ONLY",
           answer: ["Alvin"],
           explanation: "Paragraph 3 refers to the submersible Alvin.",
@@ -63,7 +63,7 @@ Despite its remoteness, the deep sea faces growing threats from human activity. 
         {
           id: "r8q4",
           kind: "sentence-completion",
-          text: "Q4. Bacteria at deep-sea vents produce food through a process called ______.",
+          text: "Bacteria at deep-sea vents produce food through a process called ______.",
           hint: "ONE WORD ONLY",
           answer: ["chemosynthesis"],
           explanation: "Paragraph 4 describes chemosynthesis as the process.",
@@ -71,17 +71,17 @@ Despite its remoteness, the deep sea faces growing threats from human activity. 
         {
           id: "r8q5",
           kind: "sentence-completion",
-          text: "Q5. Approximately 90 percent of deep-sea creatures use ______ to produce their own light.",
+          text: "Approximately 90 percent of deep-sea creatures use ______ to produce their own light.",
           hint: "ONE WORD ONLY",
           answer: ["bioluminescence"],
           explanation: "Paragraph 5 identifies bioluminescence as the light-producing process.",
         },
 
-        // Q6-9 — True / False / Not Given
+        // Q6-9 – True / False / Not Given
         {
           id: "r8q6",
           kind: "tfng",
-          text: "Q6. Humans have explored over half of the deep seafloor directly.",
+          text: "Humans have explored over half of the deep seafloor directly.",
           answer: "False",
           options: ["True", "False", "Not Given"],
           explanation: "Paragraph 1 states less than 5 percent of the deep seafloor has been observed.",
@@ -89,7 +89,7 @@ Despite its remoteness, the deep sea faces growing threats from human activity. 
         {
           id: "r8q7",
           kind: "tfng",
-          text: "Q7. Deep-sea temperatures regularly exceed 20 degrees Celsius.",
+          text: "Deep-sea temperatures regularly exceed 20 degrees Celsius.",
           answer: "False",
           options: ["True", "False", "Not Given"],
           explanation: "Paragraph 2 states temperatures are typically between 2 and 4 degrees Celsius.",
@@ -97,7 +97,7 @@ Despite its remoteness, the deep sea faces growing threats from human activity. 
         {
           id: "r8q8",
           kind: "tfng",
-          text: "Q8. The giant tube worms around hydrothermal vents are longer than two metres.",
+          text: "The giant tube worms around hydrothermal vents are longer than two metres.",
           answer: "True",
           options: ["True", "False", "Not Given"],
           explanation: "Paragraph 3 mentions giant tube worms over two metres long.",
@@ -105,17 +105,17 @@ Despite its remoteness, the deep sea faces growing threats from human activity. 
         {
           id: "r8q9",
           kind: "tfng",
-          text: "Q9. Deep-sea mining is currently banned under international law.",
+          text: "Deep-sea mining is currently banned under international law.",
           answer: "Not Given",
           options: ["True", "False", "Not Given"],
           explanation: "The text mentions interest in deep-sea mining but does not state whether it is banned.",
         },
 
-        // Q10-13 — Short Answer
+        // Q10-13 – Short Answer
         {
           id: "r8q10",
           kind: "short-answer",
-          text: "Q10. How many times greater is pressure at 4,000 metres compared to sea level?",
+          text: "How many times greater is pressure at 4,000 metres compared to sea level?",
           hint: "NO MORE THAN THREE WORDS AND/OR A NUMBER",
           answer: ["400 times", "over 400 times"],
           explanation: "Paragraph 2 states pressure exceeds 400 times atmospheric pressure.",
@@ -123,7 +123,7 @@ Despite its remoteness, the deep sea faces growing threats from human activity. 
         {
           id: "r8q11",
           kind: "short-answer",
-          text: "Q11. What gases do vent bacteria convert into chemical energy?",
+          text: "What gases do vent bacteria convert into chemical energy?",
           hint: "NO MORE THAN THREE WORDS",
           answer: ["hydrogen sulphide and methane", "hydrogen sulfide methane"],
           explanation: "Paragraph 4 names hydrogen sulphide and methane.",
@@ -131,7 +131,7 @@ Despite its remoteness, the deep sea faces growing threats from human activity. 
         {
           id: "r8q12",
           kind: "short-answer",
-          text: "Q12. What is the name of the cancer-fighting drug derived from deep-sea organisms?",
+          text: "What is the name of the cancer-fighting drug derived from deep-sea organisms?",
           hint: "ONE WORD ONLY",
           answer: ["Yondelis"],
           explanation: "Paragraph 6 mentions Yondelis for soft tissue sarcoma.",
@@ -139,7 +139,7 @@ Despite its remoteness, the deep sea faces growing threats from human activity. 
         {
           id: "r8q13",
           kind: "short-answer",
-          text: "Q13. What fishing method destroys ancient deep-sea coral ecosystems?",
+          text: "What fishing method destroys ancient deep-sea coral ecosystems?",
           hint: "NO MORE THAN TWO WORDS",
           answer: ["bottom trawling", "trawling"],
           explanation: "Paragraph 7 states bottom trawling destroys ancient coral ecosystems.",
@@ -148,7 +148,7 @@ Despite its remoteness, the deep sea faces growing threats from human activity. 
     },
 
     // ============================================================
-    // PASSAGE 2 — The History and Future of Electric Vehicles (Q14 - Q26)
+    // PASSAGE 2 – The History and Future of Electric Vehicles (Q14 - Q26)
     // ============================================================
     {
       id: "p2",
@@ -185,11 +185,11 @@ Despite its remoteness, the deep sea faces growing threats from human activity. 
       ],
 
       questions: [
-        // Q14-18 — Paragraph Matching (A-G)
+        // Q14-18 – Paragraph Matching (A-G)
         {
           id: "r8q14",
           kind: "paragraph-match",
-          text: "Q14. Future innovations that might remove the need for personal car ownership.",
+          text: "Future innovations that might remove the need for personal car ownership.",
           options: [
             { label: "A", text: "Early 1800s electric vehicle origins" },
             { label: "B", text: "20th century niche applications" },
@@ -205,7 +205,7 @@ Despite its remoteness, the deep sea faces growing threats from human activity. 
         {
           id: "r8q15",
           kind: "paragraph-match",
-          text: "Q15. The impact of the 1973 oil crisis on electric vehicle interest.",
+          text: "The impact of the 1973 oil crisis on electric vehicle interest.",
           options: [
             { label: "A", text: "Early 1800s electric vehicle origins" },
             { label: "B", text: "20th century niche applications" },
@@ -221,7 +221,7 @@ Despite its remoteness, the deep sea faces growing threats from human activity. 
         {
           id: "r8q16",
           kind: "paragraph-match",
-          text: "Q16. Concerns about ethical sourcing of raw materials for batteries.",
+          text: "Concerns about ethical sourcing of raw materials for batteries.",
           options: [
             { label: "A", text: "Early 1800s electric vehicle origins" },
             { label: "B", text: "20th century niche applications" },
@@ -237,7 +237,7 @@ Despite its remoteness, the deep sea faces growing threats from human activity. 
         {
           id: "r8q17",
           kind: "paragraph-match",
-          text: "Q17. A high-performance vehicle that showed EVs could outperform gasoline sports cars.",
+          text: "A high-performance vehicle that showed EVs could outperform gasoline sports cars.",
           options: [
             { label: "A", text: "Early 1800s electric vehicle origins" },
             { label: "B", text: "20th century niche applications" },
@@ -253,7 +253,7 @@ Despite its remoteness, the deep sea faces growing threats from human activity. 
         {
           id: "r8q18",
           kind: "paragraph-match",
-          text: "Q18. The country with the highest percentage of electric vehicle sales.",
+          text: "The country with the highest percentage of electric vehicle sales.",
           options: [
             { label: "A", text: "Early 1800s electric vehicle origins" },
             { label: "B", text: "20th century niche applications" },
@@ -267,11 +267,11 @@ Despite its remoteness, the deep sea faces growing threats from human activity. 
           explanation: "Paragraph E identifies Norway as the leader with 80+ percent EV sales.",
         },
 
-        // Q19-22 — Sentence Completion (NO MORE THAN TWO WORDS)
+        // Q19-22 – Sentence Completion (NO MORE THAN TWO WORDS)
         {
           id: "r8q19",
           kind: "sentence-completion",
-          text: "Q19. The first practical electric car was built by Scottish inventor Robert ______.",
+          text: "The first practical electric car was built by Scottish inventor Robert ______.",
           hint: "ONE WORD ONLY",
           answer: ["Anderson"],
           explanation: "Paragraph A credits Robert Anderson.",
@@ -279,7 +279,7 @@ Despite its remoteness, the deep sea faces growing threats from human activity. 
         {
           id: "r8q20",
           kind: "sentence-completion",
-          text: "Q20. Lithium-ion batteries were first commercialized by ______ in 1991.",
+          text: "Lithium-ion batteries were first commercialized by ______ in 1991.",
           hint: "ONE WORD ONLY",
           answer: ["Sony"],
           explanation: "Paragraph D states Sony commercialized lithium-ion in 1991.",
@@ -287,7 +287,7 @@ Despite its remoteness, the deep sea faces growing threats from human activity. 
         {
           id: "r8q21",
           kind: "sentence-completion",
-          text: "Q21. Battery production costs have fallen by ______ percent over the past decade.",
+          text: "Battery production costs have fallen by ______ percent over the past decade.",
           hint: "NO MORE THAN TWO WORDS AND/OR A NUMBER",
           answer: ["89 percent", "89%"],
           explanation: "Paragraph D mentions costs fell by 89 percent.",
@@ -295,17 +295,17 @@ Despite its remoteness, the deep sea faces growing threats from human activity. 
         {
           id: "r8q22",
           kind: "sentence-completion",
-          text: "Q22. China produces nearly ______ percent of all electric vehicles sold worldwide.",
+          text: "China produces nearly ______ percent of all electric vehicles sold worldwide.",
           hint: "NO MORE THAN TWO WORDS AND/OR A NUMBER",
           answer: ["60 percent", "60%"],
           explanation: "Paragraph E states China produces nearly 60% of EVs.",
         },
 
-        // Q23-26 — Short Answer
+        // Q23-26 – Short Answer
         {
           id: "r8q23",
           kind: "short-answer",
-          text: "Q23. In what year was Henry Ford's Model T mass-produced?",
+          text: "In what year was Henry Ford's Model T mass-produced?",
           hint: "ONE WORD OR NUMBER",
           answer: ["1908"],
           explanation: "Paragraph A states the Model T was produced in 1908.",
@@ -313,7 +313,7 @@ Despite its remoteness, the deep sea faces growing threats from human activity. 
         {
           id: "r8q24",
           kind: "short-answer",
-          text: "Q24. How many seconds did the Tesla Roadster take to reach 100 km/h?",
+          text: "How many seconds did the Tesla Roadster take to reach 100 km/h?",
           hint: "NO MORE THAN THREE WORDS AND/OR A NUMBER",
           answer: ["under four seconds", "under 4 seconds", "4 seconds"],
           explanation: "Paragraph C states acceleration was under four seconds.",
@@ -321,7 +321,7 @@ Despite its remoteness, the deep sea faces growing threats from human activity. 
         {
           id: "r8q25",
           kind: "short-answer",
-          text: "Q25. How many electric vehicles were sold globally in 2023?",
+          text: "How many electric vehicles were sold globally in 2023?",
           hint: "NO MORE THAN THREE WORDS AND/OR A NUMBER",
           answer: ["14 million", "over 14 million"],
           explanation: "Paragraph E states over 14 million EVs were sold in 2023.",
@@ -329,7 +329,7 @@ Despite its remoteness, the deep sea faces growing threats from human activity. 
         {
           id: "r8q26",
           kind: "short-answer",
-          text: "Q26. By what year does the IEA project EVs to be 60% of new car sales?",
+          text: "By what year does the IEA project EVs to be 60% of new car sales?",
           hint: "ONE WORD OR NUMBER",
           answer: ["2030"],
           explanation: "Paragraph G mentions the 2030 projection.",
@@ -338,7 +338,7 @@ Despite its remoteness, the deep sea faces growing threats from human activity. 
     },
 
     // ============================================================
-    // PASSAGE 3 — The Science of Happiness (Q27 - Q40)
+    // PASSAGE 3 – The Science of Happiness (Q27 - Q40)
     // ============================================================
     {
       id: "p3",
@@ -372,11 +372,11 @@ Despite these important insights, happiness researchers emphasize that the field
       ],
 
       questions: [
-        // Q27-30 — Multiple Choice
+        // Q27-30 – Multiple Choice
         {
           id: "r8q27",
           kind: "mcq",
-          text: "Q27. According to Martin Seligman, traditional psychology was overly focused on:",
+          text: "According to Martin Seligman, traditional psychology was overly focused on:",
           answer: "B",
           options: [
             { label: "A", text: "scientific experiments." },
@@ -389,7 +389,7 @@ Despite these important insights, happiness researchers emphasize that the field
         {
           id: "r8q28",
           kind: "mcq",
-          text: "Q28. According to Lyubomirsky's research, what percentage of happiness comes from external circumstances?",
+          text: "According to Lyubomirsky's research, what percentage of happiness comes from external circumstances?",
           answer: "A",
           options: [
             { label: "A", text: "About 10 percent." },
@@ -402,7 +402,7 @@ Despite these important insights, happiness researchers emphasize that the field
         {
           id: "r8q29",
           kind: "mcq",
-          text: "Q29. The Kahneman and Deaton study found that income increases happiness only up to:",
+          text: "The Kahneman and Deaton study found that income increases happiness only up to:",
           answer: "C",
           options: [
             { label: "A", text: "25,000 US dollars annually." },
@@ -415,7 +415,7 @@ Despite these important insights, happiness researchers emphasize that the field
         {
           id: "r8q30",
           kind: "mcq",
-          text: "Q30. Which countries consistently rank highest in global happiness rankings?",
+          text: "Which countries consistently rank highest in global happiness rankings?",
           answer: "D",
           options: [
             { label: "A", text: "Southern European countries." },
@@ -426,48 +426,48 @@ Despite these important insights, happiness researchers emphasize that the field
           explanation: "Paragraph 8 identifies Nordic nations including Finland, Denmark, and Norway as top-ranked.",
         },
 
-        // Q31-35 — Summary Completion with Word Bank
+        // Q31-35 – Summary Completion with Word Bank
         {
           id: "r8q31",
           kind: "summary-wordbank",
-          text: "Q31. Happiness summary: Approximately 50 percent of happiness variation is determined by ______ factors.",
+          text: "Happiness summary: Approximately 50 percent of happiness variation is determined by ______ factors.",
           answer: "C",
           explanation: "Paragraph 3 states genetic factors influence 50% of variation (C: genetic).",
         },
         {
           id: "r8q32",
           kind: "summary-wordbank",
-          text: "Q32. The Harvard Study found that quality close ______ predict life satisfaction best.",
+          text: "The Harvard Study found that quality close ______ predict life satisfaction best.",
           answer: "A",
           explanation: "Paragraph 4 emphasises close relationships (A: relationships).",
         },
         {
           id: "r8q33",
           kind: "summary-wordbank",
-          text: "Q33. Beyond a threshold, additional ______ no longer produces daily happiness gains.",
+          text: "Beyond a threshold, additional ______ no longer produces daily happiness gains.",
           answer: "B",
           explanation: "Paragraph 5 shows money's limited impact beyond $75,000 (B: money).",
         },
         {
           id: "r8q34",
           kind: "summary-wordbank",
-          text: "Q34. Csikszentmihalyi's concept of ______ describes deep absorption in challenging activities.",
+          text: "Csikszentmihalyi's concept of ______ describes deep absorption in challenging activities.",
           answer: "F",
           explanation: "Paragraph 7 defines flow (F: flow).",
         },
         {
           id: "r8q35",
           kind: "summary-wordbank",
-          text: "Q35. Writing down things one is grateful for is a practice known as ______ journaling.",
+          text: "Writing down things one is grateful for is a practice known as ______ journaling.",
           answer: "G",
           explanation: "Paragraph 6 refers to gratitude journaling (G: gratitude).",
         },
 
-        // Q36-40 — Person Matching
+        // Q36-40 – Person Matching
         {
           id: "r8q36",
           kind: "person-match",
-          text: "Q36. Formally founded the field of positive psychology in 1998.",
+          text: "Formally founded the field of positive psychology in 1998.",
           options: [
             { label: "A", text: "Martin Seligman" },
             { label: "B", text: "Sonja Lyubomirsky" },
@@ -481,7 +481,7 @@ Despite these important insights, happiness researchers emphasize that the field
         {
           id: "r8q37",
           kind: "person-match",
-          text: "Q37. Found that intentional behaviours determine around 40 percent of happiness.",
+          text: "Found that intentional behaviours determine around 40 percent of happiness.",
           options: [
             { label: "A", text: "Martin Seligman" },
             { label: "B", text: "Sonja Lyubomirsky" },
@@ -495,7 +495,7 @@ Despite these important insights, happiness researchers emphasize that the field
         {
           id: "r8q38",
           kind: "person-match",
-          text: "Q38. Directs the longest-running study of adult human happiness in history.",
+          text: "Directs the longest-running study of adult human happiness in history.",
           options: [
             { label: "A", text: "Martin Seligman" },
             { label: "B", text: "Sonja Lyubomirsky" },
@@ -509,7 +509,7 @@ Despite these important insights, happiness researchers emphasize that the field
         {
           id: "r8q39",
           kind: "person-match",
-          text: "Q39. Demonstrated that income's effect on happiness plateaus beyond a specific annual threshold.",
+          text: "Demonstrated that income's effect on happiness plateaus beyond a specific annual threshold.",
           options: [
             { label: "A", text: "Martin Seligman" },
             { label: "B", text: "Sonja Lyubomirsky" },
@@ -523,7 +523,7 @@ Despite these important insights, happiness researchers emphasize that the field
         {
           id: "r8q40",
           kind: "person-match",
-          text: "Q40. Developed the psychological concept of 'flow' as a pathway to happiness.",
+          text: "Developed the psychological concept of 'flow' as a pathway to happiness.",
           options: [
             { label: "A", text: "Martin Seligman" },
             { label: "B", text: "Sonja Lyubomirsky" },

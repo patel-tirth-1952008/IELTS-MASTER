@@ -1,25 +1,22 @@
 import Link from "next/link";
-import { ChevronRight, Home } from "lucide-react";
+import JsonLd from "@/components/JsonLd";
+import { breadcrumbJsonLd } from "@/lib/site";
 
 export default function Breadcrumbs({ trail = [] }) {
   return (
-    <nav aria-label="Breadcrumb" className="scroll-x no-scrollbar mb-6 items-center gap-1 text-sm sm:flex-wrap sm:overflow-visible">
-      <Link href="/" className="flex items-center gap-1 font-medium text-slate-500 hover:text-slate-900">
-        <Home size={14} strokeWidth={1.75} />
-        Home
-      </Link>
-      {trail.map((t, i) => (
-        <span key={t.href ?? i} className="flex items-center gap-1">
-          <ChevronRight size={14} strokeWidth={1.75} className="text-slate-400" />
-          {t.href && i < trail.length - 1 ? (
-            <Link href={t.href} className="font-medium text-slate-500 hover:text-slate-900">
-              {t.label}
-            </Link>
-          ) : (
-            <span className="font-semibold text-slate-800">{t.label}</span>
-          )}
-        </span>
-      ))}
+    <nav aria-label="Breadcrumb" className="mb-4 text-sm">
+      <JsonLd data={breadcrumbJsonLd(trail)} />
+      <ol className="flex flex-wrap items-center gap-x-2">
+        <li><Link href="/" className="inline-block py-1 hover:text-brand hover:underline">Home</Link></li>
+        {trail.map((t, i) => (
+          <li key={t.label} className="flex items-center gap-2">
+            <span aria-hidden="true" className="text-muted">/</span>
+            {t.href && i < trail.length - 1
+              ? <Link href={t.href} className="inline-block py-1 hover:text-brand hover:underline">{t.label}</Link>
+              : <span aria-current="page" className="text-ink">{t.label}</span>}
+          </li>
+        ))}
+      </ol>
     </nav>
   );
 }

@@ -4,7 +4,7 @@
 const readingTest13 = {
   id: "reading-test-13",
   type: "reading",
-  title: "Academic Reading — Practice Test 13",
+  title: "Academic Reading – Practice Test 13",
   description: "3 passages · 40 questions · 60 minutes. Full-length IELTS Academic Reading simulation.",
   durationMin: 60,
   questions: 40,
@@ -13,7 +13,7 @@ const readingTest13 = {
     // PASSAGE 1
     {
       id: "passage-1",
-      title: "Passage 1 — The Ancient Art of Silk Production",
+      title: "Passage 1: The Ancient Art of Silk Production",
       content: `The production of silk, one of humanity's most prized textiles, represents a remarkable story of ancient technological innovation that transformed trade, culture, and economies across the entire Eurasian continent. For nearly three thousand years, the delicate shimmering fabric has been associated with luxury, royalty, and sophistication, yet its origins trace back to a surprisingly humble source: the cocoon of a small moth caterpillar. The story of silk encompasses not only remarkable biological processes but also one of the most jealously guarded industrial secrets in human history.
 
 According to Chinese legend, silk production was discovered around 2700 BC by Empress Leizu, wife of the mythical Yellow Emperor. The story describes how a silkworm cocoon accidentally fell into her tea, and as she attempted to retrieve it, the cocoon unravelled into a single long, lustrous thread. Fascinated by this discovery, the empress reportedly cultivated silkworms and invented the loom necessary for weaving the delicate fibre into fabric. While historians debate the historical accuracy of this legend, archaeological evidence confirms that silk production was indeed well established in ancient China by at least the third millennium BC, with silk fragments discovered at ancient tombs dating back approximately five thousand years.
@@ -48,7 +48,7 @@ Today, silk production remains concentrated in a relatively small number of coun
     // PASSAGE 2
     {
       id: "passage-2",
-      title: "Passage 2 — The Changing World of Work",
+      title: "Passage 2: The Changing World of Work",
       content: `The nature of work has undergone profound transformations throughout human history, from the agricultural societies of ancient times through the industrial revolutions of the eighteenth and nineteenth centuries to the digital economy of the present day. Yet few periods have witnessed such rapid and fundamental changes to working life as those currently reshaping employment patterns around the globe. The combination of advanced automation, artificial intelligence, remote working technologies, and shifting generational attitudes toward work is creating what many commentators describe as the fourth industrial revolution, with implications that will likely reverberate for decades to come.
 
 The traditional model of work, which dominated the twentieth century, typically involved employees travelling daily to a central office or factory, working fixed hours under direct supervision, and remaining with the same employer for most or all of their careers. This model emerged from the specific requirements of industrial production and has deeply influenced not only employment practices but also urban planning, transportation systems, and social structures. However, this once universal model is now under unprecedented pressure from multiple directions simultaneously, forcing organisations and workers alike to reconsider fundamental assumptions about how work should be organised.
@@ -83,14 +83,14 @@ Looking toward the future, work is likely to continue evolving at an acceleratin
     // PASSAGE 3
     {
       id: "passage-3",
-      title: "Passage 3 — The Remarkable World of Fungi",
+      title: "Passage 3: The Remarkable World of Fungi",
       content: `For most of human history, fungi were poorly understood organisms often dismissed as a type of strange, non-flowering plant. This fundamental misunderstanding persisted well into the twentieth century, when advanced genetic analysis finally revealed the astonishing truth: fungi are not plants at all but constitute an entirely separate kingdom of life, actually more closely related to animals than to the plants with which they had long been grouped. This discovery was merely the beginning of a scientific revolution that has transformed our understanding of these mysterious organisms, revealing them as crucial players in nearly every ecosystem on Earth and offering potential solutions to some of humanity's most pressing problems.
 
 The fungal kingdom is vastly more diverse than most people realise. While approximately one hundred and twenty thousand species of fungi have been formally identified and classified by scientists, researchers estimate that the actual number of fungal species on Earth may exceed three million, meaning that over ninety-five percent of fungal diversity remains completely undocumented. The familiar mushrooms we see occasionally sprouting from the ground represent merely the reproductive structures of fungi, equivalent to the apples on an apple tree. The main body of a fungus, called the mycelium, consists of a vast network of microscopic thread-like structures growing invisibly through soil, wood, and other organic materials.
 
 The largest living organism on our planet is actually a fungus, specifically a honey fungus discovered in the Malheur National Forest in Oregon, United States. This single colossal organism covers an area of approximately nine square kilometres and is estimated to weigh over seven thousand tonnes. Even more remarkably, scientists believe this gigantic fungus is between two thousand four hundred and eight thousand six hundred years old, making it one of the oldest living things on Earth as well as the largest. Such extraordinary dimensions remain hidden from view because the entire organism exists underground as a vast mycelial network, revealing itself only through small clusters of mushrooms that appear seasonally on the forest floor.
 
-Fungi play absolutely essential roles in the health of forest ecosystems, as discussed in the earlier passage about the Wood Wide Web. Beyond their communication networks with trees, fungi serve as the primary decomposers in forest environments, breaking down dead plant matter, animal remains, and other organic materials into nutrients that can be reabsorbed by living plants. Without this crucial recycling service, forests would quickly become buried under accumulating organic debris, and the nutrient cycles that sustain all forest life would collapse entirely. Scientists estimate that fungi are responsible for recycling approximately ninety percent of all plant matter that falls to the forest floor.
+Fungi play absolutely essential roles in the health of forest ecosystems. Beyond their communication networks with trees, fungi serve as the primary decomposers in forest environments, breaking down dead plant matter, animal remains, and other organic materials into nutrients that can be reabsorbed by living plants. Without this crucial recycling service, forests would quickly become buried under accumulating organic debris, and the nutrient cycles that sustain all forest life would collapse entirely. Scientists estimate that fungi are responsible for recycling approximately ninety percent of all plant matter that falls to the forest floor.
 
 The medical applications of fungi have revolutionised healthcare over the past century. The most famous example is penicillin, the world's first true antibiotic, discovered by Scottish bacteriologist Alexander Fleming in 1928 when he noticed that a Penicillium mould growing in a laboratory dish was killing surrounding bacteria. This serendipitous discovery, developed into a usable medicine during the Second World War, has saved countless millions of lives and launched the entire modern pharmaceutical industry. Many other important medications are also derived from fungi, including cholesterol-lowering statins and immunosuppressant drugs that make organ transplantation possible.
 

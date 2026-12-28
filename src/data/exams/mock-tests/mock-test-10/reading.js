@@ -41,7 +41,7 @@ export default {
         { id: "q21", kind: "tfng", text: "Pharmaceutical companies have increased antibiotic development.", answer: "False", options: ["True", "False", "Not Given"] },
         { id: "q22", kind: "mcq", text: "Why have companies reduced antibiotic development?", options: ["Government bans", "Poor commercial returns", "Scientific impossibility", "Religious opposition"], answer: "Poor commercial returns" },
         { id: "q23", kind: "gap", text: "Antimicrobial ____ are being actively researched.", answer: "peptides" },
-        { id: "q24", kind: "tfng", text: "All resistant infections are now treatable.", answer: "Not Given", options: ["True", "False", "Not Given"] },
+        { id: "q24", kind: "tfng", text: "All resistant infections are now treatable.", answer: "False", options: ["True", "False", "Not Given"], explanation: "The passage describes infections that existing drugs can no longer treat." },
         { id: "q25", kind: "gap", text: "Misuse and overuse of antibiotics accelerate ____ of resistant strains.", answer: "evolution" },
         { id: "q26", kind: "mcq", text: "What is antibiotic resistance considered?", options: ["A minor concern", "One of the most serious global health threats", "A beneficial development", "A natural phenomenon only"], answer: "One of the most serious global health threats" }
       ]

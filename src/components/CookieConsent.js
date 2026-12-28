@@ -1,67 +1,40 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { Cookie, X } from "lucide-react";
-import { CONSENT, readConsent, writeConsent } from "@/lib/consent";
+import { readConsent, writeConsent } from "@/lib/consent";
 
-// Consent banner: nothing non-essential (analytics) runs until "Accept all".
-// Rendered only after mount so the server HTML stays static (no hydration flash).
 export default function CookieConsent() {
-  const [visible, setVisible] = useState(false);
+  const [open, setOpen] = useState(false);
+  const box = useRef(null);
 
   useEffect(() => {
-    const existing = readConsent();
-    if (!existing) {
-      const t = setTimeout(() => setVisible(true), 700); // don't fight first paint
-      return () => clearTimeout(t);
-    }
+    if (!readConsent()) setOpen(true);
+    const reopen = () => {
+      setOpen(true);
+      setTimeout(() => box.current?.focus(), 0);
+    };
+    window.addEventListener("consent:open", reopen);
+    return () => window.removeEventListener("consent:open", reopen);
   }, []);
 
-  function choose(level) {
+  if (!open) return null;
+  const choose = (level) => {
     writeConsent(level);
-    setVisible(false);
-  }
-
-  if (!visible) return null;
-
+    setOpen(false);
+  };
   return (
-    <div
-      role="dialog"
-      aria-live="polite"
-      aria-label="Cookie consent"
-      className="fixed inset-x-0 bottom-0 z-50 px-3 pb-3 sm:px-4 sm:pb-4"
-    >
-      <div className="warm-card mx-auto flex max-w-4xl flex-col gap-3 p-4 shadow-warm-lg sm:flex-row sm:items-center">
-        <div className="flex items-start gap-3">
-          <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#FEF3C7]">
-            <Cookie size={18} strokeWidth={1.75} className="text-[#B45309]" />
-          </span>
-          <p className="text-sm leading-relaxed text-slate-700">
-            We use one essential cookie to keep you signed in. With your OK we also
-            collect anonymous, first-party usage stats to see which lessons help most —{" "}
-            <Link href="/privacy" className="font-semibold text-[#B45309] underline">
-              privacy policy
-            </Link>
-            .
-          </p>
-        </div>
-        <div className="flex shrink-0 items-center gap-2 sm:ml-auto">
-          <button onClick={() => choose(CONSENT.ESSENTIAL)} className="btn-secondary whitespace-nowrap !px-4 !py-2 text-sm">
-            Essential only
-          </button>
-          <button onClick={() => choose(CONSENT.ALL)} className="btn-primary whitespace-nowrap !px-4 !py-2 text-sm">
-            Accept all
-          </button>
-          <button
-            onClick={() => choose(CONSENT.ESSENTIAL)}
-            aria-label="Dismiss and keep essential cookies only"
-            className="rounded-lg p-2 text-slate-400 hover:bg-slate-100 hover:text-slate-700"
-          >
-            <X size={16} strokeWidth={1.75} />
-          </button>
+    <section ref={box} tabIndex={-1} aria-label="Cookie choice" className="no-print fixed inset-x-0 bottom-0 z-50 border-t border-line bg-card">
+      <div className="page-wrap flex flex-col gap-3 py-4 sm:flex-row sm:items-center sm:gap-6">
+        <p className="text-sm">
+          We need a few cookies to run the site. May Google also set cookies here, to count visits and to show ads, which may be personalised? Ads keep the site free.{" "}
+          <Link href="/cookies" className="link">Details</Link>
+        </p>
+        <div className="flex shrink-0 gap-2">
+          <button type="button" onClick={() => choose("essential")} className="btn-secondary flex-1 sm:flex-none">Reject</button>
+          <button type="button" onClick={() => choose("all")} className="btn-secondary flex-1 sm:flex-none">Accept</button>
         </div>
       </div>
-    </div>
+    </section>
   );
 }

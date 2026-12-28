@@ -21,7 +21,7 @@ export default {
         { id: "q8", kind: "gap", text: "mRNA vaccines use genetic ____ rather than weakened pathogens.", answer: "instructions", explanation: "genetic instructions" },
         { id: "q9", kind: "tfng", text: "Scientists developed vaccines against polio in the 19th century.", answer: "Not Given", options: ["True", "False", "Not Given"], explanation: "Polio timing unclear." },
         { id: "q10", kind: "gap", text: "Jenner inoculated a young ____ with cowpox material.", answer: "boy", explanation: "young boy" },
-        { id: "q11", kind: "tfng", text: "The WHO led the global smallpox eradication campaign.", answer: "True", options: ["True", "False", "Not Given"], explanation: "Implied by WHO declaration." },
+        { id: "q11", kind: "tfng", text: "The WHO led the global smallpox eradication campaign.", answer: "Not Given", options: ["True", "False", "Not Given"], explanation: "The passage says the WHO declared the disease eradicated. It does not say who led the campaign." },
         { id: "q12", kind: "gap", text: "Vaccines were developed against diphtheria, tetanus, polio, and ____", answer: "measles", explanation: "measles" },
         { id: "q13", kind: "mcq", text: "What animal disease provided the original vaccine source?", options: ["Horsepox", "Cowpox", "Pigpox", "Sheeppox"], answer: "Cowpox" }
       ]

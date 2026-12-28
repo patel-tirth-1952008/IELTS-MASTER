@@ -22,11 +22,10 @@ import readingTest15 from "./reading/reading-test-15.js";
 import readingTest16 from "./reading/reading-test-16.js";
 import readingTest17 from "./reading/reading-test-17.js";
 import readingTest18 from "./reading/reading-test-18.js";
-import readingTest19 from "./reading/reading-test-19.js";
+import readingTest5 from "./reading/reading-test-5.js";
 import readingTest2 from "./reading/reading-test-2.js";
 import readingTest3 from "./reading/reading-test-3.js";
 import readingTest4 from "./reading/reading-test-4.js";
-import readingTest5 from "./reading/reading-test-5.js";
 import readingTest6 from "./reading/reading-test-6.js";
 import readingTest7 from "./reading/reading-test-7.js";
 import readingTest8 from "./reading/reading-test-8.js";
@@ -134,11 +133,10 @@ export const readingExams = [ readingTest1,
   readingTest16,
   readingTest17,
   readingTest18,
-  readingTest19,
+  readingTest5,
   readingTest2,
   readingTest3,
   readingTest4,
-  readingTest5,
   readingTest6,
   readingTest7,
   readingTest8,

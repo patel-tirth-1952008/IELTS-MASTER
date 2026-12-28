@@ -1,11 +1,10 @@
-import { PenTool } from 'lucide-react';
 import { pageMetadata } from '@/lib/site';
 import GuideShell, { GSection, GCard } from '@/components/GuideShell';
 
 export const metadata = pageMetadata({
-  title: 'IELTS Writing Task 1 Academic Guide: Describe Graphs, Charts & Processes',
+  title: 'IELTS Writing Task 1 Guide: Charts, Maps, Processes',
   description:
-    'Learn the exact structure for IELTS Academic Writing Task 1: how to write the introduction, overview and detail paragraphs, the best language for describing trends, and the mistakes that cap your band.',
+    'A clear structure for IELTS Academic Writing Task 1: introduction, overview and detail paragraphs, language for trends, and mistakes to avoid.',
   path: '/guides/writing-task-1',
   type: 'article',
 });
@@ -13,35 +12,30 @@ export const metadata = pageMetadata({
 export default function WritingTask1Guide() {
   return (
     <GuideShell
-      eyebrow="Writing Task 1 · Academic"
-      eyebrowIcon={PenTool}
-      title="IELTS Writing Task 1: How to Describe Any Graph or Chart"
-      intro="In Academic Task 1 you get 20 minutes to describe a graph, table, chart, map or process in at least 150 words. You are not asked for an opinion — you report and compare what the data shows. This guide gives you a reliable four-paragraph structure and the exact language examiners reward."
-      backHref="/writing"
-      backLabel="Back to Writing Practice"
-      ctaHref="/practice/writing"
-      ctaLabel="Practise Writing with AI Feedback"
-      nextHref="/guides/writing-task-2"
-      nextLabel="Writing Task 2 Guide"
+      path="/guides/writing-task-1"
+      title="IELTS Writing Task 1: how to describe any chart"
+      intro="In Academic Task 1 you get 20 minutes to describe a graph, table, chart, map or process in at least 150 words. You are not asked for an opinion. You report and compare what the data shows. This guide gives you a reliable four-paragraph structure and useful language for each kind of visual."
+      ctaHref="/writing/test-1"
+      ctaLabel="Describe a chart"
     >
       <GSection title="The 4-paragraph structure that works for every chart">
-        <GCard title="Paragraph 1 — Introduction (1 sentence)">
+        <GCard title="Paragraph 1: Introduction (1 sentence)">
           <p>
             Paraphrase the question statement: change the wording but keep the meaning. State what the visual shows, the
             units, and the time period. Example: <em>“The line graph illustrates how much electricity was produced from
             four sources in Germany between 2000 and 2020, measured in terawatt-hours.”</em>
           </p>
         </GCard>
-        <GCard title="Paragraph 2 — Overview (2 sentences, no numbers)">
+        <GCard title="Paragraph 2: Overview (2 sentences, no numbers)">
           <p>
             This is the single most important paragraph for your band. Describe the <strong>2–3 biggest, most general
-            trends</strong> — the highest and lowest values, the overall direction, the biggest change — without any
-            specific figures. Start it with <em>“Overall, …”</em>. You cannot reach Band 6 without a clear overview.
+            trends</strong>: the highest and lowest values, the overall direction, the biggest change, without any
+            specific figures. Start it with <em>“Overall, …”</em>. Without a clear overview it is very hard to reach Band 7.
           </p>
         </GCard>
-        <GCard title="Paragraphs 3 &amp; 4 — Detail (with data)">
+        <GCard title="Paragraphs 3 &amp; 4: Detail (with data)">
           <p>
-            Group the data logically and support each point with specific figures. One paragraph per logical group — for
+            Group the data logically and support each point with specific figures. One paragraph per logical group, for
             example, rising categories in one paragraph and falling ones in the next, or two time periods. Compare numbers
             rather than listing them one by one.
           </p>
@@ -91,12 +85,12 @@ export default function WritingTask1Guide() {
       <GSection title="Common mistakes that cap your band">
         <GCard>
           <ul className="list-disc pl-4 space-y-1">
-            <li><strong>No overview</strong> — the fastest way to stay stuck at Band 5.</li>
-            <li><strong>Giving your opinion</strong> — Task 1 is factual; save opinions for Task 2.</li>
+            <li><strong>No overview</strong>: the fastest way to stay stuck at Band 5.</li>
+            <li><strong>Giving your opinion</strong>: Task 1 is factual; save opinions for Task 2.</li>
             <li><strong>Listing every number</strong> instead of comparing and grouping.</li>
             <li><strong>Copying words</strong> straight from the question instead of paraphrasing.</li>
-            <li><strong>Writing under 150 words</strong> — this is penalised. Aim for 160–190.</li>
-            <li><strong>Wrong tenses</strong> — match the time frame of the data (past, present or future).</li>
+            <li><strong>Writing under 150 words</strong>: this is penalised. Aim for 160–190.</li>
+            <li><strong>Wrong tenses</strong>: match the time frame of the data (past, present or future).</li>
           </ul>
         </GCard>
       </GSection>
@@ -104,7 +98,7 @@ export default function WritingTask1Guide() {
       <GSection title="Timing plan (20 minutes)">
         <p>
           Spend ~3 minutes analysing and planning, ~15 minutes writing, and ~2 minutes checking tenses, singular/plural and
-          spelling. Then move on — Task 2 carries more marks, so never let Task 1 eat into it.
+          spelling. Then move on, Task 2 carries more marks, so never let Task 1 eat into it.
         </p>
       </GSection>
     </GuideShell>

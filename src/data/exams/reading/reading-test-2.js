@@ -1,7 +1,7 @@
 export default {
   id: "reading-full-2",
   type: "reading",
-  title: "Academic Reading — Test 2",
+  title: "Academic Reading – Test 2",
   description: "3 passages · 40 questions · 60 minutes. TFNG, MCQ, gap-fill, summary completion.",
   durationMin: 60,
   questions: 40,
@@ -20,7 +20,7 @@ The Age of Exploration in the 15th and 16th centuries revolutionised cartography
 
 The 20th century brought the most dramatic transformation in the history of cartography. The development of aerial photography during the First World War, followed by satellite imagery from the 1960s onwards, allowed the entire surface of the Earth to be mapped with extraordinary detail. Today, the Global Positioning System, which relies on a constellation of 31 satellites orbiting the Earth, can pinpoint a location to within a few centimetres.
 
-Modern digital mapping platforms such as Google Maps and OpenStreetMap have democratised cartography in ways that would have been unimaginable to Mercator or Eratosthenes. Anyone with a smartphone can now access real-time satellite imagery, street-level photography, and turn-by-turn navigation for virtually any location on the planet. Yet some cartographers warn that this convenience comes at a cost. The art of reading a physical map — understanding scale, interpreting contour lines, and developing spatial awareness — is being lost as younger generations rely entirely on digital devices.`,
+Modern digital mapping platforms such as Google Maps and OpenStreetMap have democratised cartography in ways that would have been unimaginable to Mercator or Eratosthenes. Anyone with a smartphone can now access real-time satellite imagery, street-level photography, and turn-by-turn navigation for virtually any location on the planet. Yet some cartographers warn that this convenience comes at a cost. The art of reading a physical map – understanding scale, interpreting contour lines, and developing spatial awareness – is being lost as younger generations rely entirely on digital devices.`,
       questions: [
         { id: "r2q1", kind: "tfng", text: "The earliest known maps were primarily used for navigation at sea.", answer: "False", options: ["True", "False", "Not Given"], explanation: "They depicted landholdings and irrigation channels for administrative purposes." },
         { id: "r2q2", kind: "gap", text: "The earliest known maps date back to approximately ___ BCE.", answer: "2300", explanation: "The maps date to around 2300 BCE." },
@@ -40,7 +40,7 @@ Modern digital mapping platforms such as Google Maps and OpenStreetMap have demo
     {
       id: "r2p2",
       title: "Ocean Acidification: The Silent Crisis",
-      text: `While climate change dominates headlines with its dramatic manifestations — melting ice caps, intensifying hurricanes, and blazing wildfires — a quieter but equally dangerous consequence of rising carbon dioxide levels is unfolding beneath the ocean's surface. Ocean acidification, often described as the other CO2 problem, threatens to fundamentally alter marine ecosystems within decades.
+      text: `While climate change dominates headlines with its dramatic manifestations – melting ice caps, intensifying hurricanes, and blazing wildfires – a quieter but equally dangerous consequence of rising carbon dioxide levels is unfolding beneath the ocean's surface. Ocean acidification, often described as the other CO2 problem, threatens to fundamentally alter marine ecosystems within decades.
 
 Since the beginning of the Industrial Revolution, the oceans have absorbed approximately 30% of all carbon dioxide emitted by human activities. When CO2 dissolves in seawater, it reacts with water molecules to form carbonic acid, which then dissociates into hydrogen ions and bicarbonate ions. The increase in hydrogen ions lowers the ocean's pH, making it more acidic. Since 1850, the average surface ocean pH has dropped from 8.2 to 8.1, representing a 26% increase in acidity. While this may sound modest, the pH scale is logarithmic, meaning each unit change represents a tenfold shift in hydrogen ion concentration.
 
@@ -86,7 +86,7 @@ The question of liability is equally complex. If an AI system misdiagnoses a pat
 
 Despite these challenges, the trajectory is clear. The global AI in healthcare market, valued at approximately $15 billion in 2023, is projected to exceed $180 billion by 2030. As the technology matures and regulatory frameworks evolve, AI is expected to become as fundamental to medical practice as the stethoscope or the microscope.`,
       questions: [
-        { id: "r2q27", kind: "tfng", text: "AI systems in radiology have already replaced most human radiologists.", answer: "False", options: ["True", "False", "Not Given"], explanation: "The most effective approach is collaborative, not replacement." },
+        { id: "r2q27", kind: "tfng", text: "AI systems in radiology have already replaced most human radiologists.", answer: "Not Given", options: ["True", "False", "Not Given"], explanation: "The passage says AI and radiologists work best together. It does not say how many radiologists have been replaced." },
         { id: "r2q28", kind: "mcq", text: "What was the accuracy of the AI system in detecting breast cancer at Imperial College London?", answer: "94.5%", options: ["88.2%", "91.0%", "94.5%", "97.1%"], explanation: "The AI detected breast cancer with 94.5% accuracy." },
         { id: "r2q29", kind: "gap", text: "When AI and human radiologists worked together, accuracy rose to ___%.", answer: "97.1", explanation: "Collaborative accuracy rose to 97.1%." },
         { id: "r2q30", kind: "mcq", text: "How long does the traditional drug development process typically take?", answer: "10 to 15 years", options: ["3 to 5 years", "5 to 8 years", "10 to 15 years", "20 to 25 years"], explanation: "Traditional development takes 10 to 15 years." },

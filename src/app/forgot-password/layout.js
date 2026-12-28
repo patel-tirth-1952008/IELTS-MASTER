@@ -1,8 +1,8 @@
 import { pageMetadata } from "@/lib/site";
 
 export const metadata = pageMetadata({
-  title: "Forgot Password",
-  description: "Request a secure link to reset your IELTS Master password.",
+  title: "Reset Your Password",
+  description: "Get a code to reset your IELTS Master password.",
   path: "/forgot-password",
   noindex: true,
 });

@@ -1,11 +1,8 @@
 import { pageMetadata } from "@/lib/site";
 
-// Segment-level metadata: this route's page is a client component, so the
-// unique title/description/canonical live here (still server-rendered).
 export const metadata = pageMetadata({
-  title: "Your progress dashboard",
-  description:
-    "Your IELTS band averages by skill, study streak, recent attempts and personalised next steps.",
+  title: "Your Dashboard",
+  description: "Your IELTS practice scores and progress.",
   path: "/dashboard",
   noindex: true,
 });

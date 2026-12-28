@@ -1,89 +1,68 @@
-import Link from 'next/link';
-import { ArrowLeft, BookOpen, CheckCircle2, Award, PenTool, Sparkles } from 'lucide-react';
-import AdBanner from '@/components/AdBanner';
-import { pageMetadata } from '@/lib/site';
+import GuideShell, { GSection } from "@/components/GuideShell";
+import { pageMetadata } from "@/lib/site";
 
 export const metadata = pageMetadata({
-  title: 'IELTS Writing Task 2 Guide: Structure, Band Descriptors & Model Essays',
-  description:
-    'A complete IELTS Writing Task 2 guide: essay structure, the four band descriptors examiners use, linking language and model Band 8+ paragraphs.',
-  path: '/guides/writing-task-2',
-  type: 'article',
+  title: "IELTS Writing Task 2 Guide with a Sample Essay",
+  description: "How to plan and write an IELTS Task 2 essay in 40 minutes: question types, a four-paragraph structure, a full sample essay and what makes it work.",
+  path: "/guides/writing-task-2",
+  type: "article",
 });
 
 export default function WritingTask2Guide() {
   return (
-    <div className="min-h-screen bg-[#FCF9F2] py-12 px-4 sm:px-6 text-slate-800">
-      <div className="max-w-4xl mx-auto space-y-8 bg-white p-8 md:p-12 rounded-3xl border border-[#EBE3D5] shadow-sm">
-        <Link href="/writing" className="inline-flex items-center gap-2 text-sm font-bold text-amber-600 hover:text-amber-700">
-          <ArrowLeft size={16} /> Back to Writing Practice
-        </Link>
-        
-        <div className="space-y-4">
-          <div className="inline-flex items-center gap-2 px-3 py-1 bg-amber-100 text-amber-800 rounded-full text-xs font-bold uppercase">
-            <PenTool size={14} className="text-amber-600" /> Band 8.5 Essay Blueprint
-          </div>
-          <h1 className="text-3xl md:text-5xl font-extrabold text-slate-900 tracking-tight">IELTS Writing Task 2: 4-Paragraph Essay Structure</h1>
-          <p className="text-lg text-slate-600 leading-relaxed">
-            Learn the exact 4-paragraph essay template used by Band 8.0+ candidates for Agree/Disagree, Discussion, Problem-Solution, and Advantage-Disadvantage essay prompts.
-          </p>
+    <GuideShell path="/guides/writing-task-2" title="IELTS Writing Task 2: plan, structure and a sample essay" intro="You have 40 minutes to write at least 250 words, and this task counts twice as much as Task 1. A clear plan saves more time than fast writing." ctaHref="/writing/test-1" ctaLabel="Write an essay and get feedback">
+      <GSection title="First, find out what the question wants">
+        <p>Most low bands for Task Response come from answering a slightly different question. Underline the instruction before you plan.</p>
+        <ul>
+          <li><strong>To what extent do you agree or disagree?</strong> Give your opinion and keep it the same all the way through.</li>
+          <li><strong>Discuss both views and give your own opinion.</strong> Explain both sides fairly, and say clearly which one you support.</li>
+          <li><strong>Do the advantages outweigh the disadvantages?</strong> Describe both, then decide which side is stronger. A list without a decision is not enough.</li>
+          <li><strong>What are the causes, and what can be done?</strong> Answer both parts with about the same amount of detail.</li>
+          <li><strong>Two direct questions.</strong> Give each question its own body paragraph.</li>
+        </ul>
+      </GSection>
+      <GSection title="A 40-minute plan">
+        <ul>
+          <li><strong>5 minutes:</strong> choose a position, two main ideas, and one example for each.</li>
+          <li><strong>30 minutes:</strong> write four paragraphs.</li>
+          <li><strong>5 minutes:</strong> check verbs, plurals and articles. These are the mistakes you can still fix quickly.</li>
+        </ul>
+      </GSection>
+      <GSection title="The four paragraphs">
+        <h3>1. Introduction, about 40 words</h3>
+        <p>Say the topic in your own words, then give your answer to the question. Do not promise what the essay will do. Just say what you think.</p>
+        <h3>2. First main idea, about 90 words</h3>
+        <p>Begin with the idea in one sentence. Explain why it is true. Then give a specific example and say what it shows.</p>
+        <h3>3. Second main idea, about 90 words</h3>
+        <p>Build it the same way. If the question asks for both sides, the other side goes here.</p>
+        <h3>4. Conclusion, about 30 words</h3>
+        <p>Repeat your answer in different words. Add nothing new.</p>
+      </GSection>
+      <GSection title="A sample essay">
+        <p><strong>Question:</strong> Some people think that children should start learning a foreign language at primary school rather than at secondary school. Do the advantages of this outweigh the disadvantages?</p>
+        <div className="warm-card prose-page p-5 sm:p-6">
+          <p>In many countries, children now meet a second language in their first years at school. Although this puts pressure on teachers and timetables, I believe that the benefits are considerably greater than the problems.</p>
+          <p>The main drawback is practical. Primary teachers are usually trained to teach every subject, and few of them speak a foreign language well. If lessons are led by someone who is not confident, pupils may learn poor pronunciation that is difficult to correct later. There is also the question of time. Every hour spent on a new language is an hour taken from reading or mathematics, and some children already struggle with these.</p>
+          <p>However, these problems can be solved, whereas the opportunity cannot be repeated. Young children copy sounds easily and are rarely embarrassed by mistakes, so they speak much more in class than teenagers do. A child who sings, plays and tells stories in another language for five years reaches secondary school with a good accent and, more importantly, without fear. This matters because confidence is what many adult learners say they lack. Learning about how other people live can also make children more open to classmates from different backgrounds.</p>
+          <p>In conclusion, an early start demands better training and careful planning. Nevertheless, because it uses an age at which languages come naturally, its advantages clearly outweigh its disadvantages.</p>
         </div>
-
-        <div className="my-6">
-          <AdBanner />
-        </div>
-
-        <div className="space-y-6 pt-4 border-t border-slate-100">
-          <h2 className="text-2xl font-bold text-slate-900">The 4-Paragraph Essay Architecture</h2>
-          
-          <div className="space-y-4">
-            <div className="p-5 rounded-2xl bg-[#FAF6EE] border border-[#EBE3D5] space-y-2">
-              <h3 className="font-bold text-slate-900 text-base">Paragraph 1: Introduction (45–55 Words)</h3>
-              <p className="text-xs text-slate-600 leading-relaxed">
-                <strong>Sentence 1 (Paraphrase):</strong> Rephrase the prompt background using synonyms and altered grammatical voice.<br />
-                <strong>Sentence 2 (Thesis & Outline):</strong> State your clear position and outline the two main arguments explored in your body paragraphs.
-              </p>
-            </div>
-
-            <div className="p-5 rounded-2xl bg-[#FAF6EE] border border-[#EBE3D5] space-y-2">
-              <h3 className="font-bold text-slate-900 text-base">Paragraph 2: Body 1 - Primary Argument (90–100 Words)</h3>
-              <p className="text-xs text-slate-600 leading-relaxed">
-                <strong>Topic Sentence:</strong> State the primary claim clearly.<br />
-                <strong>Explanation:</strong> Explain the logical mechanism (why/how this occurs).<br />
-                <strong>Concrete Example:</strong> Provide an empirical example, academic case study, or real-world trend.<br />
-                <strong>Concluding Link:</strong> Connect the example back to your thesis statement.
-              </p>
-            </div>
-
-            <div className="p-5 rounded-2xl bg-[#FAF6EE] border border-[#EBE3D5] space-y-2">
-              <h3 className="font-bold text-slate-900 text-base">Paragraph 3: Body 2 - Secondary Argument (90–100 Words)</h3>
-              <p className="text-xs text-slate-600 leading-relaxed">
-                <strong>Topic Sentence:</strong> Introduce your second distinct supporting point.<br />
-                <strong>Elaboration:</strong> Discuss wider socioeconomic or psychological implications.<br />
-                <strong>Example / Counter-argument:</strong> Demonstrate nuanced perspective without contradicting your thesis.<br />
-                <strong>Result Sentence:</strong> Summarize the significance of this argument.
-              </p>
-            </div>
-
-            <div className="p-5 rounded-2xl bg-[#FAF6EE] border border-[#EBE3D5] space-y-2">
-              <h3 className="font-bold text-slate-900 text-base">Paragraph 4: Conclusion (35–45 Words)</h3>
-              <p className="text-xs text-slate-600 leading-relaxed">
-                <strong>Sentence 1 (Restate Thesis):</strong> Reiterate your central position using fresh vocabulary.<br />
-                <strong>Sentence 2 (Synthesis/Prediction):</strong> Summarize main supporting points and provide a brief forward-looking recommendation. Never introduce brand-new arguments in your conclusion.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <div className="pt-6 flex justify-between items-center border-t border-slate-100">
-          <Link href="/writing" className="px-5 py-2.5 bg-amber-500 hover:bg-amber-600 text-slate-900 font-bold rounded-xl text-sm transition-all">
-            Submit an Essay for AI Scoring →
-          </Link>
-          <Link href="/guides/speaking-cue-cards" className="text-sm font-semibold text-slate-600 hover:text-slate-900">
-            Speaking Cue Card Guide →
-          </Link>
-        </div>
-      </div>
-    </div>
+      </GSection>
+      <GSection title="Why this essay works">
+        <ul>
+          <li><strong>It answers the question.</strong> The opinion is in the introduction, supported in the third paragraph and repeated at the end.</li>
+          <li><strong>Each paragraph has one job.</strong> Problems first, then benefits, with a link between them: &quot;these problems can be solved, whereas the opportunity cannot be repeated&quot;.</li>
+          <li><strong>The words are precise, not rare.</strong> &quot;Led by someone who is not confident&quot; is simple and exact.</li>
+          <li><strong>Sentence types vary.</strong> It uses conditionals, relative clauses, comparisons and a few short sentences.</li>
+        </ul>
+      </GSection>
+      <GSection title="Mistakes that keep people at band 6">
+        <ul>
+          <li>Giving three or four ideas with no explanation. Two developed ideas score higher.</li>
+          <li>Starting every sentence with a linking word. Use one only when the link is not already clear.</li>
+          <li>Inventing statistics. Examiners do not check facts, but a believable everyday example is easier to write well.</li>
+          <li>Writing fewer than 250 words, or running out of time before the conclusion.</li>
+        </ul>
+      </GSection>
+    </GuideShell>
   );
 }

@@ -2,7 +2,7 @@
 const listeningTest13 = {
   id: "listening-test-13",
   type: "listening",
-  title: "Academic Listening — Practice Test 13",
+  title: "Academic Listening – Practice Test 13",
   description: "4 sections · 40 questions · 30 minutes. Dynamic Text-to-Speech audio reader with synced timer.",
   durationMin: 30,
   questions: 40,
@@ -11,7 +11,7 @@ const listeningTest13 = {
   sections: [
     {
       id: "section-1",
-      title: "Section 1 — Cooking Class Registration",
+      title: "Section 1: Cooking Class Registration",
       description: "Answer the questions below by typing no more than TWO words and/or a number.",
       transcript: "Good afternoon, Culinary Arts Academy, Nathan speaking. How can I help? Hi Nathan, I would like to join one of your cooking classes. Fantastic, may I have your name please? My name is Olivia Mitchell. Thank you Olivia. Which cuisine interests you? I am passionate about learning Italian cooking. Our Italian Masterclass runs on Saturday mornings. What time does the class start? Classes begin at ten AM and finish at one PM. How much does it cost? The six-week course costs two hundred and forty pounds. What is included in the price? All ingredients, equipment, and a printed recipe book are included. Who teaches the class? Our head chef is Marco Rossi from Naples. How many students are in each class? We limit classes to twelve students for personal attention. Do I need any prior experience? No experience necessary, we welcome absolute beginners. What should I bring? Please bring an apron and comfortable closed-toe shoes. Where is the academy located? We are at forty-seven River Lane, near the main train station. Is there a certificate at the end? Yes, students receive a professional cooking certificate upon completion. When does the next course start? Our next Italian course begins on Saturday the twenty-eighth of this month. How do I secure my spot? A fifty pound deposit confirms your booking.",
       questions: [
@@ -29,8 +29,8 @@ const listeningTest13 = {
     },
     {
       id: "section-2",
-      title: "Section 2 — City Museum Introduction",
-      description: "Answer the questions below by typing no more than THREE words.",
+      title: "Section 2: City Museum Introduction",
+      description: "Answer the questions below by typing no more than THREE words and/or a number.",
       transcript: "Good morning everyone, and welcome to the Metropolitan City Museum. My name is Patricia Lawson, and I will provide you with an overview of our museum before you begin exploring. Our museum was established in 1895, making it one of the oldest cultural institutions in the country. The current building opened in 1972 after a major renovation and expansion project. We house a collection of over four hundred thousand artefacts spanning six thousand years of human history. The museum occupies three floors and is divided into eight permanent galleries. On the ground floor, you will find our famous Ancient Egyptian collection, including authentic mummies and a complete pharaoh's tomb reconstruction. The first floor features European medieval art, Renaissance paintings, and our stunning collection of Dutch masterworks. The second floor is dedicated to Asian and African civilizations, with particularly impressive Chinese ceramics and African tribal masks. Our special exhibition this season explores Viking culture and runs until the end of August. Entry to all permanent exhibitions is completely free, while special exhibitions cost twelve pounds for adults. Children under sixteen enter all exhibitions free of charge. Guided tours leave from the main entrance every hour, lasting approximately ninety minutes. Our audio guides are available in fifteen different languages for just four pounds. The museum shop offers unique souvenirs and educational books. Our award-winning café serves hot meals and refreshments throughout the day. For families, we provide free children's activity packs at the information desk. Please note that photography without flash is permitted in most galleries. The museum is open daily from ten AM to six PM, except on Mondays when we close for maintenance. Thank you for choosing to visit us today.",
       questions: [
         { id: "l13q11", text: "The museum was established in ______.", answer: "1895", explanation: "Established 1895." },
@@ -42,13 +42,13 @@ const listeningTest13 = {
         { id: "l13q17", text: "Guided tours last approximately ______ minutes.", answer: ["90", "ninety"], explanation: "90-minute tours." },
         { id: "l13q18", text: "Audio guides are available in ______ languages.", answer: ["15", "fifteen"], explanation: "15 languages." },
         { id: "l13q19", text: "Audio guides cost £______.", answer: ["4", "four"], explanation: "£4 for audio guides." },
-        { id: "l13q20", text: "The museum closes on ______ for maintenance.", answer: "Mondays", explanation: "Closed Mondays." },
+        { id: "l13q20", text: "The museum closes on ______ for maintenance.", answer: ["Mondays", "Monday"], explanation: "Closed Mondays." },
       ],
     },
     {
       id: "section-3",
-      title: "Section 3 — Business Studies Group Project",
-      description: "Answer the questions below using no more than TWO words.",
+      title: "Section 3: Business Studies Group Project",
+      description: "Answer the questions below using no more than TWO words and/or a number.",
       transcript: "Hello Dr Phillips, we would like to discuss our business studies group project. Please come in. What topic have you chosen? We are analyzing the rise of electric vehicle manufacturers. Excellent current topic. Which company is your main case study? Our primary focus is on Tesla and its global expansion strategy. What time period are you examining? We are studying Tesla's development from 2010 to 2024. What is your main research question? We are investigating how Tesla disrupted the traditional automotive industry. What percentage of the EV market does Tesla hold? Tesla currently commands approximately twenty percent of global electric vehicle sales. Significant market share. What business strategies are you analyzing? We are focusing on vertical integration, direct sales, and gigafactory production models. Which markets are you comparing? We are comparing performance in the United States, China, and European markets. What are your main data sources? We are using Tesla's annual reports and industry analysis from Bloomberg Intelligence. Who will you interview? We have arranged interviews with five automotive industry analysts. What challenges does Tesla face? We identified increasing competition, supply chain issues, and regulatory concerns. What technology trends are relevant? Battery innovation and autonomous driving capabilities are driving industry transformation. When is the project due? The group report must be submitted by the twelfth of April. And the presentation? Our group presentation is scheduled for the following Monday in the main lecture hall.",
       questions: [
         { id: "l13q21", text: "The project analyses the rise of ______ vehicle manufacturers.", answer: "electric", explanation: "Electric vehicle focus." },
@@ -65,8 +65,8 @@ const listeningTest13 = {
     },
     {
       id: "section-4",
-      title: "Section 4 — The History of Vaccination",
-      description: "Answer the questions below by typing ONE word only.",
+      title: "Section 4: The History of Vaccination",
+      description: "Answer the questions below by typing ONE word and/or a number.",
       transcript: "Today we will examine the remarkable history of vaccination, one of medicine's greatest achievements that has saved countless millions of lives. The concept of inducing immunity to disease has ancient origins, with evidence of early inoculation practices in China dating back to the tenth century. Chinese physicians would grind up smallpox scabs and blow the powder into the nostrils of healthy individuals to produce a mild infection and subsequent immunity. The modern era of vaccination truly began in 1796 with the work of English country doctor Edward Jenner. Jenner observed that milkmaids who had contracted cowpox seemed immune to the much more deadly smallpox disease. He tested his theory by taking fluid from a cowpox blister and introducing it into the arm of an eight-year-old boy named James Phipps. When later exposed to smallpox, young James remained completely healthy, demonstrating the effectiveness of this approach. Jenner coined the term vaccination from the Latin word vacca, meaning cow. The French scientist Louis Pasteur made revolutionary contributions throughout the nineteenth century by developing vaccines for anthrax in 1881 and famously for rabies in 1885. Pasteur's rabies vaccine saved the life of a young boy named Joseph Meister, who had been bitten by a rabid dog. The twentieth century witnessed an explosion of vaccine development, with major breakthroughs including the diphtheria vaccine in 1923 and the tuberculosis vaccine in 1927. Perhaps the most celebrated achievement was the polio vaccine, developed by American scientist Jonas Salk and successfully tested in 1955. The World Health Organization launched an ambitious global campaign to eliminate smallpox in 1967, and this terrible disease was officially declared eradicated in 1980, marking the first and only infectious disease ever eliminated by humans. Modern vaccination programmes have dramatically reduced childhood deaths worldwide. Diseases like measles, mumps, and whooping cough that once killed millions of children annually have been reduced to tiny fractions of their former impact. The development of COVID-19 vaccines in less than one year during 2020 represented an unprecedented scientific achievement, with messenger RNA technology opening new possibilities for addressing future pandemics and other diseases.",
       questions: [
         { id: "l13q31", text: "Early inoculation began in ______ in the tenth century.", answer: "China", explanation: "Chinese inoculation." },

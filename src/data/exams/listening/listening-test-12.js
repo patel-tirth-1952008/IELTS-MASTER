@@ -2,7 +2,7 @@
 const listeningTest12 = {
   id: "listening-test-12",
   type: "listening",
-  title: "Academic Listening — Practice Test 12",
+  title: "Academic Listening – Practice Test 12",
   description: "4 sections · 40 questions · 30 minutes. Dynamic Text-to-Speech audio reader with synced timer.",
   durationMin: 30,
   questions: 40,
@@ -11,7 +11,7 @@ const listeningTest12 = {
   sections: [
     {
       id: "section-1",
-      title: "Section 1 — Dentist Appointment Booking",
+      title: "Section 1: Dentist Appointment Booking",
       description: "Answer the questions below by typing no more than TWO words and/or a number.",
       transcript: "Good morning, Smile Dental Clinic, Sophie speaking. How can I help you? Hi Sophie, I need to book a dental appointment. Of course, may I have your name please? My name is Daniel Fisher. Thank you Daniel. Are you a new patient? Yes, this will be my first visit. What is the appointment for? I need a routine check-up and cleaning. A new patient check-up costs ninety pounds including X-rays. How long will the appointment take? The first visit typically takes forty-five minutes. Who is your preferred dentist? I would like to see a female dentist if possible. Doctor Harrison has excellent availability. What dates work for you? Next week would be ideal if possible. We have slots available on Tuesday the eighth at eleven AM. That works perfectly. What is the clinic address? We are located at twenty-two Oakwood Street in the city centre. Is there parking nearby? Yes, there is a public car park just fifty metres from our building. Do I need to bring anything? Please bring a list of any current medications and your medical history. What about payment? We accept all major cards and offer payment plans for larger treatments. Will you send a reminder? We will send a text reminder twenty-four hours before your appointment.",
       questions: [
@@ -29,8 +29,8 @@ const listeningTest12 = {
     },
     {
       id: "section-2",
-      title: "Section 2 — University Campus Tour",
-      description: "Answer the questions below by typing no more than THREE words.",
+      title: "Section 2: University Campus Tour",
+      description: "Answer the questions below by typing no more than THREE words and/or a number.",
       transcript: "Welcome everyone to Northfield University. I am Claire Baxter, your student ambassador, and I will guide you around our beautiful campus today. Northfield University was founded in 1875 and currently has over twenty-five thousand students from more than one hundred countries. Our campus covers an area of two hundred and fifty acres, featuring both historic Victorian buildings and modern facilities. We offer degree programmes across six faculties, including Science, Arts, Business, Engineering, Medicine, and Law. Our main library, the Thornton Library, houses over two million books and provides twenty-four hour access to registered students during examination periods. The library has fifteen hundred study spaces and over three hundred computer workstations. Student accommodation is guaranteed for all first-year students, with weekly rents starting from one hundred and twenty pounds. We have thirteen residential halls across campus, housing approximately nine thousand students in total. Our sports facilities include an Olympic-sized swimming pool, twelve tennis courts, and a modern fitness centre. The Students' Union organizes over two hundred clubs and societies covering every interest imaginable. Our medical centre provides free healthcare to all enrolled students. International students benefit from dedicated support services and English language classes. Tuition fees for international undergraduates are approximately eighteen thousand pounds per year. We offer over fifty merit-based scholarships worth up to five thousand pounds each. Applications for next academic year must be submitted by the fifteenth of January. Our next open day is scheduled for the twentieth of March, and I highly recommend attending to experience campus life firsthand.",
       questions: [
         { id: "l12q11", text: "The university was founded in ______.", answer: "1875", explanation: "Founded in 1875." },
@@ -47,8 +47,8 @@ const listeningTest12 = {
     },
     {
       id: "section-3",
-      title: "Section 3 — Psychology Research Project",
-      description: "Answer the questions below using no more than TWO words.",
+      title: "Section 3: Psychology Research Project",
+      description: "Answer the questions below using no more than TWO words and/or a number.",
       transcript: "Hello Professor Reynolds, we want to discuss our psychology research project. Please have a seat. What area are you investigating? Our research examines the effects of social media on teenage mental health. Very relevant topic. What age group are you focusing on? We are studying adolescents aged between thirteen and eighteen years. How many participants do you plan to include? We hope to recruit three hundred teenagers from local schools. What is your main hypothesis? We believe excessive social media use correlates with increased anxiety and depression. How will you measure social media usage? Participants will complete daily usage diaries and we will track screen time via phone applications. What assessment tools are you using? We are using the standardized Beck Depression Inventory and Anxiety Scale questionnaires. Have you obtained ethical approval? Yes, we received approval from the Research Ethics Committee last month. How long will the study run? Our data collection period will last six months. Who are your main collaborators? We are working with child psychologists from the Royal Children's Hospital. What statistical methods will you use? We will apply regression analysis and correlation testing using SPSS software. What is the most concerning preliminary finding? Early data suggests teenagers using social media over five hours daily show significantly higher distress levels. Alarming. What interventions might you recommend? We will suggest digital wellbeing programmes and parental screen time guidelines. When is your paper due? The research paper must be completed by the thirtieth of November. And the conference presentation? We will present at the Youth Psychology Conference in Edinburgh next spring.",
       questions: [
         { id: "l12q21", text: "The research examines effects of social media on teenage ______ health.", answer: "mental", explanation: "Mental health focus." },
@@ -65,8 +65,8 @@ const listeningTest12 = {
     },
     {
       id: "section-4",
-      title: "Section 4 — The Science of Sleep",
-      description: "Answer the questions below by typing ONE word only.",
+      title: "Section 4: The Science of Sleep",
+      description: "Answer the questions below by typing ONE word and/or a number.",
       transcript: "Today we will explore the fascinating science of sleep, a biological process essential for human survival yet still full of mysteries. The average adult requires between seven and nine hours of sleep each night for optimal health, although individual needs vary considerably. Despite spending approximately one third of our entire lives asleep, scientists still do not fully understand all the reasons why sleep is so vital. Sleep research began seriously in the twentieth century, with the development of electroencephalography technology that allowed scientists to measure brain activity during sleep. This research revealed that sleep is not a single uniform state but consists of several distinct stages that cycle throughout the night. Modern sleep science identifies five main stages of sleep, divided into two major categories called REM and non-REM sleep. REM stands for Rapid Eye Movement, named for the characteristic quick movements of the eyes beneath closed eyelids during this phase. REM sleep is when most vivid dreaming occurs, and the brain shows activity levels similar to being awake. Non-REM sleep includes four progressively deeper stages, with stage four being the deepest and most restorative phase. A complete sleep cycle lasts approximately ninety minutes, and most adults experience four to six cycles per night. The hormone melatonin, produced by the pineal gland in the brain, plays a crucial role in regulating our sleep-wake cycle, which scientists call the circadian rhythm. Melatonin production increases in response to darkness and decreases with exposure to light, which is why artificial lighting and smartphone screens can seriously disrupt sleep patterns. Chronic sleep deprivation has been linked to numerous serious health problems, including heart disease, diabetes, obesity, weakened immune function, and depression. Research conducted at Harvard Medical School has demonstrated that just one week of insufficient sleep can alter the activity of more than seven hundred genes. Perhaps most alarmingly, long-term sleep deprivation has been associated with increased risk of Alzheimer's disease, as sleep appears essential for clearing harmful proteins from the brain. The World Health Organization has officially classified night shift work as a probable human carcinogen due to its disruption of normal sleep patterns.",
       questions: [
         { id: "l12q31", text: "Adults need between seven and ______ hours of sleep.", answer: ["9", "nine"], explanation: "7-9 hours needed." },
