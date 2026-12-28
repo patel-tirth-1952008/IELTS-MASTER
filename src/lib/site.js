@@ -1,10 +1,13 @@
 // Single source of truth for site metadata (used by pages, sitemap, JSON-LD,
-// robots, canonicals, OG images and email links). Accepts either env var name
-// so the deployment can set whichever it already has.
-const RAW_URL =
-  process.env.NEXT_PUBLIC_SITE_URL ||
-  process.env.NEXT_PUBLIC_APP_URL ||
-  (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : "https://ielts-master-5fzm.onrender.com");
+// robots, canonicals, OG images and email links).
+//
+// This is HARD-PINNED to the deployment that actually serves this build, so
+// every canonical / sitemap / OG URL self-references the live site. We do NOT
+// read NEXT_PUBLIC_SITE_URL here on purpose: that env var on the host points at
+// an older, separate deployment, which would tell Google to index the wrong
+// (stale) site. To move to a custom domain later, change this ONE value.
+const CANONICAL_URL = "https://ielts-master-5fzm.onrender.com";
+const RAW_URL = process.env.NEXT_PUBLIC_CANONICAL_URL || CANONICAL_URL;
 
 export const SITE = {
   name: "IELTS Master",
