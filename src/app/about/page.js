@@ -1,6 +1,13 @@
-'use client';
 import Link from 'next/link';
 import { Cpu, BookOpen, ArrowLeft, ShieldCheck, Award, GraduationCap, Users } from 'lucide-react';
+import { pageMetadata } from '@/lib/site';
+
+export const metadata = pageMetadata({
+  title: 'About IELTS Master & How AI Band Scoring Works',
+  description:
+    'How IELTS Master gives free, instant AI band scores for writing and speaking, how our scoring maps to the official IELTS band descriptors, and who the platform is for.',
+  path: '/about',
+});
 
 export default function AboutPage() {
   return (

@@ -1,6 +1,13 @@
-'use client';
 import Link from 'next/link';
 import { ArrowLeft, Scale, ShieldCheck, CheckCircle2, AlertTriangle, BookOpen } from 'lucide-react';
+import { pageMetadata } from '@/lib/site';
+
+export const metadata = pageMetadata({
+  title: 'Terms & Conditions',
+  description:
+    "The terms for using IELTS Master's free AI-powered IELTS practice platform, including acceptable use, accounts and the limitations of AI band scores.",
+  path: '/terms',
+});
 
 export default function TermsPage() {
   return (

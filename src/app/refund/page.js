@@ -1,6 +1,13 @@
-'use client';
 import Link from 'next/link';
 import { ArrowLeft, ShieldCheck, CheckCircle, HelpCircle, FileText, AlertCircle } from 'lucide-react';
+import { pageMetadata } from '@/lib/site';
+
+export const metadata = pageMetadata({
+  title: 'Refund Policy',
+  description:
+    'IELTS Master is completely free with no paid plans. Read our refund policy and what to do if you were charged by a third party using our name.',
+  path: '/refund',
+});
 
 export default function RefundPage() {
   return (

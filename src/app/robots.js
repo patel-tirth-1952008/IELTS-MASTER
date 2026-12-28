@@ -1,11 +1,26 @@
+import { SITE } from '@/lib/site';
+
 export default function robots() {
-  const baseUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://ielts-master-5fzm.onrender.com';
   return {
-    rules: {
-      userAgent: '*',
-      allow: '/',
-      disallow: ['/api/', '/admin/'],
-    },
-    sitemap: `${baseUrl}/sitemap.xml`,
+    rules: [
+      {
+        userAgent: '*',
+        allow: '/',
+        disallow: [
+          '/api/',
+          '/dashboard',
+          '/admin',
+          '/results',
+          '/reset-password',
+          '/forgot-password',
+          '/thank-you',
+        ],
+      },
+      // Google AdSense crawler — allow it to read every page it may show ads on.
+      { userAgent: 'Mediapartners-Google', allow: '/' },
+      { userAgent: 'Googlebot', allow: '/' },
+    ],
+    sitemap: `${SITE.url}/sitemap.xml`,
+    host: SITE.url,
   };
 }

@@ -1,6 +1,9 @@
-// Single source of truth for site metadata (used by pages, sitemap, JSON-LD).
+// Single source of truth for site metadata (used by pages, sitemap, JSON-LD,
+// robots, canonicals, OG images and email links). Accepts either env var name
+// so the deployment can set whichever it already has.
 const RAW_URL =
   process.env.NEXT_PUBLIC_SITE_URL ||
+  process.env.NEXT_PUBLIC_APP_URL ||
   (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : "https://ielts-master-5fzm.onrender.com");
 
 export const SITE = {
@@ -115,11 +118,6 @@ export function structuredData({ faqs = [], course = true } = {}) {
         "@type": "CourseInstance",
         courseMode: "online",
         courseWorkload: "PT20H",
-      },
-      aggregateRating: {
-        "@type": "AggregateRating",
-        ratingValue: "4.8",
-        ratingCount: "1264",
       },
     });
   }

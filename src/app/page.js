@@ -1,12 +1,31 @@
-﻿'use client';
-
 import Link from 'next/link';
 import AdBanner from '@/components/AdBanner';
 import { BookOpen, PenTool, Headphones, Mic, CheckCircle2, Award, Zap, HelpCircle, ArrowRight, ShieldCheck, AlertTriangle, FileText, Globe } from 'lucide-react';
+import { pageMetadata, structuredData } from '@/lib/site';
+
+export const metadata = pageMetadata({
+  title: 'Free IELTS Practice Tests with Instant AI Band Scores',
+  description:
+    'Practise IELTS Reading, Writing, Listening and Speaking free with authentic full-length tests, and get instant AI band scores and feedback for Writing and Speaking. No paywall, no credit card.',
+  path: '/',
+});
+
+// FAQs mirror the questions shown on this page (Google requires visible answers).
+const HOME_FAQS = [
+  { q: 'Is IELTS Master completely free to use?', a: 'Yes, IELTS Master is 100% free for all students. You can take full practice tests across Reading, Writing, Listening and Speaking with instant AI evaluations, with no hidden fees or mandatory subscription.' },
+  { q: 'How accurately does the AI evaluate Writing and Speaking submissions?', a: 'Our AI evaluation is built on the official IELTS assessment criteria and analyzes grammar, vocabulary range, coherence and task response to give a strong practice-level band estimate. It is a practice signal, not an official examiner verdict.' },
+  { q: 'How are raw correct scores converted to IELTS Band Scores?', a: 'Reading and Listening have 40 questions each. For Academic Reading, about 30/40 maps to Band 7.0 and 35/40 to Band 8.0. The system converts your raw correct count into the 9-band scale automatically.' },
+  { q: 'Can I retake practice tests multiple times?', a: 'Yes. You can retake any practice module as many times as you like, and every past score report and feedback breakdown is saved in your progress dashboard.' },
+  { q: 'How long is an official IELTS score valid?', a: 'Official IELTS scores are valid for 2 years from the result release date. Universities, immigration authorities and employers generally do not accept results older than two years.' },
+];
 
 export default function Home() {
   return (
     <div className="min-h-screen bg-[#FCF9F2] text-slate-800 font-sans">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData({ faqs: HOME_FAQS })) }}
+      />
       {/* Top Hero Section */}
       <header className="max-w-7xl mx-auto px-4 pt-12 pb-16 text-center space-y-6">
         <div className="inline-flex items-center gap-2 px-4 py-2 bg-amber-100 border border-amber-200 text-amber-800 rounded-full text-xs font-bold uppercase tracking-wider">

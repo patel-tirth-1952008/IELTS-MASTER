@@ -1,6 +1,13 @@
-'use client';
 import Link from 'next/link';
 import { ArrowLeft, Cookie, ShieldCheck } from 'lucide-react';
+import { pageMetadata } from '@/lib/site';
+
+export const metadata = pageMetadata({
+  title: 'Cookie Policy',
+  description:
+    'Which cookies IELTS Master uses — one essential sign-in cookie and optional anonymous analytics — and how to control your consent.',
+  path: '/cookies',
+});
 
 export default function CookiesPage() {
   return (

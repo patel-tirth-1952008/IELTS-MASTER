@@ -1,7 +1,15 @@
-'use client';
 import Link from 'next/link';
 import { ArrowLeft, Mic, Sparkles, CheckCircle2, Clock, BookOpen, Volume2 } from 'lucide-react';
 import AdBanner from '@/components/AdBanner';
+import { pageMetadata } from '@/lib/site';
+
+export const metadata = pageMetadata({
+  title: 'IELTS Speaking Cue Cards: Part 2 Practice & Model Answers',
+  description:
+    'Practise IELTS Speaking Part 2 with cue cards, a proven 2-minute answer framework, useful phrases and model answers to build fluency and confidence.',
+  path: '/guides/speaking-cue-cards',
+  type: 'article',
+});
 
 export default function SpeakingCueCardsGuide() {
   return (

@@ -1,7 +1,15 @@
-'use client';
 import Link from 'next/link';
 import { ArrowLeft, BookOpen, CheckCircle2, Award, PenTool, Sparkles } from 'lucide-react';
 import AdBanner from '@/components/AdBanner';
+import { pageMetadata } from '@/lib/site';
+
+export const metadata = pageMetadata({
+  title: 'IELTS Writing Task 2 Guide: Structure, Band Descriptors & Model Essays',
+  description:
+    'A complete IELTS Writing Task 2 guide: essay structure, the four band descriptors examiners use, linking language and model Band 8+ paragraphs.',
+  path: '/guides/writing-task-2',
+  type: 'article',
+});
 
 export default function WritingTask2Guide() {
   return (

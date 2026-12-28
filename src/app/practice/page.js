@@ -1,7 +1,14 @@
-'use client';
 import Link from 'next/link';
 import { Headphones, BookOpen, PenTool, Mic, Zap, ArrowRight, Clock } from 'lucide-react';
 import AdBanner from '@/components/AdBanner';
+import { pageMetadata } from '@/lib/site';
+
+export const metadata = pageMetadata({
+  title: 'IELTS Practice Tests — Reading, Writing, Listening & Speaking',
+  description:
+    'Free full-length IELTS practice tests for all four skills with real exam timing, authentic questions and instant AI band feedback. Start practising now.',
+  path: '/practice',
+});
 
 const MODULES = [
   {

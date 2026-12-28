@@ -1,6 +1,13 @@
-'use client';
 import Link from 'next/link';
 import { ArrowLeft, ShieldCheck } from 'lucide-react';
+import { pageMetadata } from '@/lib/site';
+
+export const metadata = pageMetadata({
+  title: 'Privacy Policy',
+  description:
+    'How IELTS Master collects, uses and protects your data: account details, practice responses and anonymous usage analytics. Read our full privacy policy.',
+  path: '/privacy',
+});
 
 export default function PrivacyPage() {
   return (
