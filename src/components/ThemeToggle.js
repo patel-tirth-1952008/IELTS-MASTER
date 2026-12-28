@@ -2,32 +2,40 @@
 import { useState, useEffect } from "react";
 import { Moon, Sun } from "lucide-react";
 
-export default function ThemeToggle() {
-  const [dark, setDark] = useState(true);
+export default function ThemeToggle({ className = "" }) {
+  const [dark, setDark] = useState(false);
+  const [mounted, setMounted] = useState(false);
 
+  // Sync with whatever the no-flash script in <head> already applied.
   useEffect(() => {
-    const theme = localStorage.getItem("ielts_theme");
-    if (theme === "light") setDark(false);
+    setDark(document.documentElement.classList.contains("dark"));
+    setMounted(true);
   }, []);
 
   const toggleTheme = () => {
     const next = !dark;
     setDark(next);
-    localStorage.setItem("ielts_theme", next ? "dark" : "light");
-    if (next) {
-      document.documentElement.classList.add("dark");
-    } else {
-      document.documentElement.classList.remove("dark");
+    document.documentElement.classList.toggle("dark", next);
+    try {
+      localStorage.setItem("ielts_theme", next ? "dark" : "light");
+    } catch (e) {
+      /* storage blocked — theme still applies for this session */
     }
   };
 
   return (
     <button
       onClick={toggleTheme}
-      aria-label="Toggle dark mode"
-      className="p-2 rounded-xl bg-slate-900 border border-slate-800 text-slate-300 hover:text-amber-400 hover:border-amber-400/50 transition"
+      aria-label={mounted && dark ? "Switch to light mode" : "Switch to dark mode"}
+      aria-pressed={mounted ? dark : undefined}
+      title="Toggle dark mode"
+      className={`inline-flex h-9 w-9 items-center justify-center rounded-xl border border-[#EBE3D5] bg-white text-slate-600 transition-colors hover:border-[#D97706] hover:text-[#D97706] ${className}`}
     >
-      {dark ? <Moon className="w-5 h-5 text-amber-400" /> : <Sun className="w-5 h-5 text-amber-500" />}
+      {mounted && dark ? (
+        <Sun className="h-5 w-5 text-amber-400" strokeWidth={1.75} />
+      ) : (
+        <Moon className="h-5 w-5" strokeWidth={1.75} />
+      )}
     </button>
   );
 }

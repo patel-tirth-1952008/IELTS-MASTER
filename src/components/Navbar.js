@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { GraduationCap, Menu, X, LayoutDashboard, LogOut, Loader2 } from "lucide-react";
 import { useUser } from "@/components/UserProvider";
+import ThemeToggle from "@/components/ThemeToggle";
 
 const NAV_ITEMS = [
   { href: "/reading", label: "Reading" },
@@ -86,6 +87,7 @@ export default function Navbar() {
         </nav>
 
         <div className="hidden items-center gap-2 lg:flex">
+          <ThemeToggle />
           {!ready ? (
             <div className="h-9 w-[152px]" aria-hidden="true" />
           ) : authenticated ? (
@@ -119,15 +121,18 @@ export default function Navbar() {
           )}
         </div>
 
-        {/* Mobile menu trigger */}
-        <button
-          className="rounded-xl border border-[#EBE3D5] bg-white p-2 text-slate-800 lg:hidden"
-          onClick={() => setOpen((v) => !v)}
-          aria-label={open ? "Close menu" : "Open menu"}
-          aria-expanded={open}
-        >
-          {open ? <X size={20} strokeWidth={1.75} /> : <Menu size={20} strokeWidth={1.75} />}
-        </button>
+        {/* Mobile controls */}
+        <div className="flex items-center gap-2 lg:hidden">
+          <ThemeToggle />
+          <button
+            className="rounded-xl border border-[#EBE3D5] bg-white p-2 text-slate-800"
+            onClick={() => setOpen((v) => !v)}
+            aria-label={open ? "Close menu" : "Open menu"}
+            aria-expanded={open}
+          >
+            {open ? <X size={20} strokeWidth={1.75} /> : <Menu size={20} strokeWidth={1.75} />}
+          </button>
+        </div>
       </div>
 
       {/* Mobile Drawer */}

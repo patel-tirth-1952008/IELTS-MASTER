@@ -242,3 +242,98 @@ a, button {
 a:active, button:active {
   transform: scale(0.98);
 }
+
+/* ── Custom scrollbar (both themes) ─────────────────────────── */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #d6cdbb transparent;
+}
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+*::-webkit-scrollbar-thumb {
+  background: #d6cdbb;
+  border-radius: 9999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+*::-webkit-scrollbar-thumb:hover {
+  background: #c2b79f;
+  background-clip: content-box;
+}
+
+/* ── Dark theme ─────────────────────────────────────────────── */
+/* The product ships hundreds of hard-coded light utilities, so dark mode
+   is applied by overriding the specific surface/text/border colours that
+   are actually used. Accent colours (amber, status chips) are kept. */
+html.dark {
+  color-scheme: dark;
+  scrollbar-color: #3a4150 transparent;
+}
+html.dark *::-webkit-scrollbar-thumb {
+  background: #3a4150;
+  background-clip: content-box;
+}
+html.dark *::-webkit-scrollbar-thumb:hover {
+  background: #4a5262;
+  background-clip: content-box;
+}
+
+html.dark body {
+  background-color: #0f1115;
+  color: #e8eaed;
+}
+html.dark ::selection {
+  background: #b45309;
+  color: #fff;
+}
+
+/* Page + surface backgrounds */
+html.dark .bg-\[\#FCF9F2\],
+html.dark .bg-\[\#FCF9F2\]\/90,
+html.dark .bg-\[\#FCF9F2\]\/80 { background-color: #0f1115 !important; }
+html.dark .bg-white { background-color: #1a1d24 !important; }
+html.dark .bg-slate-50 { background-color: #171a21 !important; }
+html.dark .bg-slate-100 { background-color: #22262e !important; }
+html.dark .bg-\[\#FAF6EE\] { background-color: #171a21 !important; }
+html.dark .bg-\[\#F1EAD9\],
+html.dark .bg-\[\#FDF0D5\],
+html.dark .bg-\[\#EBE3D5\] { background-color: #22262e !important; }
+html.dark .bg-\[\#FEF3C7\] { background-color: #3a2e12 !important; }
+
+/* Borders */
+html.dark .border-\[\#EBE3D5\],
+html.dark .border-\[\#F3EDE0\] { border-color: #2a2f39 !important; }
+html.dark .border-slate-100 { border-color: #22262e !important; }
+html.dark .border-slate-200 { border-color: #2a2f39 !important; }
+html.dark .divide-slate-100 > :not([hidden]) ~ :not([hidden]) { border-color: #22262e !important; }
+
+/* Text */
+html.dark .text-slate-950,
+html.dark .text-slate-900,
+html.dark .text-slate-800 { color: #e8eaed !important; }
+html.dark .text-slate-700,
+html.dark .text-slate-600 { color: #b6bbc4 !important; }
+html.dark .text-slate-500,
+html.dark .text-slate-400 { color: #8b919c !important; }
+
+/* Semantic component classes */
+html.dark .warm-card,
+html.dark .warm-card-hover { background-color: #1a1d24 !important; border-color: #2a2f39 !important; }
+html.dark .btn-secondary { background-color: #1a1d24 !important; border-color: #2a2f39 !important; color: #e8eaed !important; }
+html.dark .btn-ghost { color: #b6bbc4 !important; }
+html.dark .btn-ghost:hover { background-color: #1a1d24 !important; color: #fff !important; }
+html.dark .warm-input {
+  background-color: #14171d !important;
+  border-color: #2a2f39 !important;
+  color: #e8eaed !important;
+}
+html.dark .warm-input::placeholder { color: #6b7280 !important; }
+html.dark .warm-label { color: #c7ccd4 !important; }
+
+/* Amber brand text stays legible on dark chips */
+html.dark .text-\[\#B45309\] { color: #fbbf24 !important; }
