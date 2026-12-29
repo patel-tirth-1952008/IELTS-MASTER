@@ -12,9 +12,10 @@ export const SITE = {
   description:
     "Free IELTS Academic practice tests for reading, listening, writing and speaking. See your answers and an estimated band straight away. No payment, no card.",
   locale: "en_GB",
-  // A mailbox you own. Empty means the site only offers the contact form.
-  contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "",
-  updated: "2026-12-28", // shown in the sitemap; change it when content changes
+  // Who runs the site. Shown on the privacy, terms, about and contact pages.
+  owner: "Tirth Darshakbhai Patel",
+  contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "tirpatel007@gmail.com",
+  updated: "2026-12-29", // shown in the sitemap; change it when content changes
   ogImage: { url: "/og.jpg", width: 1200, height: 630, alt: "IELTS Master: free IELTS practice tests with answers" },
 };
 

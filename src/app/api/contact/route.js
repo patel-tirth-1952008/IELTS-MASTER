@@ -1,3 +1,4 @@
+import { SITE } from "@/lib/site";
 import { prisma } from "@/lib/prisma";
 import { isValidEmail, normalizeEmail, sanitizeText, sanitizeName } from "@/lib/security";
 import { sendEmail } from "@/lib/mailer";
@@ -18,7 +19,7 @@ async function handler(req, { body, ip }) {
   await prisma.contactMessage.create({ data: { name, email, subject: subject || null, message, ip } });
 
   // Also forward it to the site owner's inbox when one is set.
-  const inbox = process.env.CONTACT_INBOX || process.env.GMAIL_USER;
+  const inbox = process.env.CONTACT_INBOX || process.env.GMAIL_USER || SITE.contactEmail;
   if (inbox) {
     sendEmail({
       to: inbox,

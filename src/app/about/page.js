@@ -1,7 +1,7 @@
 import Link from "next/link";
 import TextPage from "@/components/TextPage";
 import { COUNTS } from "@/lib/exams";
-import { pageMetadata } from "@/lib/site";
+import { pageMetadata, SITE } from "@/lib/site";
 
 export const metadata = pageMetadata({
   title: "About the Site and How Scoring Works",
@@ -12,7 +12,7 @@ export const metadata = pageMetadata({
 export default function AboutPage() {
   return (
     <TextPage title="About IELTS Master">
-      <p>IELTS preparation can cost more than the test itself. IELTS Master is an independent site, run from India, that gives you practice tests and feedback for free.</p>
+      <p>IELTS preparation can cost more than the test itself. IELTS Master is an independent site, run by {SITE.owner} in India, that gives you practice tests and feedback for free.</p>
       <h2>What you can do here</h2>
       <ul>
         <li>Take {COUNTS.reading} reading and {COUNTS.listening} listening tests, 40 questions each, without an account.</li>

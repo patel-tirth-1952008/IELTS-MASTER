@@ -2,7 +2,7 @@ import Link from "next/link";
 import TextPage from "@/components/TextPage";
 import ContactEmail from "@/components/ContactEmail";
 import CookieSettingsButton from "@/components/CookieSettingsButton";
-import { pageMetadata } from "@/lib/site";
+import { pageMetadata, SITE } from "@/lib/site";
 
 export const metadata = pageMetadata({
   title: "Privacy Policy",
@@ -18,7 +18,7 @@ export default function PrivacyPage() {
       <p>The short version: you can practise reading and listening without telling us who you are. If you create an account, we store your scores and answers so you can see your progress. You can delete all of it yourself.</p>
 
       <h2>Who is responsible</h2>
-      <p>IELTS Master is an independent website run from India. For privacy questions and complaints, use the <ContactEmail />. We reply within 30 days.</p>
+      <p>IELTS Master is an independent website run by {SITE.owner} in India. He is responsible for the personal data described here. For privacy questions and complaints, <ContactEmail />. We reply within 30 days.</p>
 
       <h2>What we store and why</h2>
       <ul>

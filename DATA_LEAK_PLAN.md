@@ -36,5 +36,4 @@ Also ask a lawyer about CERT-In, which has its own, shorter reporting time for c
 ## Before May 2027
 
 - Turn on two-step sign-in for GitHub, Render, Neon, Groq, Google and your domain account.
-- Put a real contact address and your legal name on the privacy page.
 - Ask a lawyer about the rule to keep some data and logs for at least one year. The site now deletes sign-in records after 90 days and account data as soon as someone deletes their account.

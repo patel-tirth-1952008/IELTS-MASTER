@@ -1,6 +1,6 @@
 import Link from "next/link";
 import TextPage from "@/components/TextPage";
-import { pageMetadata } from "@/lib/site";
+import { pageMetadata, SITE } from "@/lib/site";
 
 export const metadata = pageMetadata({
   title: "Terms of Use",
@@ -13,7 +13,7 @@ export default function TermsPage() {
     <TextPage title="Terms of use" updated="29 December 2026">
       <p>By using this site you agree to these terms. If you do not agree, please do not use it.</p>
       <h2>1. What this site is</h2>
-      <p>IELTS Master is an independent practice site. It is not affiliated with, approved or endorsed by the British Council, IDP IELTS or Cambridge University Press &amp; Assessment, who own the IELTS trade mark. Only an official test centre can give you an IELTS result.</p>
+      <p>IELTS Master is an independent practice site run by {SITE.owner} in India. It is not affiliated with, approved or endorsed by the British Council, IDP IELTS or Cambridge University Press &amp; Assessment, who own the IELTS trade mark. Only an official test centre can give you an IELTS result.</p>
       <h2>2. Scores are estimates</h2>
       <p>All bands and comments here are for practice. They may be wrong and may differ from your real result. Do not rely on them for a university, job or visa decision.</p>
       <h2>3. Your account</h2>

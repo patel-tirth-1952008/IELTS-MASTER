@@ -12,7 +12,7 @@ export default function ContactPage() {
   return (
     <TextPage title="Contact us">
       <p>Found a wrong answer? Tell us the test and question number. We usually reply within a few days.</p>
-      {SITE.contactEmail && <p>You can also write to <a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a>.</p>}
+      <p>IELTS Master is run by {SITE.owner} in India. You can also write to <a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a>.</p>
       <ContactForm />
       <h2>Quick fixes</h2>
       <h3>The microphone does not work</h3>
