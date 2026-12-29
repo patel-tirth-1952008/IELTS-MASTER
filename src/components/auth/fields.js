@@ -31,6 +31,27 @@ export function PasswordField({ id, label = "Password", value, onChange, isNew =
   );
 }
 
+/** Three plain boxes: quicker than a calendar for a date many years ago. */
+export function BirthDateField({ value, onChange }) {
+  const part = (key, label, width, max) => (
+    <div>
+      <label className="block text-sm text-body" htmlFor={`birth-${key}`}>{label}</label>
+      <input id={`birth-${key}`} className={`warm-input ${width}`} inputMode="numeric" autoComplete={`bday-${key}`} maxLength={max} required value={value[key]} onChange={(e) => onChange({ ...value, [key]: e.target.value.replace(/\D/g, "") })} />
+    </div>
+  );
+  return (
+    <fieldset aria-describedby="birth-hint">
+      <legend className="warm-label">Date of birth</legend>
+      <div className="flex gap-3">
+        {part("day", "Day", "w-20", 2)}
+        {part("month", "Month", "w-20", 2)}
+        {part("year", "Year", "w-28", 4)}
+      </div>
+      <p id="birth-hint" className="mt-1 text-sm text-muted">For example, 27 3 2004. We check it once and do not save it.</p>
+    </fieldset>
+  );
+}
+
 export const CodeField = ({ id, label = "6-digit code", value, onChange }) => (
   <Field id={id} label={label} inputMode="numeric" autoFocus autoComplete="one-time-code" pattern="\d{6}" maxLength={6} required value={value} onChange={(e) => onChange(e.target.value.replace(/\D/g, ""))} />
 );

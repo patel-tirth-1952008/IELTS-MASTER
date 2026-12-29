@@ -14,7 +14,7 @@ const Out = ({ href, children }) => <a href={href} rel="noopener noreferrer" tar
 
 export default function PrivacyPage() {
   return (
-    <TextPage title="Privacy policy" updated="28 December 2026">
+    <TextPage title="Privacy policy" updated="29 December 2026">
       <p>The short version: you can practise reading and listening without telling us who you are. If you create an account, we store your scores and answers so you can see your progress. You can delete all of it yourself.</p>
 
       <h2>Who is responsible</h2>
@@ -22,7 +22,7 @@ export default function PrivacyPage() {
 
       <h2>What we store and why</h2>
       <ul>
-        <li><strong>Account:</strong> name, email, target band and a scrambled (hashed) password, to run your account.</li>
+        <li><strong>Account:</strong> name, email, target band and a scrambled (hashed) password, to run your account. At sign-up we also ask your date of birth, only to check that you are 18 or over. We do not store it.</li>
         <li><strong>Practice:</strong> your answers, essays, speaking transcripts and scores, to mark them and show your progress.</li>
         <li><strong>Security:</strong> IP address and sign-in attempts, to stop abuse.</li>
         <li><strong>Messages</strong> you send through the contact form, to reply to you.</li>
@@ -63,8 +63,11 @@ export default function PrivacyPage() {
       <h2>Your rights</h2>
       <p>On your <Link href="/account">account page</Link> you can correct your details, download everything we hold about you, and permanently delete your account. You can also ask us to do this, withdraw consent, name someone to act for you, or complain. If you are not satisfied, you can go to the Data Protection Board of India or, in the EU and UK, to your local data protection authority.</p>
 
+      <h2>If there is a data leak</h2>
+      <p>If personal data we hold is leaked, we will tell the people affected and the Data Protection Board of India without delay. We will say what happened, what it may mean for you, what we are doing and what you can do.</p>
+
       <h2>Age</h2>
-      <p>Accounts are for people aged 18 or over. If you think a younger person has an account, tell us and we will delete it.</p>
+      <p>Accounts are for people aged 18 or over. If you are younger, sign-up stops and we keep none of the details you typed. You can still use the reading and listening tests. Please reject the optional cookies, so that Google does not track you or show you personalised ads. If you think a younger person has an account, tell us and we will delete it.</p>
 
       <h2>Changes</h2>
       <p>If we change this policy we will update the date above. If the change affects your cookie choice, we will ask you again.</p>

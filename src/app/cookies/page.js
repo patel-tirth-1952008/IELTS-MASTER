@@ -13,6 +13,7 @@ const ROWS = [
   ["ielts_consent", "Remembers your cookie choice", "1 year", "Always, after you choose"],
   ["ielts_theme, ielts_draft", "Light or dark theme, and unfinished answers. Stored in your browser and never sent to us", "Until you clear them", "Always"],
   ["ielts_vocab_known", "Vocabulary cards you marked as known. Stays in your browser", "Until you clear them", "When you use the cards"],
+  ["under_age", "Remembers that sign-up stopped because of age. Stays in that tab", "Until you close the tab", "If you are under 18 at sign-up"],
   ["reset_email", "Fills in your email during a password reset. Stays in that tab", "Until you close the tab", "During a reset"],
   ["_ga, _ga_*", "Google Analytics: counts visits with a random ID", "Up to 2 years", "Only if you accept"],
   ["__gads, __gpi and other Google ad cookies", "Google AdSense: shows, personalises, limits and measures ads", "Up to 2 years", "Only if you accept"],
@@ -20,7 +21,7 @@ const ROWS = [
 
 export default function CookiesPage() {
   return (
-    <TextPage title="Cookie policy" updated="28 December 2026">
+    <TextPage title="Cookie policy" updated="29 December 2026">
       <p>Google cookies stay off until you accept them. The site works the same if you reject them. You can change your mind at any time: <CookieSettingsButton />.</p>
       <div className="overflow-x-auto">
         <table className="w-full min-w-[620px] text-left text-sm">

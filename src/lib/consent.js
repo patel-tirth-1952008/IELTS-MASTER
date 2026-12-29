@@ -1,7 +1,7 @@
 // The visitor's cookie choice. Google Analytics and AdSense stay off until the
 // answer is "all" (see components/GoogleTags.js).
 export const CONSENT_COOKIE = "ielts_consent";
-const VERSION = 2; // raised when the wording changes, so everyone is asked again
+const VERSION = 3; // raised when the wording changes, so everyone is asked again
 const YEAR = 60 * 60 * 24 * 365;
 
 export function readConsent() {

@@ -1,4 +1,5 @@
 // Checks every practice test: run with `npm test` after editing src/data.
+import { ageFrom } from "../src/lib/age.js";
 import test from "node:test";
 import assert from "node:assert/strict";
 import * as exams from "../src/data/exams/index.js";
@@ -96,4 +97,14 @@ test("choices: no two options of one question are marked alike", () => {
     const values = (q.options ?? []).map((o) => (typeof o === "string" ? o : o.label));
     if (values.length) assert.equal(values.filter((v) => isCorrect(v, q.answer, q.text ?? q.question)).length, 1, `${e.id} ${q.id}`);
   }
+});
+
+test("age: 18th birthday, leap days and impossible dates", () => {
+  const now = new Date("2026-12-29T12:00:00Z");
+  const age = (day, month, year) => ageFrom({ day, month, year }, now);
+  assert.equal(age("29", "12", "2008"), 18);
+  assert.equal(age("30", "12", "2008"), 17);
+  assert.equal(age("29", "2", "2004"), 22);
+  for (const bad of [["31", "2", "2000"], ["1", "13", "2000"], ["1", "1", "2030"], ["", "1", "2000"], ["1", "1", "99"], ["-1", "1", "2000"]]) assert.equal(age(...bad), null, bad.join("/"));
+  assert.equal(ageFrom(undefined, now), null);
 });

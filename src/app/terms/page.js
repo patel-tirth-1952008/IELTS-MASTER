@@ -10,7 +10,7 @@ export const metadata = pageMetadata({
 
 export default function TermsPage() {
   return (
-    <TextPage title="Terms of use" updated="28 December 2026">
+    <TextPage title="Terms of use" updated="29 December 2026">
       <p>By using this site you agree to these terms. If you do not agree, please do not use it.</p>
       <h2>1. What this site is</h2>
       <p>IELTS Master is an independent practice site. It is not affiliated with, approved or endorsed by the British Council, IDP IELTS or Cambridge University Press &amp; Assessment, who own the IELTS trade mark. Only an official test centre can give you an IELTS result.</p>
@@ -18,7 +18,7 @@ export default function TermsPage() {
       <p>All bands and comments here are for practice. They may be wrong and may differ from your real result. Do not rely on them for a university, job or visa decision.</p>
       <h2>3. Your account</h2>
       <ul>
-        <li>You must be 18 or older to create an account. Anyone can use the reading and listening tests without one.</li>
+        <li>You must be 18 or older to create an account, and give your real date of birth when we ask. Anyone can use the reading and listening tests without one.</li>
         <li>Use your own email address and keep your password private.</li>
         <li>You can delete your account at any time on your <Link href="/account">account page</Link>. That permanently deletes your scores and answers.</li>
       </ul>

@@ -38,6 +38,8 @@ Settings are explained in `.env.example`. Ads, Google and growth steps are in `G
 - Passwords are hashed with bcrypt. Sessions are signed, HttpOnly, SameSite cookies, and changing a password ends the others.
 - Email, reset and sign-in codes are stored hashed, expire, work once, and allow a few attempts.
 - Every query for a user's data is filtered by that user's id.
+- Sign-up asks for a date of birth and refuses anyone under 18 before anything is stored.
+- If personal data ever leaks, follow `DATA_LEAK_PLAN.md`.
 - Google tags load only after the visitor accepts. The choice can be changed on the cookies page.
 - If AI marking fails, the site says so. It does not show a made-up band.
 - `GET /api/account` exports a user's data. Deleting an account erases it at once, with its answers, scores and sign-in records.

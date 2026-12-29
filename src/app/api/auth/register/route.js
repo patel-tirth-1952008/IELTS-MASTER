@@ -1,6 +1,7 @@
 import { prisma } from "@/lib/prisma";
 import { hashPassword, issueSession, publicUser } from "@/lib/auth";
 import { isValidEmail, normalizeEmail, sanitizeName, validatePasswordStrength } from "@/lib/security";
+import { ageFrom, MIN_AGE } from "@/lib/age";
 import { createCode } from "@/lib/codes";
 import { mailConfigured, sendVerificationEmail } from "@/lib/mailer";
 import { withApiGuard, jsonError, jsonOk } from "@/lib/apiGuard";
@@ -16,9 +17,11 @@ async function handler(req, { body }) {
   if (!name) return jsonError("Please enter your name.", 400);
   if (!isValidEmail(email)) return jsonError("Please enter a valid email address.", 400);
   if (!(targetBand >= 4 && targetBand <= 9)) return jsonError("Choose a target band between 4 and 9.", 400);
-  if (body.consent !== true) {
-    return jsonError("Please confirm your age and accept the Terms and Privacy Policy.", 400);
-  }
+  // Checked before anything is written, so no child's details are ever stored.
+  const age = ageFrom(body.birthDate);
+  if (age === null) return jsonError("Please enter your date of birth, for example 27 3 2004.", 400, { code: "BIRTH_DATE" });
+  if (age < MIN_AGE) return jsonError("Accounts are only for people aged 18 or over. We did not save your details.", 403, { code: "UNDER_AGE" });
+  if (body.consent !== true) return jsonError("Please accept the Terms and Privacy Policy.", 400);
   const strength = validatePasswordStrength(password, { email, name });
   if (!strength.ok) {
     return jsonError(strength.problems[0] ?? "Please choose a stronger password.", 400, {

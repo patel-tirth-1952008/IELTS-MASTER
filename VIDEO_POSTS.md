@@ -1,18 +1,20 @@
 # Text to post with each video
 
-Post the first one, then one a day. Put the site link in your bio and pin a comment with it. YouTube Shorts links in descriptions are not clickable, so the link must be in your channel profile too.
-
-When you get your own domain, the end card of each video needs the new address.
+Put the site link in your bio first. Every video sends people there. Then post one video a day, starting with number 1.
 
 | File | Caption | Hashtags |
 |---|---|---|
-| 1-one-question | You get five seconds. True, False or Not Given? Comment your answer before the reveal. Free tests: link in bio. | #ielts #ieltsreading #ieltspreparation |
-| 2-false-or-not-given | Save this rule for your reading test. It disagrees: False. It is silent: Not Given. | #ielts #ieltsreading #ieltstips |
-| 3-find-3-mistakes | How many did you find? Write your number in the comments. | #ielts #ieltswriting #englishgrammar |
-| 4-listening-trap | Sound on. What did you write down? Be honest. | #ielts #ieltslistening #ieltspreparation |
-| 5-band-7-score | Your target: about 30 out of 40. How many do you get now? | #ielts #ieltsband7 #ieltsexam |
-| 6-free-plan | Studying alone? Start with one test today. Link in bio. | #ielts #selfstudy #ieltspreparation |
+| 1-ielts-without-coaching | Reading, listening, writing and speaking practice in one free site. Link in bio. | #ielts #ieltspreparation #ieltswithoutcoaching |
+| 2-essay-check | Paste your essay, get an estimated band and see your mistakes corrected. Free account. Link in bio. | #ielts #ieltswriting #ieltsessay |
+| 3-reading-mistakes-explained | See the right answer and the reason for every mistake. 18 free tests, no account. Link in bio. | #ielts #ieltsreading #ieltstips |
+| 4-speaking-alone | Practise IELTS speaking without a partner. Free account. Link in bio. | #ielts #ieltsspeaking #speakenglish |
+| 5-slow-down-listening | Too fast? Start at 0.8x and read the transcript when you miss a word. No account. Link in bio. | #ielts #ieltslistening #ieltspractice |
+| 6-find-your-weak-skill | Find the skill that is holding your band back. Free account. Link in bio. | #ielts #ieltsband7 #ieltspreparation |
 
-Pinned comment for all: "Free practice tests, no account for reading and listening: ielts-master-5fzm.onrender.com. Bands on the site are estimates, not official results."
+Pin this comment under each video: "Start here, free: ielts-master-5fzm.onrender.com"
 
-Turn on the "made with AI" or "altered content" label if the app asks: the voices are computer generated.
+In YouTube Shorts, put the link in your channel profile, because links in Shorts descriptions and comments are not clickable.
+
+The bands and answers in the videos are examples, and the voices are computer generated. Turn on the app's AI label if it asks.
+
+When you get your own domain, the last screen of each video needs the new address.
