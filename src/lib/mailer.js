@@ -29,33 +29,61 @@ function resendFrom() {
   return from;
 }
 
+// tools/gmail-relay.gs: a script in the owner's Google account that sends over
+// HTTPS. Render's free plan blocks the SMTP ports, so this is the way there.
+function relay() {
+  const { GMAIL_RELAY_URL: url, GMAIL_RELAY_SECRET: secret } = process.env;
+  return url?.startsWith("https://") && secret ? { url: url.trim(), secret: secret.trim() } : null;
+}
+
+async function sendByRelay({ url, secret }, message) {
+  const res = await fetch(url, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ secret, name: SITE.name, ...message }),
+    signal: AbortSignal.timeout(20_000), // Google can be slow on the first call
+  });
+  const result = await res.json().catch(() => ({ error: "not JSON" })); // a sign-in page means the script is not public
+  if (!result.ok) throw new Error(result.error || "unknown");
+}
+
 /** True when this deployment can email any visitor. */
 export const mailConfigured = () =>
   Boolean(
-    (process.env.SMTP_URL && process.env.MAIL_FROM) ||
-      (process.env.GMAIL_USER && process.env.GMAIL_APP_PASS) ||
-      resendFrom()
+    relay() ||
+      resendFrom() ||
+      (process.env.SMTP_URL && process.env.MAIL_FROM) ||
+      (process.env.GMAIL_USER && process.env.GMAIL_APP_PASS)
   );
 
-export async function sendEmail({ to, subject, html }) {
-  const mail = smtp();
-  if (mail) {
-    try {
-      await mail.transport.sendMail({ from: mail.from, to, subject, html });
-      return { delivered: true };
-    } catch (err) {
-      console.error("[mailer] smtp failed:", err?.code ?? err?.message);
-    }
-  }
+let failedAt = 0;
+/** True for ten minutes after every way of sending failed. The same for all visitors, so it says nothing about one address. */
+export const mailIsDown = () => Date.now() - failedAt < 10 * 60_000;
+export const MAIL_DOWN = "Our email is not working right now, so the code may not arrive. Please try again later, or practise reading and listening without an account.";
 
+export async function sendEmail({ to, subject, html }) {
+  const ways = [];
+  const script = relay();
+  if (script) ways.push(["relay", () => sendByRelay(script, { to, subject, html })]);
   const from = resendFrom();
   if (from) {
-    try {
+    ways.push(["resend", async () => {
       const { error } = await new Resend(process.env.RESEND_API_KEY).emails.send({ from, to, subject, html });
-      if (!error) return { delivered: true };
-      console.error("[mailer] resend failed:", error.name ?? error.message);
+      if (error) throw new Error(error.name ?? error.message);
+    }]);
+  }
+  const mail = smtp();
+  if (mail) ways.push(["smtp", () => mail.transport.sendMail({ from: mail.from, to, subject, html })]);
+
+  for (const [name, send] of ways) {
+    try {
+      await send();
+      failedAt = 0;
+      return { delivered: true };
     } catch (err) {
-      console.error("[mailer] resend failed:", err?.message);
+      console.error(`[mailer] ${name} failed:`, err?.code ?? err?.message);
+      // A refused address (5xx) is that visitor's typo, not a broken mailer.
+      if (!(err?.responseCode >= 500 && err?.command === "RCPT TO")) failedAt = Date.now();
     }
   }
 

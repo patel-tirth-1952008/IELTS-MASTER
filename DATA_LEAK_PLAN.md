@@ -9,7 +9,7 @@ A leak includes a stolen database password, a stranger reading accounts, a lost 
 1. Write down the time you found out. The 72 hours start here.
 2. In Neon, reset the database password. In Render, update `DATABASE_URL`.
 3. In Render, replace `JWT_SECRET`. This signs everyone out.
-4. Replace `GROQ_API_KEY`, `GMAIL_APP_PASS`, and the Resend and Upstash keys if you use them.
+4. Replace `GROQ_API_KEY`, `GMAIL_RELAY_SECRET` (run `setup` in the Google script again), and the Resend and Upstash keys if you use them.
 5. Save the Render logs, Neon logs and the `LoginAttempt` table before anything is deleted.
 
 ## Without delay: tell people

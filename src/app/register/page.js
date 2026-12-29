@@ -68,7 +68,8 @@ export default function RegisterPage() {
       const data = await apiPost("/api/auth/register", { ...form, targetBand: Number(form.targetBand), birthDate, consent });
       if (data.requiresVerification) {
         setVerifying(true);
-        setInfo(data.message);
+        if (data.delivered) setInfo(data.message);
+        else setError(data.message);
       } else done(data.user);
     } catch (err) {
       if (err.data?.code === "UNDER_AGE") stopForAge();

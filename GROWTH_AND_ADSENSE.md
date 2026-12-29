@@ -5,7 +5,7 @@ The code is ready. These steps need your own accounts, in this order.
 ## 1. Render settings
 
 1. Check that `JWT_SECRET`, `GROQ_API_KEY` and `DATABASE_URL` are set. `JWT_SECRET` must be random and at least 32 characters.
-2. Set `GMAIL_USER` and `GMAIL_APP_PASS`. Without email, nobody can reset a password. Sign up with a second address to check that the code arrives.
+2. Set up email with `EMAIL_SETUP.md`. Render's free plan blocks Gmail app passwords. Without email, nobody can reset a password. Sign up with a second address to check that the code arrives.
 3. Your name and contact email are in `src/lib/site.js`. Set `NEXT_PUBLIC_CONTACT_EMAIL` only to show a different address.
 4. Suspend the old service, `ielts-master.onrender.com`. It is a second copy of the site and competes with this one in search.
 5. The free plan sleeps when nobody visits, so the first visitor waits. Use the paid plan before you spend effort on videos, or point an uptime monitor at `/api/health`.

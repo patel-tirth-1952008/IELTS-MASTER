@@ -16,9 +16,9 @@ services:
         sync: false
       - key: GROQ_API_KEY
         sync: false
-      - key: GMAIL_USER
+      - key: GMAIL_RELAY_URL
         sync: false
-      - key: GMAIL_APP_PASS
+      - key: GMAIL_RELAY_SECRET
         sync: false
       - key: MAIL_FROM
         sync: false

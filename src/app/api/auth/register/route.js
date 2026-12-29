@@ -3,7 +3,7 @@ import { hashPassword, issueSession, publicUser } from "@/lib/auth";
 import { isValidEmail, normalizeEmail, sanitizeName, validatePasswordStrength } from "@/lib/security";
 import { ageFrom, MIN_AGE } from "@/lib/age";
 import { createCode } from "@/lib/codes";
-import { mailConfigured, sendVerificationEmail } from "@/lib/mailer";
+import { MAIL_DOWN, mailConfigured, sendVerificationEmail } from "@/lib/mailer";
 import { withApiGuard, jsonError, jsonOk } from "@/lib/apiGuard";
 
 const EXISTS = "An account with this email already exists. Please sign in.";
@@ -63,9 +63,10 @@ async function handler(req, { body }) {
   return jsonOk(
     {
       requiresVerification: true,
+      delivered,
       message: delivered
         ? `We emailed a 6-digit code to ${email}.`
-        : "Your account is ready, but the email did not go out. Use “Send a new code” in a minute.",
+        : made ? MAIL_DOWN : "Please use the latest code we sent.",
     },
     201
   );

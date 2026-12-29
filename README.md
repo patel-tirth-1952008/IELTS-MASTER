@@ -31,7 +31,7 @@ Reading, listening, guides, vocabulary and grammar work without a database. Acco
 | `src/lib/site.js` | Site name, address and page metadata |
 | `next.config.js` | Security headers and redirects |
 
-Settings are explained in `.env.example`. Ads, Google and growth steps are in `GROWTH_AND_ADSENSE.md`.
+Settings are explained in `.env.example`, and email in `EMAIL_SETUP.md`. Ads, Google and growth steps are in `GROWTH_AND_ADSENSE.md`.
 
 ## Security
 

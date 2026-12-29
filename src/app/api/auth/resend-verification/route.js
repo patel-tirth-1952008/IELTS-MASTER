@@ -1,7 +1,7 @@
 import { prisma } from "@/lib/prisma";
 import { isValidEmail, normalizeEmail } from "@/lib/security";
 import { createCode } from "@/lib/codes";
-import { sendVerificationEmail } from "@/lib/mailer";
+import { MAIL_DOWN, mailIsDown, sendVerificationEmail } from "@/lib/mailer";
 import { withApiGuard, jsonError, jsonOk } from "@/lib/apiGuard";
 
 async function handler(req, { body }) {
@@ -13,6 +13,7 @@ async function handler(req, { body }) {
     const made = await createCode("verify", user.id);
     if (made) sendVerificationEmail(email, made.code); // not awaited: same answer, same speed, for every address
   }
+  if (mailIsDown()) return jsonError(MAIL_DOWN, 503);
   return jsonOk({ message: "If that account needs confirming, a new code is on its way." }, 202);
 }
 
